@@ -1,4 +1,4 @@
-const VERSION='v14', CACHE='miqat-noor-'+VERSION;
+const VERSION='v15', CACHE='miqat-noor-'+VERSION;
 const root=new URL('./',self.location.href);
 const index=new URL('index.html',root).href;
 
