@@ -163,22 +163,27 @@ main:has(#home:not([hidden])){padding:0;max-width:none}
 #home .nSkip{position:absolute;bottom:6%;display:flex;gap:10px;align-items:center}
 .nSkip span{font:24px serif}
 #home.nRun .nVault{min-height:max(560px,100svh)}
-#home.nRun .nBrand{margin:0;pointer-events:none;animation:birth 1.65s 5.85s both}
-.nRun .nVerse{animation:appear 1.25s both,sheen 2.4s both}
-.nRun .nBook{animation:join24 6.15s both}
-.nRun .nDome{animation:join24 4.65s 1.5s both}
-.nRun .nGift{animation:appear 1.25s 2.35s both,sheen 2.45s 2.35s both}
-.nRun .nScene{animation:fade24 .65s 6s both}
-.nRun .nFlash{animation:burst 1.35s 5.1s both}
-.nRun h1{animation:sheen 2.15s 5.85s both}
+#home.nRun .nBrand{margin:0;pointer-events:none;animation:reveal27 1.1s 7.08s both}
+.nRun .nVerse{animation:appear 1.25s both,sheen 2.4s both,fade24 1.2s 5.95s forwards}
+.nRun .nSymbol{transform-origin:50% 38.54px;animation:merge27 2.85s 4.55s cubic-bezier(.42,0,.2,1) both,dissolve27 .95s 7.24s both}
+.nRun .nSymbol svg{animation:rise27 1.55s var(--start,0s) ease-out backwards}
+@keyframes rise27{from{opacity:0;transform:translateY(7px) scale(.86)}to{opacity:1;transform:none}}
+.nSymbol span{white-space:nowrap;font-size:15px}
+.nRun .nDome{--start:1.45s}
+.nRun .nGift{animation:appear 1.25s 2.35s both,sheen 2.45s 2.35s both,fade24 1.05s 5.85s forwards}.nRun .nBook{z-index:1}
+.nRun .nScene{animation:fade24 1.25s 7.22s both}
+.nRun .nFlash{animation:burst 2.6s 5.65s both}
+.nRun h1{animation:sheen 2.1s 7.1s both}
 .nReady .nHub{animation:appear .72s both}
 .nReady .nBrand{animation:appear .6s both}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fade24{to{opacity:0}}
-@keyframes birth{from{opacity:0;transform:scale(.74)}to{opacity:1;transform:scale(1)}}
+@keyframes reveal27{from{opacity:0}to{opacity:1}}
 @keyframes burst{0%,100%{opacity:0;transform:scale(.25)}54%{opacity:.88;transform:scale(1.3)}}
 @keyframes sheen{from{background-position:100%}75%{background-position:0%}to{background-position:50%}}
-@keyframes join24{0%{opacity:0;transform:translateX(var(--dx)) scale(.65)}24%,70%{opacity:1;transform:translateX(var(--dx))}93%{opacity:1;transform:translateX(0) scale(.82)}100%{opacity:0;transform:scale(.2)}}
+
+@keyframes merge27{from{transform:translate(var(--dx),0) scale(1)}to{transform:translate(0,var(--lift)) scale(var(--ratio))}}
+@keyframes dissolve27{from{opacity:1}to{opacity:0}}
 @media(min-width:480px){.nVault{padding-inline:34px}}
 @media(max-height:730px){.nSeal{width:76px}.nBrand{margin-top:48px}.nLinks{margin:12px 0}#home .nLinks button{min-height:82px}.nHub{margin-top:14px}.nBism{top:48px}}
 @media(prefers-reduced-motion:reduce){#home *{animation:none!important;transition:none!important}.nBook{transform:translateX(83%)}.nDome{transform:translateX(-83%)}}
@@ -191,8 +196,8 @@ main:has(#home:not([hidden])){padding:0;max-width:none}
 .nRun .nBrand:before{content:"";position:absolute;inset:-55% 0;z-index:-1;background:repeating-conic-gradient(from 6deg at 50% 40%,#ffe8a926 0deg,transparent 3deg,transparent 10deg);mask-image:radial-gradient(closest-side,#000,transparent)}
 .nRun .nSeal{filter:drop-shadow(0 0 18px #ffdc7f99)}
 .nRun h1{filter:drop-shadow(0 0 14px #ffe4896e)}
-.nIntro .nSymbol span{display:block;animation:fade24 .4s 4.68s both}
-.nOrbit{position:absolute;width:298px;max-width:95%;top:40px;left:50%;transform:translate(-50%,-50%);animation:orbit24 3.95s 2s both;z-index:-1}
+.nIntro .nSymbol span{display:block;animation:appear 1.2s var(--start,0s) backwards,fade24 .8s 4.25s forwards}
+.nOrbit{position:absolute;width:298px;max-width:95%;top:40px;left:50%;transform:translate(-50%,-50%);animation:orbit24 4.6s 2s both;z-index:-1}
 @keyframes orbit24{0%,100%{opacity:0}40%,80%{opacity:.82}}
 .nTrail{width:7px;height:7px;border-radius:50%;position:absolute;top:49%;left:calc(50% - 88px);box-shadow:0 0 14px 5px #ffe6a9;background:#fffbd2;animation:trail24 1.55s 2.1s both;pointer-events:none}
 @keyframes trail24{0%{opacity:0}20%{opacity:1}78%{transform:translate(85px,calc(65px + 3vh)) scale(1.3);opacity:1}100%{transform:translate(85px,calc(65px + 3vh)) scale(4);opacity:0}}
@@ -255,7 +260,25 @@ main:has(#home:not([hidden])){padding:0;max-width:none}
 #guide .current25 h3:after{content:"";position:absolute;right:9px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#caffd8;box-shadow:0 0 6px 2px #0ada7b;animation:orbit25 6s linear infinite}
 }
 @keyframes orbit25{from{transform:rotate(0) translateX(13px)}to{transform:rotate(360deg) translateX(13px)}}
-</style><style>#hadith .daily50{white-space:nowrap;font-weight:900;font-size:1.09em;line-height:inherit;color:#063c30;background:linear-gradient(115deg,#efc269,#fff1b7,#f3cb78);padding:.04em .38em;border-radius:.42em .12em;box-shadow:0 0 0 1px #b58a3d55;text-shadow:none}#hadith .quote .daily50{box-shadow:0 0 10px #f4d78157;padding:0 .28em}</style></head><body><main><nav id="stepNav" hidden><button hidden onclick="show('home')">خانه</button><button hidden onclick="show('tribute')">تقدیم و یادبود</button><button hidden onclick="show('hadith')">عهد قرآن</button><button hidden onclick="show('guide')">راهنمای همراهی</button></nav><section id="home" class="cover nRun nWait">
+</style><style>#hadith .daily50{white-space:nowrap;font-weight:900;font-size:1.09em;line-height:inherit;color:#063c30;background:linear-gradient(115deg,#efc269,#fff1b7,#f3cb78);padding:.04em .38em;border-radius:.42em .12em;box-shadow:0 0 0 1px #b58a3d55;text-shadow:none}#hadith .quote .daily50{box-shadow:0 0 10px #f4d78157;padding:0 .28em}</style><style>
+@property --miqatInk{syntax:"<length>";inherits:true;initial-value:0px}
+#sheet{transition:--miqatInk .48s ease}
+#sheet .verse{-webkit-text-stroke-width:var(--miqatInk,0px);-webkit-text-stroke-color:currentColor}
+#inkOpen span{font:900 22px/1 Qaf;position:relative}
+#inkOpen span:after{content:"";position:absolute;bottom:0;right:-5px;width:18px;height:2px;background:#ffe4a0;border-radius:4px}
+#inkOpen[aria-expanded=true],#inkOpen.inkOn{color:#113d33;background:linear-gradient(120deg,#fbeaba,#e1b867);box-shadow:inset 0 0 0 1px #b9924d}
+#inkOpen.inkOn span:after,#inkOpen[aria-expanded=true] span:after{background:#205942}
+#inkBox{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s ease,opacity .28s}
+#inkBox[inert]{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .32s ease,opacity .28s,visibility 0s .32s}
+#inkBox>div{overflow:hidden;min-height:0}
+.inkPanel{margin:5px auto;max-width:380px;text-align:center;padding:6px;border:3px double #c09c54;border-radius:14px 5px;background:#faf4df;color:#174939;font-size:14px}
+.inkPanel>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}
+.inkPanel button{margin:0;padding:5px 1px;min-height:40px;font-size:14px;background:#fffcf1;color:#154738;border:1px solid #d6bd82;transition:background-color .3s}
+.inkPanel button:nth-child(2){font-weight:800}.inkPanel button:last-child{font-weight:900}
+.inkPanel button[aria-pressed=true]{background:#134a3c;color:#ffe9ac;border-color:#134a3c}
+@media(max-width:365px){#reader .toolpair{gap:3px}#reader .compacttools button{width:34px}}
+@media(prefers-reduced-motion:reduce){#sheet,#inkBox,#inkBox[inert],.inkPanel button{transition:none}}
+</style></head><body><main><nav id="stepNav" hidden><button hidden onclick="show('home')">خانه</button><button hidden onclick="show('tribute')">تقدیم و یادبود</button><button hidden onclick="show('hadith')">عهد قرآن</button><button hidden onclick="show('guide')">راهنمای همراهی</button></nav><section id="home" class="cover nRun nWait">
 <svg class="nDefs" width="0" height="0" aria-hidden="true"><defs>
 <linearGradient id="gold24" x2="0.3" y2="1"><stop stop-color="#ffedb4"/><stop offset=".35" stop-color="#edbc65"/><stop offset=".67" stop-color="#fff3bc"/><stop offset="1" stop-color="#b48338"/></linearGradient>
 <linearGradient id="jade24"><stop stop-color="#09514f"/><stop offset=".38" stop-color="#58d5be"/><stop offset=".66" stop-color="#118780"/><stop offset="1" stop-color="#063938"/></linearGradient>
@@ -301,7 +324,7 @@ main:has(#home:not([hidden])){padding:0;max-width:none}
 <div class="nVerse arabic nLight" lang="ar">وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا</div>
 <div class="nTwins"><svg class="nOrbit" aria-hidden="true" viewBox="-160 -80 320 160"><g stroke="url(#gold24)" fill="none" stroke-width=".7"><path d="M88 0Q0 96-88 0Q0-96 88 0" opacity=".6"/><path d="M88 0Q0 80-88 0Q0-80 88 0" stroke-dasharray="1 4"/></g><use href="#spark24" y="-48"/><use href="#spark24" y="48"/></svg>
 <div class="nSymbol nBook"><svg viewBox="0 0 100 82" aria-hidden="true"><use href="#book24"/></svg><span>قرآن کریم</span></div>
-<div class="nSymbol nDome"><svg viewBox="0 0 100 82" aria-hidden="true"><use href="#dome24"/></svg><span>عترت پیامبر</span></div>
+<div class="nSymbol nDome"><svg viewBox="0 0 100 82" aria-hidden="true"><use href="#dome24"/></svg><span>عترت پیامبر (ص)</span></div>
 </div>
 <i class="nTrail" aria-hidden="true"></i><div class="nGift nLight">تقدیم به پیشگاه مقدس<br><strong>حضرت ولی‌عصر، امام زمان</strong><br><span>عجّل الله تعالی فرجه الشریف</span></div>
 <div class="nFlash"></div>
@@ -341,7 +364,7 @@ main:has(#home:not([hidden])){padding:0;max-width:none}
 <p>هنگام پخش، آیهٔ جاری رنگی می‌شود. برای تمرین، «تکرار آیه» را بزنید. با لمس «قاری و محدوده تلاوت» می‌توانید تنظیمات را دوباره باز کنید. با مکث، توقف یا پایان تلاوت نیز تنظیمات باز می‌شوند.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C3 9 5 1 12 9C19 1 21 9 12 9"/></svg>هدیه یک آیه</h3><p>آیهٔ دلخواه را لمس کنید و <mark>«هدیه این آیه»</mark> را بزنید. ترجمه‌های دلخواه را انتخاب کنید یا فقط متن آیه را بفرستید. هنگام آماده‌سازی هدیه، تلاوت ادامه دارد و آیه‌ای که برای هدیه انتخاب کرده‌اید ثابت می‌ماند.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l6 6 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg>جست‌وجوی هوشمند</h3><p><mark>یافتن سوره</mark>‌ — روی ذره‌بین بزنید و نام سوره یا یکی از نام‌های دیگرش را بنویسید. مثلاً با نوشتن «فاتحه الکتاب»، سورهٔ حمد و نام‌های دیگر آن را می‌بینید. اگر واژه‌ای مانند «نور» نام سوره هم باشد، سوره پیش از آیات نمایش داده می‌شود. با انتخاب سوره می‌توانید شمارهٔ آیه را از فهرست برگزینید.</p>
 <p><mark>جست‌وجوی یک واژه</mark> — با نوشتن اولین واژه، تعداد تکرار خود واژه، تعداد صورت‌های هم‌ریشهٔ دیگر و تعداد آیات دقیق و تقریبی را می‌بینید. اگر واژه در یک آیه دو بار آمده باشد، دو تکرار و یک آیه شمرده می‌شود.</p>
 <p><mark>یافتن یک عبارت</mark> — با افزودن واژهٔ دوم، آمار تک‌واژه کنار می‌رود. واژه‌ها را به ترتیب آیه بنویسید. لازم نیست حتماً کنار هم باشند. برای نمونه، «خلق سماوات» و «خلق السموات» هم به یافتن «خلق السماوات» کمک می‌کنند. با لمس هر نتیجه، آیه در صفحهٔ قرآن مشخص می‌شود.</p>
-<p><mark>دقت جست‌وجو</mark> — نیازی به اعراب‌گذاری نیست و «ی» و «ک» فارسی و عربی یکسان در نظر گرفته می‌شوند. در واژه‌های سه‌حرفی و بلندتر، جست‌وجو می‌تواند یک حرف کم، اضافه یا متفاوت و جابه‌جایی دو حرف کنار هم را تشخیص دهد. نتایج «تقریبی» ممکن است معنای متفاوتی داشته باشند. برای یافتن آیهٔ موردنظر، واژهٔ بعدی را هم بنویسید و متن آیه را بررسی کنید.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M6 16l5-6 4 3 6-8"/></svg>مسیر پیشرفت تلاوت</h3><p>میزان پیشرفت تلاوت شبانه و پیشرفت کل قرآن، <mark>به‌صورت خودکار تا پایان صفحه جاری</mark> محاسبه و نمایش داده می‌شود و <mark>نیازی به ثبت دستی نیست.</mark></p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z M9 10l2 2 4-4"/></svg>ادامه از آخرین محل مطالعه</h3><p>آخرین موقعیت مطالعه شما <mark>به‌صورت خودکار در مرورگر همین دستگاه ذخیره می‌شود</mark> تا در مراجعه بعدی از همان محل به تلاوت ادامه دهید. پاک کردن داده‌های مرورگر ممکن است این اطلاعات را حذف کند.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18"/></svg>انتخاب شب تلاوت</h3><p>از طریق منوی انتخاب شب، می‌توانید <mark>مستقیماً به هر یک از ۱۲۴ شب</mark> دسترسی داشته باشید و محدوده آیات اختصاص‌یافته به آن شب را مشاهده فرمایید.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18 M3 9q3-3 6-3 M14 6q4 0 7 3 M6 13q3-3 6-2 M9 17q3-2 6 0 M12 21h.01"/></svg>همراهی بدون اینترنت</h3><p>پس از بارگذاری کامل برنامه، مطالعهٔ متن قرآن و ترجمه‌ها بدون اینترنت امکان‌پذیر است. برای <mark>شنیدن تلاوت به اینترنت نیاز دارید</mark>. صدا آیه‌به‌آیه پخش می‌شود و نیازی به دانلود دستی سوره نیست. استفاده از میقات نور رایگان، بدون تبلیغات و بدون ثبت‌نام است.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13v17H4z M17 6h3v16H7 M7 7h7 M7 11h7"/></svg>صفحه‌بندی قرآن</h3><p>صفحه‌بندی آیات متناسب با ساختار مطالعه شبانه طراحی شده است؛ بنابراین <mark>شماره صفحات نرم‌افزار با شماره صفحات مصحف چاپی یکسان نیست.</mark></p></article><footer class="guide-end"><strong>هر شب، یک قرار؛ هر آیه، یک قدم</strong><p>به امید ظهور و به شوق دیدار</p><p class="arabic">اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p><button onclick="show('reader')">آغاز تلاوت قرآن کریم</button></footer></section><section id="reader" hidden><div id="stat"></div><progress id="bar" max="6236"></progress><div class="nightrow"><select id="night" aria-label="انتخاب شب"></select><div id="range" class="muted"></div></div><div class="compacttools"><button id="prev" aria-label="صفحه قبل"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="display:block;margin:auto;direction:ltr;transform:none" fill="none"><polyline points="9 5 16 12 9 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="toolpair"><button id="searchOpen" aria-label="جست‌وجوی سوره و آیه"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button><button id="audioOpen" aria-label="تلاوت قرآن"><svg viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14h4v7H5a2 2 0 0 1-2-2zM21 14h-4v7h2a2 2 0 0 0 2-2z"/></svg></button><button id="giftOpen" aria-label="هدیه یک آیه"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C2 8 5 0 9 3l3 5 M12 8c10 0 7-8 3-5z"/></svg></button></div><button id="next" aria-label="صفحه بعد"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="display:block;margin:auto;direction:ltr;transform:none" fill="none"><polyline points="15 5 8 12 15 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="pageinfo" class="muted"></div><div id="pagestat" class="muted"></div><progress id="pagebar" max="50" value="0"></progress><div class="qframe"><div id="sheet" class="sheet arabic" lang="ar"></div><div class="pagefoot"><span class="medal" id="globalPage"></span></div></div><div id="detail" class="detail" hidden></div><div class="controls"><button id="prev2">صفحه قبل</button><button id="next2">صفحه بعد</button></div><p class="muted" id="storage" role="status" hidden></p></section></main><div id="veil" class="veil" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="بستن">×</button><h2 id="modalTitle"></h2><input id="query" type="search" placeholder="نام سوره، یک واژه یا بخشی از آیه…" autocomplete="off"><div id="results" class="results"></div><p id="chosen"></p><label>شماره آیه <select id="ayah"></select></label><div id="giftOptions" hidden><label><input type="checkbox" id="includeTranslation"> افزودن ترجمه حسین انصاریان</label><label style="display:block"><input type="checkbox" id="includeBahrampour"> افزودن ترجمه ابوالفضل بهرام‌پور</label><div id="giftWarning" class="translationWarning" hidden>ترجمهٔ بهرام‌پور برای این آیه در دست بررسی است. برای هدیه می‌توانی ترجمهٔ حسین انصاریان را انتخاب کنی.</div><div id="preview" class="preview"></div><button id="copyGift">کپی هدیه</button><button id="shareGift">اشتراک‌گذاری</button><p id="feedback" role="status"></p></div><button id="go">رفتن به آیه</button></div></div><script id="miqat-recitation">const miqatLabels=(()=>{
+<p><mark>دقت جست‌وجو</mark> — نیازی به اعراب‌گذاری نیست و «ی» و «ک» فارسی و عربی یکسان در نظر گرفته می‌شوند. در واژه‌های سه‌حرفی و بلندتر، جست‌وجو می‌تواند یک حرف کم، اضافه یا متفاوت و جابه‌جایی دو حرف کنار هم را تشخیص دهد. نتایج «تقریبی» ممکن است معنای متفاوتی داشته باشند. برای یافتن آیهٔ موردنظر، واژهٔ بعدی را هم بنویسید و متن آیه را بررسی کنید.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M6 16l5-6 4 3 6-8"/></svg>مسیر پیشرفت تلاوت</h3><p>میزان پیشرفت تلاوت شبانه و پیشرفت کل قرآن، <mark>به‌صورت خودکار تا پایان صفحه جاری</mark> محاسبه و نمایش داده می‌شود و <mark>نیازی به ثبت دستی نیست.</mark></p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z M9 10l2 2 4-4"/></svg>ادامه از آخرین محل مطالعه</h3><p>آخرین موقعیت مطالعه شما <mark>به‌صورت خودکار در مرورگر همین دستگاه ذخیره می‌شود</mark> تا در مراجعه بعدی از همان محل به تلاوت ادامه دهید. پاک کردن داده‌های مرورگر ممکن است این اطلاعات را حذف کند.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18"/></svg>انتخاب شب تلاوت</h3><p>از طریق منوی انتخاب شب، می‌توانید <mark>مستقیماً به هر یک از ۱۲۴ شب</mark> دسترسی داشته باشید و محدوده آیات اختصاص‌یافته به آن شب را مشاهده فرمایید.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18 M3 9q3-3 6-3 M14 6q4 0 7 3 M6 13q3-3 6-2 M9 17q3-2 6 0 M12 21h.01"/></svg>همراهی بدون اینترنت</h3><p>پس از بارگذاری کامل برنامه، مطالعهٔ متن قرآن و ترجمه‌ها بدون اینترنت امکان‌پذیر است. برای <mark>شنیدن تلاوت به اینترنت نیاز دارید</mark>. صدا آیه‌به‌آیه پخش می‌شود و نیازی به دانلود دستی سوره نیست. استفاده از میقات نور رایگان، بدون تبلیغات و بدون ثبت‌نام است.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13v17H4z M17 6h3v16H7 M7 7h7 M7 11h7"/></svg>صفحه‌بندی قرآن</h3><p>صفحه‌بندی آیات متناسب با ساختار مطالعه شبانه طراحی شده است؛ بنابراین <mark>شماره صفحات نرم‌افزار با شماره صفحات مصحف چاپی یکسان نیست.</mark></p></article><footer class="guide-end"><strong>هر شب، یک قرار؛ هر آیه، یک قدم</strong><p>به امید ظهور و به شوق دیدار</p><p class="arabic">اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p><button onclick="show('reader')">آغاز تلاوت قرآن کریم</button></footer></section><section id="reader" hidden><div id="stat"></div><progress id="bar" max="6236"></progress><div class="nightrow"><select id="night" aria-label="انتخاب شب"></select><div id="range" class="muted"></div></div><div class="compacttools"><button id="prev" aria-label="صفحه قبل"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="display:block;margin:auto;direction:ltr;transform:none" fill="none"><polyline points="9 5 16 12 9 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="toolpair"><button id="searchOpen" aria-label="جست‌وجوی سوره و آیه"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button><button id="audioOpen" aria-label="تلاوت قرآن"><svg viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14h4v7H5a2 2 0 0 1-2-2zM21 14h-4v7h2a2 2 0 0 0 2-2z"/></svg></button><button id="inkOpen" type="button" aria-label="ضخامت خط آیات" title="ضخامت خط آیات" aria-controls="inkBox" aria-expanded="false"><span aria-hidden="true">آ</span></button><button id="giftOpen" aria-label="هدیه یک آیه"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C2 8 5 0 9 3l3 5 M12 8c10 0 7-8 3-5z"/></svg></button></div><button id="next" aria-label="صفحه بعد"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="display:block;margin:auto;direction:ltr;transform:none" fill="none"><polyline points="15 5 8 12 15 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="inkBox" inert><div><div class="inkPanel"><strong>ضخامت خط آیات</strong><div role="group" aria-label="ضخامت خط آیات"><button type="button">معمولی</button><button type="button">متوسط</button><button type="button">ضخیم</button></div></div></div></div><div id="pageinfo" class="muted"></div><div id="pagestat" class="muted"></div><progress id="pagebar" max="50" value="0"></progress><div class="qframe"><div id="sheet" class="sheet arabic" lang="ar"></div><div class="pagefoot"><span class="medal" id="globalPage"></span></div></div><div id="detail" class="detail" hidden></div><div class="controls"><button id="prev2">صفحه قبل</button><button id="next2">صفحه بعد</button></div><p class="muted" id="storage" role="status" hidden></p></section></main><div id="veil" class="veil" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="بستن">×</button><h2 id="modalTitle"></h2><input id="query" type="search" placeholder="نام سوره، یک واژه یا بخشی از آیه…" autocomplete="off"><div id="results" class="results"></div><p id="chosen"></p><label>شماره آیه <select id="ayah"></select></label><div id="giftOptions" hidden><label><input type="checkbox" id="includeTranslation"> افزودن ترجمه حسین انصاریان</label><label style="display:block"><input type="checkbox" id="includeBahrampour"> افزودن ترجمه ابوالفضل بهرام‌پور</label><div id="giftWarning" class="translationWarning" hidden>ترجمهٔ بهرام‌پور برای این آیه در دست بررسی است. برای هدیه می‌توانی ترجمهٔ حسین انصاریان را انتخاب کنی.</div><div id="preview" class="preview"></div><button id="copyGift">کپی هدیه</button><button id="shareGift">اشتراک‌گذاری</button><p id="feedback" role="status"></p></div><button id="go">رفتن به آیه</button></div></div><script id="miqat-recitation">const miqatLabels=(()=>{
   function star(){
     const node=document.createElement('i');
     node.className='ayahJewel';node.setAttribute('aria-hidden','true');
@@ -1190,8 +1213,21 @@ function enter(){
 function run(){
  clearTimeout(timer);window.scrollTo(0,0);
  hub.hidden=true;intro.hidden=false;home.className='cover nRun';if(motion.matches)home.querySelector('.nBrand').style.visibility='hidden';
- timer=setTimeout(enter,motion.matches?3500:8250);
+ align27();
+ timer=setTimeout(enter,motion.matches?3500:9600);
 }
+function align27(){
+ if(home.hidden||intro.hidden||motion.matches)return;
+ const seal=home.querySelector('.nSeal').getBoundingClientRect(),tw=home.querySelector('.nTwins').getBoundingClientRect();
+ const unit=seal.width/130;
+ for(const [cls,delta] of [['.nBook',-11],['.nDome',-39]]){
+  const symbol=home.querySelector(cls);
+  symbol.style.setProperty('--ratio',unit*64/94);
+  symbol.style.setProperty('--lift',(seal.top+(65+delta+41*.64)*unit-tw.top-38.54)+'px');
+ }
+}
+window.addEventListener('resize',align27);
+document.fonts.ready.then(align27);
 home.querySelector('.nSkip').onclick=enter;
 home.querySelector('.nReplay').onclick=run;
 const previous=show;
@@ -1323,5 +1359,23 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnim
 window.addEventListener('resize',refresh);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',schedule);
 photo.addEventListener('load',refresh);document.fonts.ready.then(refresh);
 reduced.addEventListener?.('change',refresh);schedule();
+})();
+</script><script>
+(()=>{
+ const trigger=$('inkOpen'),box=$('inkBox'),opts=[...box.querySelectorAll('button')],key='miqatInk27';
+ function openInk(open){
+  trigger.setAttribute('aria-expanded',String(open));box.toggleAttribute('inert',!open);
+ }
+ function weight(i){
+  $('sheet').style.setProperty('--miqatInk',['0px','min(.012em,.46px)','min(.023em,.83px)'][i]);
+  opts.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  trigger.classList.toggle('inkOn',i>0);trigger.setAttribute('aria-label','ضخامت خط آیات، '+opts[i].textContent);
+ }
+ let saved=0;try{saved=Number(localStorage.getItem(key))}catch{}
+ weight([1,2].includes(saved)?saved:0);
+ trigger.onclick=()=>openInk(box.hasAttribute('inert'));
+ opts.forEach((b,i)=>b.onclick=()=>{weight(i);try{localStorage.setItem(key,String(i))}catch{}});
+ document.addEventListener('click',e=>{if(!box.hasAttribute('inert')&&!box.contains(e.target)&&!trigger.contains(e.target))openInk(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hasAttribute('inert')){openInk(false);trigger.focus()}});
 })();
 </script></body></html>
