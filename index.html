@@ -272,7 +272,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       btn.append(title,count);
       if(aliases.length){
         const note=document.createElement('span');
-        note.textContent='نام‌ها و القاب دیگر • '+aliases.join('، ');
+        note.textContent='نام‌ها و القاب دیگر: '+aliases.join('، ');
         btn.append(note);
       }
       btn.onclick=()=>{reset();choose(name,1,true)};
