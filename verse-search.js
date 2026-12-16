@@ -336,6 +336,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
     const terms=words(query.value);
     box.scrollTop=0;
     box.replaceChildren();
+    if(!query.value.trim())return;
     suggest(query.value);
     if(!terms.length) return;
     $('chosen').hidden=$('ayah').closest('label').hidden=$('go').hidden=true;
