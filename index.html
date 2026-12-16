@@ -1084,51 +1084,102 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
     for(const w of forms.keys())relatives.delete(w);
     const exact=hits.filter(h=>h.best<10000).length;
     const sum=arr=>arr.reduce((a,b)=>a+b,0);
-    const panel=document.createElement('section');
-    panel.className='wordStats';
-    const grid=document.createElement('div');
-    for(const [label,value] of [
-      ['تکرار با پیشوندها',sum(matched.map(x=>x.count))],
-      ['صورت هم‌ریشهٔ دیگر',relatives.size],
-      ['آیهٔ دقیق',exact],['آیهٔ تقریبی',hits.length-exact]
-    ]){
-      const cell=document.createElement('div'),num=document.createElement('b');
-      num.textContent=f(value);
-      cell.append(num,label);grid.append(cell);
+    const el=(tag,cls,text)=>{
+      const x=document.createElement(tag);x.className=cls;
+      if(text!==undefined)x.textContent=text;
+      return x;
+    };
+    const icon=(path)=>{
+      const x=el('span','wIcon');
+      x.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="'+path+'"/></svg>';
+      return x;
+    };
+    const total=sum([...forms.values()]),raw=forms.get(word)||0;
+    const panel=el('section','wordStats'),hero=el('div','wHero'),grid=el('div','wGrid');
+    panel.setAttribute('aria-label','آمار واژه');
+    const crest=el('span','wCrest');
+    crest.innerHTML='<svg viewBox="0 0 44 44" aria-hidden="true"><use href="#mnCorner" transform="translate(1 1) scale(1.75)"/></svg>';
+    hero.append(crest,el('bdi','wQuery',query.value.trim()));
+    if(roots.size)hero.append(el('span','wRoot','ریشهٔ‌ '+[...roots].join('، ')));
+    panel.append(hero,grid);
+    const info=el('div','wInfo');
+    info.id='wordInfo31';info.hidden=true;
+    const paths=[
+      'M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5',
+      'M12 21V10m0 5C5 15 3 12 3 7c5 0 9 2 9 8Zm0-4c0-6 4-8 9-8 0 5-2 8-9 8Z',
+      'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM8 12l3 3 5-6',
+      'M3 10c6-8 12 8 18 0M3 16c6-8 12 8 18 0'
+    ];
+    const controls=[];
+    for(const [i,[title,n]] of [['تکرار با پیشوندها',total],['صورت هم‌ریشهٔ دیگر',relatives.size],['آیهٔ دقیق',exact],['آیهٔ تقریبی',hits.length-exact]].entries()){
+      const cell=el(i<2?'button':'div','wScore');
+      const metric=el('span','wMetric');
+      metric.append(icon(paths[i]),el('b','',f(n)));
+      cell.append(metric,el('span','wLabel',title));
+      if(i<2){cell.type='button';controls.push(cell)}
+      grid.append(cell);
     }
-    panel.append(grid);
-    const info=document.createElement('details'),caption=document.createElement('summary');
-    caption.textContent=roots.size?'ریشه‌ '+[...roots].join('، ')+' • '+f(sum([...relatives.values()]))+' تکرار سایر صورت‌ها':'جزئیات شمارش';
-    info.append(caption);
-    const raw=forms.get(word)||0;
-    const counts=document.createElement('div');
-    counts.textContent='عین نوشتهٔ شما '+f(raw)+' بار، سایر صورت‌های دقیق '+f(sum([...forms.values()])-raw)+' بار';
-    info.append(counts);
-    if(forms.size){
-      const exactList=document.createElement('div');
-      exactList.textContent='صورت‌های دقیق: '+[...forms].map(([w,n])=>w+' ('+f(n)+')').join('، ');
-      info.append(exactList);
+    const toggle=el('button','wToggle','جزئیات واژه و هم‌ریشه‌ها');
+    toggle.type='button';controls.push(toggle);
+    const change=(open)=>{
+      info.hidden=!open;
+      controls.forEach(b=>b.setAttribute('aria-expanded',String(open)));
+      toggle.textContent=open?'بستن جزئیات':'جزئیات واژه و هم‌ریشه‌ها';
+      if(open&&toggle.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom-105){
+        box.scrollTop+=panel.getBoundingClientRect().top-box.getBoundingClientRect().top;
+      }
+    };
+    controls.forEach(b=>{
+      b.setAttribute('aria-controls',info.id);b.setAttribute('aria-expanded','false');
+      b.onclick=()=>change(info.hidden);
+    });
+    panel.append(toggle,info);
+    const title=(s)=>el('h4','wTitle',s);
+    const countRow=(label,value)=>{
+      const row=el('div','wRow');row.append(el('span','',label),el('strong','',f(value)+' بار'));return row;
+    };
+    info.append(title('شمارش واژه'),countRow('عین نوشتهٔ شما',raw),countRow('سایر صورت‌های دقیق',total-raw));
+    function chips(map,caption){
+      const sorted=[...map].sort((a,b)=>b[1]-a[1]);
+      if(!sorted.length)return;
+      const list=el('div','wForms'),head=el('div','wSub',caption),more=el('button','wMore');
+      more.type='button';
+      let shown=0;
+      function paint(){
+        const end=Math.min(shown+8,sorted.length);
+        for(;shown<end;shown++){
+          const [name,n]=sorted[shown];
+          const item=el('div','wForm'),w=el('bdi','wTerm',name),v=el('span','wCount',f(n));
+          w.lang='ar';v.setAttribute('aria-label',f(n)+' بار');
+          item.append(w,v);list.append(item);
+        }
+        more.hidden=shown===sorted.length;
+        more.textContent='نمایش '+f(Math.min(8,sorted.length-shown))+' مورد دیگر';
+      }
+      more.onclick=paint;paint();
+      info.append(head,list,more);
     }
-    grid.firstElementChild.setAttribute('role','button');
-    grid.firstElementChild.tabIndex=0;
-    grid.firstElementChild.setAttribute('aria-expanded','false');
-    info.ontoggle=()=>grid.firstElementChild.setAttribute('aria-expanded',String(info.open));
-    grid.firstElementChild.onclick=()=>info.open=!info.open;
-    grid.firstElementChild.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();info.open=!info.open}};
-
-    if(roots.size){
-      const detail=document.createElement('div');
-      detail.textContent=[...roots].map(root=>'ریشهٔ '+root+' • '+f(lemmas[root]||0)+' مدخل واژگانی • '+f(sum(dict.filter(x=>x.root===root).map(x=>x.count)))+' تکرار در کل قرآن').join(' / ');
-      info.append(detail);
+    chips(forms,'صورت‌های دقیق');
+    for(const root of roots){
+      const group=dict.filter(x=>x.root===root);
+      const n=sum(group.map(x=>x.count));
+      const heading=title('ریشهٔ '+root);
+      const metric=el('div','wSummary');
+      metric.append(el('span','',f(lemmas[root]||0)+' مدخل واژگانی'),el('strong','',f(n)+' تکرار در قرآن'));
+      info.append(heading,metric);
+      const same=sum(matched.filter(x=>x.root===root).map(x=>x.count));
+      const bar=el('div','wBar'),part=el('div','');
+      part.style.width=(100*same/n)+'%';bar.append(part);bar.setAttribute('aria-hidden','true');
+      const legend=el('div','wLegend');
+      legend.append(el('span','',f(same)+' دقیق'),el('span','',f(n-same)+' سایر صورت‌ها'));
+      info.append(bar,legend);
     }
-    if(relatives.size){
-      const list=document.createElement('p');
-      list.textContent=[...relatives].sort((a,b)=>b[1]-a[1]).map(([w,n])=>w+' ('+f(n)+')').join('، ');
-      info.append(list);
-    }
+    if(relatives.size)chips(relatives,'هم‌ریشه‌ها به ترتیب تکرار');
+    const source=el('details','wSource');
+    source.append(el('summary','','روش شمارش و منابع'));
     const note=document.createElement('div');
     note.innerHTML='مبنای شمارش، واژهٔ کامل بدون حرکات در <a href="https://tanzil.net/" target="_blank" rel="noopener">تنزیل</a> است. در شمارش دقیق، پیشوندهای دستوریِ مشخص‌شده در پیکره و برخی تفاوت‌های رسم‌الخط پذیرفته می‌شوند. صورت‌های هم‌ریشه بر پایهٔ <a href="https://corpus.quran.com/" target="_blank" rel="noopener">پیکرهٔ عربی قرآن</a> بدون صورت‌های دقیق شمرده می‌شوند. برای نام‌های محمد و احمد، ریشهٔ حمد به‌صورت تکمیلی لحاظ شده است. آیات دقیق در شمار تقریبی تکرار نمی‌شوند.';
-    info.append(note);panel.append(info);box.append(panel);
+    source.append(note);info.append(source);box.append(panel);
   }
   const query=$('query'), box=$('results');
   const css=document.createElement('style');
@@ -1139,12 +1190,57 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
 .named .aliasList{grid-column:1/-1;min-width:0;font-size:12px;line-height:1.9;color:#fff8e4;text-align:justify;text-align-last:right;text-justify:inter-word;direction:rtl}
 .named .aliasList bdi{display:inline-block;white-space:nowrap;word-break:normal;overflow-wrap:normal}
 .named small{color:#ffdc91}
-.wordStats{margin:8px 2px;color:#143e32;font-size:12px;line-height:1.9;text-align:right}
-.wordStats>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.wordStats>div>div{display:flex;align-items:center;gap:6px;background:#eef4ed;padding:4px 7px;border-radius:8px}
-.wordStats [role=button]{cursor:pointer}.wordStats b{font-size:16px}.wordStats details{margin:5px 0}.wordStats summary{cursor:pointer;color:#63501d}
-.wordStats details p{max-height:125px;overflow:auto;line-height:2;font:16px/2 Quran,serif}
-.wordStats a{color:#145344;text-decoration:underline}
+#veil .panel:has(.wordStats){padding:12px;max-height:92dvh;box-sizing:border-box}
+#veil .panel:has(.wordStats) h2{font-size:clamp(17px,5.2vw,22px);line-height:2.1}
+#veil .panel:has(.wordStats) .close{margin:0;width:36px;height:36px;padding:0}
+#veil .panel:has(.wordStats) #query{margin:6px 0 4px;box-sizing:border-box;padding:8px 11px}
+#results:has(.wordStats){max-height:min(65dvh,calc(92dvh - 136px));scrollbar-width:thin;scrollbar-color:#c5ab73 transparent}
+#results .wordStats{margin:6px 2px 10px;padding:0;text-align:right;font:500 14px/1.75 Qaf,sans-serif;color:#143f36;border:1px solid #d5bd85;border-radius:17px 6px;background:#fffdf6;overflow:hidden}
+.wordStats *{box-sizing:border-box}
+.wHero{display:flex;align-items:center;gap:9px;padding:8px 11px;background:linear-gradient(112deg,#0b3937,#16594b);color:#fff3cd;isolation:isolate;position:relative;border-bottom:2px solid #d4ae63}
+.wHero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(45deg,transparent 0 12px,#f1d9980b 12px 13px),repeating-linear-gradient(-45deg,transparent 0 12px,#f1d9980b 12px 13px)}
+.wCrest,.wCrest svg{display:block;width:34px;height:34px;flex:none}
+.wQuery{font-size:21px;font-weight:900;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.wRoot{margin-inline-start:auto;border:1px solid #dabb735e;border-radius:15px 5px;padding:2px 10px;color:#ffe4a0;background:#092d2e80;font-size:13px;flex:none;max-width:60%}
+.wGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#e6dec7}
+#results .wScore{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;border:0;border-radius:0;margin:0;padding:5px 1px 7px;background:#fffef9;color:#164b3c;width:100%;font:inherit;box-shadow:none}
+#results button.wScore{background:#f7f8ef}
+.wMetric{display:flex;gap:6px;align-items:center;font-size:21px;line-height:1.45}
+.wMetric b{font-weight:900}
+.wLabel{font-size:clamp(12px,3.55vw,14px);line-height:1.65;text-align:center}
+.wIcon{display:grid;width:19px;color:#168371}
+.wScore:last-child .wIcon{color:#99621e}
+#results .wToggle,#results .wMore{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:40px;padding:6px 4px;text-align:center;margin:0;border-radius:0;font:800 13px/1.75 Qaf,sans-serif;color:#70501c;background:#f8efd8;border-top:1px solid #ebdab0}
+.wToggle:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 0 1.8px 1.8px;transform:rotate(-45deg);transition:transform .23s}
+.wToggle[aria-expanded=true]:after{transform:rotate(135deg)}
+#results .wScore:focus-visible,#results .wToggle:focus-visible{outline-offset:-3px}
+.wInfo{padding:0 12px 10px}
+.wTitle{display:flex;align-items:center;gap:8px;font-size:15px;color:#115949;margin:12px 0 5px}
+.wTitle:after{content:"";height:1px;flex:1;background:linear-gradient(to left,#cbaf72,transparent)}
+.wTitle:before{content:"";width:7px;height:7px;background:#cda555;transform:rotate(45deg);border:1px solid #f3e7c4;outline:1px solid #cda555;margin-inline:3px}
+.wRow,.wSummary,.wLegend{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 0;font-size:13px;flex-wrap:wrap}
+.wRow strong,.wSummary strong{font-weight:900}
+.wSub{margin:7px 0 6px;font-size:13px;color:#72551d;font-weight:800}
+.wForms{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(103px,100%),1fr))}
+.wForm{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:4px 8px;min-height:38px;border-radius:10px 4px;background:#eef5ed;border:1px solid #dce8da}
+.wForm:only-child{justify-content:center;gap:15px}
+.wTerm{font:18px/1.65 Quran,serif;overflow-wrap:anywhere}
+.wCount{font:800 14px/1.8 Qaf,sans-serif;min-width:25px;text-align:center;border-radius:8px 3px;padding-inline:5px;color:#fff4cd;background:#165749}
+#results .wMore{background:transparent;color:#136354;border:0}
+.wBar{display:flex;background:#deb969;border-radius:5px;height:6px;overflow:hidden;margin:6px 0}
+.wBar>div{background:#13816a}
+.wLegend{font-size:12px}.wLegend span:before{content:"";display:inline-block;width:8px;height:8px;background:#13816a;border-radius:3px;margin-inline-end:5px}
+.wLegend span+span:before{background:#deb969}
+.wSource{margin-top:9px;padding-top:5px;border-top:1px solid #dfd6ba}
+.wSource summary{cursor:pointer;color:#665126;padding:4px 0;font-size:13px}
+.wSource div{font-size:13px;line-height:2;text-align:justify}
+.wSource a{color:#075b45;text-decoration:underline}
+#results .wordStats+div[role=status]{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#155242}
+#results .wordStats+div[role=status]:before,#results .wordStats+div[role=status]:after{content:"";width:19%;height:1px;background:#d6bd83}
+#results .wordStats~button.verseHit{border-radius:13px 5px;gap:10px;border-color:#dac593;background:#fffef9;padding:7px 9px}
+#results .wordStats~button.verseHit small{background:#ecf4ec;padding:3px 7px;border-radius:10px 4px;color:#105347;font-size:12px;font-weight:800}
+@media(prefers-reduced-motion:no-preference){.wInfo:not([hidden]){animation:wOpen31 .24s ease-out}}
+@keyframes wOpen31{from{opacity:0;transform:translateY(-5px)}}
 `;
   document.head.append(css);
   let timer;
