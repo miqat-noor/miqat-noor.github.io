@@ -87,17 +87,24 @@
     $('go').hidden=mode==='gift';
   }
   for(const id of ['searchOpen','giftOpen','closeModal']) $(id).addEventListener('click',reset);
-  $('searchOpen').addEventListener('click',()=>{query.value='';query.focus()});
+  $('searchOpen').addEventListener('click',()=>{$('modalTitle').textContent='جست‌وجوی سوره و متن آیات';query.value='';query.focus()});
   query.oninput=()=>{
     reset();
     const terms=words(query.value);
     box.scrollTop=0;
     original.call(query);
-    if(terms.length<2) return;
+    if(terms.length<2) {
+      if(terms.length && !box.childElementCount) box.textContent='برای یافتن آیه، یک کلمهٔ دیگر هم بنویسید.';
+      return;
+    }
     if(!box.childElementCount) box.replaceChildren();
     $('chosen').hidden=$('ayah').closest('label').hidden=$('go').hidden=true;
     for(const btn of box.children) btn.addEventListener('click',reset);
+    const busy=document.createElement('div');
+    busy.textContent='در حال جست‌وجوی آیات…';
+    box.append(busy);
     timer=setTimeout(()=>{
+      busy.remove();
       if(mode!=='search'||$('veil').hidden) return;
       const hits=search(terms), status=document.createElement('div');
       status.setAttribute('role','status');
@@ -137,4 +144,16 @@
       more();
     },140);
   };
+
+  const phrase=new URLSearchParams(location.search).get('search');
+  if(phrase) {
+    show('reader');
+    document.fonts.ready.then(()=>{
+      openModal('search');
+      $('modalTitle').textContent='جست‌وجوی سوره و متن آیات';
+      query.value=phrase;
+      query.oninput();
+      history.replaceState(null,'',location.pathname);
+    });
+  }
 })();
