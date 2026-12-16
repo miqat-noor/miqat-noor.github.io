@@ -1,12 +1,19 @@
-const VERSION='v15', CACHE='miqat-noor-'+VERSION;
+const CACHE='miqat-noor-v16';
 const root=new URL('./',self.location.href);
 const index=new URL('index.html',root).href;
+const reader=url=>url.origin===root.origin && [root.pathname,new URL(index).pathname].includes(url.pathname);
+const clientsForReader=async()=> (await self.clients.matchAll({type:'window'})).filter(c=>reader(new URL(c.url)));
+
+async function validated(response){
+  if(response.status!==200 || response.redirected || !response.headers.get('content-type')?.includes('text/html')) throw Error('Unavailable');
+  const html=await response.clone().text();
+  if(!html.includes('/* miqat-auto-update */') || !html.includes('id="verse-search-') || !html.trimEnd().endsWith('</body></html>')) throw Error('Incomplete reader');
+  return html;
+}
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
-  // Pin a complete, self-contained reader even if a CDN still has the old page.
-  const page=await fetch(index+'?release='+VERSION,{cache:'no-store'});
-  if(!page.ok || !(await page.clone().text()).includes('id="verse-search-'+VERSION+'"'))
-    throw Error('Reader update is not ready');
+  const page=await fetch(index+'?release=16',{cache:'no-store'});
+  await validated(page);
   const cache=await caches.open(CACHE);
   await cache.put(index,page);
   await Promise.allSettled(['manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png']
@@ -14,20 +21,51 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await self.skipWaiting();
 })()));
 
+function supportsRefresh(client){
+  return new Promise(resolve=>{
+    const channel=new MessageChannel();
+    const timer=setTimeout(()=>{channel.port1.close();resolve(false)},1800);
+    channel.port1.onmessage=()=>{clearTimeout(timer);channel.port1.close();resolve(true)};
+    client.postMessage('miqat:probe',[channel.port2]);
+  });
+}
+
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  const keys=await caches.keys();
+  const old=(await caches.keys()).filter(k=>k.startsWith('miqat-noor-')&&k!==CACHE);
   await self.clients.claim();
-  // Refresh only an explicitly requested search, never interrupt a reading session.
-  const tabs=await self.clients.matchAll({type:'window'});
-  Promise.allSettled(tabs.filter(tab=>new URL(tab.url).searchParams.has('search'))
-    .map(tab=>tab.navigate(tab.url)));
-  await Promise.all(keys.filter(k=>k.startsWith('miqat-noor-')&&k!==CACHE).map(k=>caches.delete(k)));
+  if(old.length){
+    // Legacy readers cannot listen for updates. Schedule navigation without
+    // awaiting the fetch, which itself must wait for activation to finish.
+    await Promise.allSettled((await clientsForReader()).map(async c=>{
+      if(!await supportsRefresh(c)) c.navigate(c.url).catch(()=>{});
+    }));
+    await Promise.all(old.map(k=>caches.delete(k)));
+  }
 })()));
 
+let pending;
+async function syncReader(){
+  const cache=await caches.open(CACHE), old=await cache.match(index);
+  const headers=new Headers();
+  const etag=old?.headers.get('etag');
+  if(etag) headers.set('If-None-Match',etag);
+  const page=await fetch(index,{cache:'no-store',headers});
+  if(page.status===304 || (etag && page.headers.get('etag')===etag)) return;
+  if(old && Date.parse(page.headers.get('last-modified'))<Date.parse(old.headers.get('last-modified'))) return;
+  const content=await validated(page);
+  if(old && content===await old.text()) return;
+  await cache.put(index,page);
+  for(const tab of await clientsForReader()) tab.postMessage('miqat:refresh');
+}
+self.addEventListener('message',event=>{
+  if(event.data!=='miqat:check') return;
+  pending??=syncReader().catch(()=>{}).finally(()=>{pending=null});
+  event.waitUntil(pending);
+});
 self.addEventListener('fetch',event=>{
-  const req=event.request, url=new URL(req.url);
-  if(req.method!=='GET'||url.origin!==root.origin) return;
-  const reader=req.mode==='navigate' && [root.pathname,new URL(index).pathname].includes(url.pathname);
+  const req=event.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==root.origin)return;
+  const page=req.mode==='navigate'&&reader(url);
   event.respondWith(caches.open(CACHE).then(async cache=>
-    (await cache.match(reader?index:req)) || fetch(req)));
+    (await cache.match(page?index:req)) || fetch(req)));
 });
