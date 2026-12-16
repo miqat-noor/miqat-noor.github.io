@@ -145,7 +145,14 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       btn.append(title,count);
       if(aliases.length){
         const note=document.createElement('span');
-        note.textContent='نام‌ها و القاب دیگر: '+aliases.join('، ');
+        note.className='aliasList';
+        ['نام‌ها و القاب دیگر:',...aliases].forEach((label,i)=>{
+          const part=document.createElement('bdi');
+          part.dir='rtl';
+          part.textContent=label+(i && i<aliases.length?'،':'');
+          if(i) note.append(' ');
+          note.append(part);
+        });
         btn.append(note);
       }
       btn.onclick=()=>{reset();choose(name,1,true)};
@@ -256,7 +263,8 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
   css.textContent+=`
 #results{max-height:49dvh;overscroll-behavior:contain}
 #results button.surah-result.named{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;padding:8px 11px;background:#164b3c;color:#fff9dd;border:1px solid #c9ab69;border-radius:11px;margin:6px auto;white-space:normal}
-.named span{grid-column:1/-1;font-size:12px;line-height:1.9;color:#fff8e4}
+.named .aliasList{grid-column:1/-1;min-width:0;font-size:12px;line-height:1.9;color:#fff8e4;text-align:justify;text-align-last:right;text-justify:inter-word;direction:rtl}
+.named .aliasList bdi{display:inline-block;white-space:nowrap;word-break:normal;overflow-wrap:normal}
 .named small{color:#ffdc91}
 .wordStats{margin:8px 2px;color:#143e32;font-size:12px;line-height:1.9;text-align:right}
 .wordStats>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}
