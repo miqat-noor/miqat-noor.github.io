@@ -420,6 +420,94 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
 `;
   document.head.append(css);
   let timer;
+  css.textContent+=`#results .mnStudy{padding:0;margin:8px 0 12px;border:1px solid #cfae67;border-radius:17px 5px;background:#fffdf6;overflow:hidden;font-size:14px;line-height:1.9;text-align:right}
+#results .mnStudy h3,#results .mnStudy summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;padding:9px 12px;font-size:1em;font-weight:700}
+#results .mnStudy h3{background:linear-gradient(115deg,#113d35,#19634e);color:white}
+.mnStudy h3:before{content:'۞';color:#ffdc91;font:21px serif}
+.mnStudy small{font-size:.91em;margin-inline-start:auto;font-weight:500}
+.mnStudy summary{cursor:pointer;border-top:1px solid #e8dfc7;min-height:44px;color:#114838}
+.mnStudy summary:after{content:'';width:6px;height:6px;border:solid #97651c;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px}
+.mnStudy details[open] summary{background:#f9efd6}
+.mnStudy details[open] summary:after{transform:rotate(225deg)}
+.mnStudy details>div{padding:10px 13px;color:#233e35}
+.mnStudy strong{display:block;color:#126048;margin-top:8px}
+#results .mnStudy p{margin:5px 0;line-height:1.95;font-size:1em}
+#results .mnStudy a{display:block;padding:7px 0;color:#745016;font-size:.95em;text-underline-offset:4px}
+#results .mnStudy button{display:block;text-align:center;padding:8px;font-size:1em;background:#e6f3eb;color:#104736;width:100%;border:1px solid #b1d1c2;border-radius:10px;box-shadow:none}
+`;
+  function openHit(row){
+    reset();
+    choose(row.name,row.n);
+    $('go').click();
+    requestAnimationFrame(()=>{
+      const nodes=[...$('sheet').querySelectorAll('.verse')].filter(v=>v.dataset.sura===row.name && +v.dataset.ayah===row.n);
+      nodes.forEach(v=>v.classList.add('found'));
+      nodes[0]?.scrollIntoView({block:'center'});
+      setTimeout(()=>nodes.forEach(v=>v.classList.remove('found')),4000);
+    });
+  }
+  // Only add a verse after checking both linked passages. Reading suggestions never generate hits.
+  const studies=[
+    [5,55,'آیهٔ ولایت','ولایت|امامت|امام علی|حضرت علی|ولایت علی|ولایت امام علی|امیرالمؤمنین|انگشتر|زکات در رکوع|شیعه',3,'۱۸','در روایتی از امام باقر (ع)، این آیه با فرمان خدا به پیامبر (ص) دربارهٔ ولایت حضرت علی (ع) پیوند داده شده است.','5-al-maidah/verses-55-56','در بحث آیات ۵۵ و ۵۶، علامه معنای «ولی» را بررسی می‌کند و روایات بخشیدن انگشتر به نیازمند در حال رکوع را می‌آورد.'],
+    [5,67,'آیهٔ تبلیغ','ولایت|امامت|امام علی|غدیر|غدیر خم|ابلاغ ولایت|ولایت علی|ولایت امام علی|امیرالمؤمنین|شیعه',3,'۶ تا ۸','نویسندگان با استناد به گزارش‌های شأن نزول، پیام مورد تأکید آیه را اعلام ولایت امام علی (ع) می‌دانند.','5-al-maidah/verse-67','علامه اهمیت پیام و وعدهٔ حفاظت از پیامبر (ص) را بررسی می‌کند و در بخش روایی به واقعهٔ غدیر می‌پردازد.'],
+    [5,3,'آیهٔ اکمال دین','ولایت|امامت|امام علی|غدیر|غدیر خم|اکمال|اتمام نعمت|ولایت علی|ولایت امام علی|شیعه',1,'۲۱ تا ۲۴','در تفسیر فراز «الْیَوْمَ أَکْمَلْتُ»، کامل شدن دین و تمام شدن نعمت با اعلام امامت حضرت علی (ع) در غدیر پیوند داده می‌شود.','5-al-maidah/verses-1-3','علامه ارتباط میان ناامیدی کافران و کامل شدن دین را تحلیل می‌کند و روایات نزول این فراز در غدیر را می‌سنجد.'],
+    [4,59,'آیهٔ اولی‌الامر','ولایت|امامت|اطاعت|اولوالامر|اهل بیت|عصمت|عصمت امامان|ائمه|شیعه',2,'۳۱','در روایتی از امام باقر (ع)، اولی‌الامر به امامان از نسل حضرت علی (ع) و حضرت فاطمه (س) تفسیر شده است.','4-al-nisa/verses-59-70','علامه از فرمان بی‌قید به اطاعت، ضرورت مصونیت اولی‌الامر از خطا و گناه را نتیجه می‌گیرد.'],
+    [33,33,'آیهٔ تطهیر','اهل بیت|اهل بیت پیامبر|عترت|عصمت|عصمت اهل بیت|اصحاب کسا|پنج تن|حدیث کسا|حضرت زهرا|امام حسن|امام حسین|امام علی|شیعه',1,'۱۵ تا ۱۷','تفسیر راهنما از فراز پایانی آیه دربارهٔ پاکی اهل‌بیت (ع)، عصمت آنان را برداشت می‌کند.','33-al-ahzab/verses-28-35','علامه در بحث آیهٔ تطهیر، اهل‌بیت را در این فراز پیامبر (ص)، حضرت علی (ع)، حضرت فاطمه (س)، امام حسن (ع) و امام حسین (ع) می‌داند.'],
+    [2,124,'امامت حضرت ابراهیم (ع)','امامت|امامت ابراهیم|عهد الهی|عصمت|منصب امامت|شیعه',4,'۵ تا ۷ و ۱۱','پس از موفقیت حضرت ابراهیم (ع) در آزمون‌ها، خداوند مقام امامت را به او بخشید. امامت در این تفسیر عهدی الهی است.','2-al-baqarah/verse-124','علامه با بررسی فراز پایانی آیه دربارهٔ نرسیدن عهد الهی به ستمگران، به ضرورت عصمت امام می‌پردازد.']
+  ];
+  const topicKey=s=>fold(clean(s)).replace(/[^\p{L}]/gu,'').replace(/^ايه/,'');
+  function topical(input){
+    const key=topicKey(input);
+    if(!key)return false;
+    const alias={'حضرتعلي':'امامعلي','عليبنابيطالب':'امامعلي','ولايتحضرتعلي':'ولايتامامعلي'};
+    const matches=studies.filter(d=>[d[2],...d[3].split('|')].some(w=>topicKey(w)===(alias[key]||key)));
+    if(!matches.length)return false;
+    const make=(parent,tag,label)=>{
+      const el=document.createElement(tag);el.textContent=label;parent.append(el);return el;
+    };
+    const link=(parent,label,url)=>{
+      const a=make(parent,'a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    };
+    const group=make(box,'section','');group.className='mnStudy';
+    make(make(group,'h3','مطالعهٔ موضوعی'),'small',f(matches.length)+' آیهٔ منتخب');
+    for(const [s,n,title,aliases,part,note,r,path,m] of matches){
+      const name=names[s-1].name;
+      const item=make(group,'details','');
+      const head=make(item,'summary',title);
+      make(head,'small',name+'، آیهٔ '+f(n));
+      const body=make(item,'div','');
+      const go=make(body,'button','مشاهدهٔ آیه در مصحف');
+      go.type='button';go.onclick=()=>openHit({name,n});
+      make(body,'strong','خلاصهٔ تفسیر راهنما');
+      make(body,'p',r);
+      link(body,'راهنما، نکتهٔ '+note,'https://persianquran.com/tafasir/rahnama/'+s+'/'+(part===1?'':part+'/')+'#a'+n);
+      make(body,'strong','خلاصهٔ المیزان · علامه طباطبایی');
+      make(body,'p',m);
+      link(body,'مطالعهٔ ترجمهٔ انگلیسی المیزان','https://almizan.org/chapter-'+path);
+      if(s===5&&n===67){
+        make(body,'strong','پیام قرآن · آیت‌الله مکارم شیرازی');
+        make(body,'p','برای مطالعهٔ بیشتر دربارهٔ غدیر، جلد ۹، امامت در قرآن، صفحهٔ ۱۸۲ به بعد. این نشانی از ارجاع شمارهٔ ۹ مقالهٔ «اثبات امامت در قرآن» نقل شده است.');
+        link(body,'مقالهٔ مجمع جهانی شیعه‌شناسی','https://shiastudies.com/fa/اثبات-امامت-قرآن/');
+      }
+    }
+    const guide=make(group,'details','');
+    make(guide,'summary','راهنمای منابع و مطالعهٔ بیشتر');
+    const body=make(guide,'div','');
+    make(body,'p','این گزیده بر پایهٔ تفسیر راهنما و ترجمهٔ انگلیسی المیزان تنظیم شده است. عبارت‌ها خلاصه‌اند. برای مطالعهٔ متن منابع، اتصال اینترنت لازم است.');
+    const catalog=(id)=>'https://www.ghbook.ir/index.php?option=com_dbook&book_id='+id+'&task=viewbook&lang=fa';
+    make(body,'strong','پیام قرآن · آیت‌الله مکارم شیرازی');
+    link(body,'جلد ۹، امامت و ولایت در قرآن مجید',catalog(1010951009));
+    make(body,'strong','فرهنگ قرآن · راهنمای جست‌وجو');
+    make(body,'p','فرهنگ قرآن، اثر اکبر هاشمی رفسنجانی و محققان مرکز فرهنگ و معارف قرآن، برای جست‌وجوی مفاهیم و یافتن آیات مرتبط.');
+    if(matches.some(d=>d[0]===2))link(body,'جلد ۲، ابابیل تا ارض موعود · برای ابراهیم',catalog(1012201002));
+    if(matches.some(d=>d[0]!==33))link(body,'جلد ۴، اطعام تا انار · برای امامت',catalog(1012201004));
+    if(matches.some(d=>d[0]===33))link(body,'جلد ۵، انبیا تا ایوب · برای اهل‌بیت',catalog(1012201005));
+    make(body,'strong','تفسیر موضوعی · آیت‌الله جوادی آملی');
+    make(body,'p','جلد اول «قرآن در قرآن» برای آشنایی با مباحث شناخت قرآن و جلد ششم «سیرهٔ پیامبران در قرآن» برای مطالعه دربارهٔ پیامبران.');
+    link(body,'فهرست آثار در کتابخانهٔ دانشگاه خاتم‌النبیین','https://library.knu.edu.af/opac/index.php?id=430&lvl=author_see');
+    make(body,'p','این سه اثر برای مطالعهٔ تکمیلی معرفی شده‌اند. نشانی جلدهای فرهنگ قرآن از بازهٔ الفبایی فهرست کتاب به دست آمده است.');
+    return true;
+  }
   function reset(){
     clearTimeout(timer);
     $('chosen').hidden=$('ayah').closest('label').hidden=false;
@@ -444,8 +532,9 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       if(mode!=='search'||$('veil').hidden) return;
       const hits=search(terms), status=document.createElement('div');
       if(terms.length===1) stats(terms[0],hits);
+      const hasTopic=topical(query.value);
       status.setAttribute('role','status');
-      status.textContent=hits.length?(terms.length===1?'آیات مرتبط':f(hits.length)+' آیه'):'آیه‌ای پیدا نشد.';
+      status.textContent=hits.length?(terms.length===1?'آیات مرتبط':f(hits.length)+' آیه'):hasTopic?'در جست‌وجوی واژگانی آیه‌ای پیدا نشد.':'آیه‌ای پیدا نشد.';
       box.append(status);
       let offset=0;
       function more(){
@@ -457,17 +546,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
           ref.append(row.name,document.createElement('br'),'آیه '+f(row.n));
           if(best>=10000) ref.append(document.createElement('br'),'تقریبی');
           b.append(start,ref);
-          b.onclick=()=>{
-            reset();
-            choose(row.name,row.n);
-            $('go').click();
-            requestAnimationFrame(()=>{
-              const nodes=[...$('sheet').querySelectorAll('.verse')].filter(v=>v.dataset.sura===row.name && +v.dataset.ayah===row.n);
-              nodes.forEach(v=>v.classList.add('found'));
-              nodes[0]?.scrollIntoView({block:'center'});
-              setTimeout(()=>nodes.forEach(v=>v.classList.remove('found')),4000);
-            });
-          };
+          b.onclick=()=>openHit(row);
           box.append(b);
         }
         offset+=30;
