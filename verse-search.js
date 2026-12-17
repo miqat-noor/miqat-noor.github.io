@@ -435,7 +435,59 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
 #results .mnStudy a{display:block;padding:7px 0;color:#745016;font-size:.95em;text-underline-offset:4px}
 #results .mnStudy button{display:block;text-align:center;padding:8px;font-size:1em;background:#e6f3eb;color:#104736;width:100%;border:1px solid #b1d1c2;border-radius:10px;box-shadow:none}
 `;
-  function openHit(row){
+  // Preserve a small, serializable description of the results, never a copy of the Quran.
+  const panel=box.closest('.panel');
+  function rememberHit({name,n}){
+    const results={
+      term:query.value,top:box.scrollTop,panelTop:panel.scrollTop,
+      expanded:Array.from(box.querySelectorAll('details'),d=>d.open),
+      stats:box.querySelector('.wInfo')?.hidden===false,
+      chips:Array.from(box.querySelectorAll('.wForms'),list=>list.childElementCount),
+      count:box.querySelectorAll('.verseHit').length
+    };
+    const previous=history.state;
+    try{
+      history.replaceState({...previous,mnStudyNav:{results}},'');
+      history.pushState({...previous,mnStudyNav:{verse:{name,n}}},'');
+    }catch{
+      // Keep navigation working even in a webview that disallows history writes.
+      try{history.replaceState(previous,'')}catch{}
+    }
+  }
+  function restoreResults(saved){
+    const info=box.querySelector('.wInfo');
+    if(saved.stats&&info?.hidden)box.querySelector('.wToggle').click();
+    box.querySelectorAll('.wForms').forEach((list,i)=>{
+      const more=list.nextElementSibling;
+      while(list.childElementCount<saved.chips[i]&&!more.hidden)more.click();
+    });
+    box.querySelectorAll('details').forEach((d,i)=>d.open=!!saved.expanded[i]);
+    const scroll=()=>{
+      if(mode!=='search'||query.value!==saved.term||$('veil').hidden)return;
+      box.scrollTop=saved.top;
+      panel.scrollTop=saved.panelTop;
+    };
+    scroll();
+    requestAnimationFrame(scroll);
+  }
+  window.addEventListener('popstate',event=>{
+    const nav=event.state?.mnStudyNav;
+    if(!nav)return;
+    if($('reader').hidden)show('reader');
+    if(nav.results){
+      reset();
+      openModal('search');
+      $('modalTitle').textContent='جست‌وجوی سوره و متن آیات';
+      query.value=nav.results.term;
+      query.blur();
+      runSearch(nav.results);
+    }else if(nav.verse){
+      if(mode!=='search')openModal('search');
+      openHit(nav.verse,false);
+    }
+  });
+  function openHit(row,remember=true){
+    if(remember)rememberHit(row);
     reset();
     choose(row.name,row.n);
     $('go').click();
@@ -515,7 +567,8 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
   }
   for(const id of ['searchOpen','giftOpen','closeModal']) $(id).addEventListener('click',reset);
   $('searchOpen').addEventListener('click',()=>{$('modalTitle').textContent='جست‌وجوی سوره و متن آیات';query.value='';query.focus()});
-  query.oninput=()=>{
+  query.oninput=()=>runSearch();
+  function runSearch(saved){
     reset();
     const terms=words(query.value);
     box.scrollTop=0;
@@ -527,7 +580,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
     const busy=document.createElement('div');
     busy.textContent='در حال جست‌وجوی آیات…';
     box.append(busy);
-    timer=setTimeout(()=>{
+    const draw=()=>{
       busy.remove();
       if(mode!=='search'||$('veil').hidden) return;
       const hits=search(terms), status=document.createElement('div');
@@ -538,7 +591,8 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       box.append(status);
       let offset=0;
       function more(){
-        for(const {row,best} of hits.slice(offset,offset+30)){
+        const batch=offset===0&&saved?Math.max(30,saved.count):30;
+        for(const {row,best} of hits.slice(offset,offset+batch)){
           const b=document.createElement('button'), start=document.createElement('span'), ref=document.createElement('small');
           b.className='verseHit';
           start.lang='ar';
@@ -549,7 +603,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
           b.onclick=()=>openHit(row);
           box.append(b);
         }
-        offset+=30;
+        offset+=batch;
         if(offset<hits.length){
           const b=document.createElement('button');
           b.textContent='نمایش نتایج بیشتر';
@@ -558,8 +612,10 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
         }
       }
       more();
-    },85);
-  };
+      if(saved)restoreResults(saved);
+    };
+    if(saved)draw();else timer=setTimeout(draw,85);
+  }
 
   const phrase=new URLSearchParams(location.search).get('search');
   if(phrase) {
