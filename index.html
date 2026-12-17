@@ -1401,11 +1401,11 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       make(body,'strong','خلاصهٔ تفسیر راهنما');
       make(body,'p',r);
       link(body,'راهنما، نکتهٔ '+note,'https://persianquran.com/tafasir/rahnama/'+s+'/'+(part===1?'':part+'/')+'#a'+n);
-      make(body,'strong','خلاصهٔ المیزان · علامه طباطبایی');
+      make(body,'strong','خلاصهٔ المیزان: علامه طباطبایی');
       make(body,'p',m);
       link(body,'مطالعهٔ ترجمهٔ انگلیسی المیزان','https://almizan.org/chapter-'+path);
       if(s===5&&n===67){
-        make(body,'strong','پیام قرآن · آیت‌الله مکارم شیرازی');
+        make(body,'strong','پیام قرآن: آیت‌الله مکارم شیرازی');
         make(body,'p','برای مطالعهٔ بیشتر دربارهٔ غدیر، جلد ۹، امامت در قرآن، صفحهٔ ۱۸۲ به بعد. این نشانی از ارجاع شمارهٔ ۹ مقالهٔ «اثبات امامت در قرآن» نقل شده است.');
         link(body,'مقالهٔ مجمع جهانی شیعه‌شناسی','https://shiastudies.com/fa/اثبات-امامت-قرآن/');
       }
@@ -1415,14 +1415,14 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
     const body=make(guide,'div','');
     make(body,'p','این گزیده بر پایهٔ تفسیر راهنما و ترجمهٔ انگلیسی المیزان تنظیم شده است. عبارت‌ها خلاصه‌اند. برای مطالعهٔ متن منابع، اتصال اینترنت لازم است.');
     const catalog=(id)=>'https://www.ghbook.ir/index.php?option=com_dbook&book_id='+id+'&task=viewbook&lang=fa';
-    make(body,'strong','پیام قرآن · آیت‌الله مکارم شیرازی');
+    make(body,'strong','پیام قرآن: آیت‌الله مکارم شیرازی');
     link(body,'جلد ۹، امامت و ولایت در قرآن مجید',catalog(1010951009));
-    make(body,'strong','فرهنگ قرآن · راهنمای جست‌وجو');
+    make(body,'strong','فرهنگ قرآن: راهنمای جست‌وجو');
     make(body,'p','فرهنگ قرآن، اثر اکبر هاشمی رفسنجانی و محققان مرکز فرهنگ و معارف قرآن، برای جست‌وجوی مفاهیم و یافتن آیات مرتبط.');
-    if(matches.some(d=>d[0]===2))link(body,'جلد ۲، ابابیل تا ارض موعود · برای ابراهیم',catalog(1012201002));
-    if(matches.some(d=>d[0]!==33))link(body,'جلد ۴، اطعام تا انار · برای امامت',catalog(1012201004));
-    if(matches.some(d=>d[0]===33))link(body,'جلد ۵، انبیا تا ایوب · برای اهل‌بیت',catalog(1012201005));
-    make(body,'strong','تفسیر موضوعی · آیت‌الله جوادی آملی');
+    if(matches.some(d=>d[0]===2))link(body,'جلد ۲، ابابیل تا ارض موعود: برای ابراهیم',catalog(1012201002));
+    if(matches.some(d=>d[0]!==33))link(body,'جلد ۴، اطعام تا انار: برای امامت',catalog(1012201004));
+    if(matches.some(d=>d[0]===33))link(body,'جلد ۵، انبیا تا ایوب: برای اهل‌بیت',catalog(1012201005));
+    make(body,'strong','تفسیر موضوعی: آیت‌الله جوادی آملی');
     make(body,'p','جلد اول «قرآن در قرآن» برای آشنایی با مباحث شناخت قرآن و جلد ششم «سیرهٔ پیامبران در قرآن» برای مطالعه دربارهٔ پیامبران.');
     link(body,'فهرست آثار در کتابخانهٔ دانشگاه خاتم‌النبیین','https://library.knu.edu.af/opac/index.php?id=430&lvl=author_see');
     make(body,'p','این سه اثر برای مطالعهٔ تکمیلی معرفی شده‌اند. نشانی جلدهای فرهنگ قرآن از بازهٔ الفبایی فهرست کتاب به دست آمده است.');
@@ -1789,6 +1789,18 @@ reduced.addEventListener?.('change',refresh);schedule();
 .mnMark34{position:relative;padding:11px 9px 0;background:repeating-linear-gradient(45deg,transparent 0 13px,#f9df8509 13px 14px),repeating-linear-gradient(-45deg,transparent 0 13px,#f9df8509 13px 14px)}
 .mnMark34:before,.mnMark34:after{content:'';position:absolute;top:14px;width:10px;height:10px;border:1px solid #f3d37e;transform:rotate(45deg);box-shadow:inset 0 0 0 3px #16564a,inset 0 0 0 6px #f6db8c}
 .mnMark34:before{right:16px}.mnMark34:after{left:16px}
+.mnMark34.hasDate36{padding-top:7px}
+.mnMark34.hasDate36:before,.mnMark34.hasDate36:after{display:none}
+.mnRibbon36{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin:0 auto 4px;padding:4px 0 6px;position:relative;background:linear-gradient(90deg,transparent,#052c3099 32% 68%,transparent);font-size:clamp(12px,3.8vw,14px);line-height:1.55;white-space:nowrap;color:#fff4d2}
+.mnRibbon36:after{content:'';position:absolute;inset:auto 2% 0;height:1px;background:linear-gradient(90deg,transparent,#e3c47f99,transparent 46% 54%,#e3c47f99,transparent)}
+.mnRibbon36 b,.mnRibbon36 time{flex:1;min-width:0}
+.mnRibbon36 b{text-align:left;font-weight:800}
+.mnRibbon36 time{text-align:right;font-weight:500;color:#e1ffed}
+#home .nHub .mnRibbon36 svg,#return34 .mnRibbon36 svg{width:clamp(44px,14vw,58px);height:auto;flex:none;stroke:none;filter:drop-shadow(0 0 4px #f4c4505e)}
+@media(prefers-reduced-motion:no-preference){
+ .nReady .mnRibbon36 svg g,#markDialog34[open] .mnRibbon36 svg g{transform-origin:32px 16px;animation:bloom36 1.6s ease-out both}
+ @keyframes bloom36{from{transform:rotate(-45deg) scale(.8);opacity:.5}to{transform:none;opacity:1}}
+}
 .mnDate34{color:#d9f6e1;font-size:12px}
 .mnLine34{font-size:19px;color:#ffe4a3;font-weight:850}
 .mnSpan34{font-size:14px;line-height:1.75;text-wrap:balance}
@@ -1853,7 +1865,25 @@ reduced.addEventListener?.('change',refresh);schedule();
    const i=mark?.i??0;
    const content=document.createElement('span');content.className='mnMark34';
    function row(cls,text){const x=document.createElement('span');x.className=cls;x.textContent=text;content.append(x)}
-   row('mnDate34',mark?'آخرین قرار شبانه • '+dateText(mark.time):'هر شب ۵۰ آیه، به نیت تعجیل در فرج');
+   if(mark){
+     content.classList.add('hasDate36');
+     const ribbon=document.createElement('span');
+     ribbon.className='mnRibbon36';
+     ribbon.innerHTML=`<b>آخرین قرار شبانه</b>
+       <svg viewBox="0 0 64 32" aria-hidden="true" focusable="false">
+         <path fill="#f3ce78" d="M0 16Q6 13 9 16Q6 19 0 16M8 16L13 14L18 16L13 18ZM64 16Q58 13 55 16Q58 19 64 16M56 16L51 14L46 16L51 18Z"/>
+         <g>
+          <path fill="#0b403f" stroke="#fdd57a" stroke-width="1.3" d="M32 1L36.4 5.4H42.6V11.6L47 16L42.6 20.4V26.6H36.4L32 31L27.6 26.6H21.4V20.4L17 16L21.4 11.6V5.4H27.6Z"/>
+          <path fill="#efb853" d="M32 4L35 11L40 8L37 13L44 16L37 19L40 24L35 21L32 28L29 21L24 24L27 19L20 16L27 13L24 8L29 11Z"/>
+          <path fill="#fff3bc" d="M32 6Q33 15 42 16Q33 17 32 26Q31 17 22 16Q31 15 32 6"/>
+          <path fill="#158a78" stroke="#fff5ce" d="M32 11L37 16L32 21L27 16Z"/>
+         </g>
+       </svg><time></time>`;
+     const date=ribbon.querySelector('time');
+     date.dateTime=new Date(mark.time).toISOString();
+     date.textContent=dateText(mark.time);
+     content.append(ribbon);
+   }else row('mnDate34','هر شب ۵۰ آیه، به نیت تعجیل در فرج');
    row('mnLine34',mark?position(i,mark.p)+' از '+f(mark.total):'شب اول');
    content.append(range(i));
    if(mark&&mark.s)row('mnDate34','آغاز صفحه از سورهٔ '+mark.s+'، آیهٔ '+f(mark.n));
