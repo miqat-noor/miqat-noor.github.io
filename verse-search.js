@@ -233,18 +233,19 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       if(ids.length<maps.length) continue;
       // Track ordered matches, keeping the cheapest preceding path for each term.
       const cost=new Float64Array(maps.length).fill(Infinity);
-      let best=Infinity,hit=-1;
+      let best=Infinity,hit=-1,matched;
+      const paths=maps.length>1?[]:null;
       for(let j=0;j<ids.length;j++){
         for(let k=Math.min(j,maps.length-1);k>=0;k--){
           const v=maps[k][ids[j]];
           if(v<0) continue;
           const c=(k?cost[k-1]+(j-1)*3:0)+(v===2?10000:v);
           if(c>=20000) continue;
-          if(k===maps.length-1){if(c<best){best=c;hit=j}}
-          else cost[k]=Math.min(cost[k],c-j*3);
+          if(k===maps.length-1){if(c<best){best=c;hit=j;if(paths)matched=[...paths[k-1],j]}}
+          else if(c-j*3<cost[k]){cost[k]=c-j*3;paths[k]=k?[...paths[k-1],j]:[j]}
         }
       }
-      if(best<Infinity) hits.push({row,best,hit});
+      if(best<Infinity) hits.push({row,best,hit,matched});
     }
     return hits.sort((a,b)=>a.best-b.best);
   }
@@ -414,6 +415,24 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
 #results .wordStats+div[role=status]{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#155242}
 #results .wordStats+div[role=status]:before,#results .wordStats+div[role=status]:after{content:"";width:19%;height:1px;background:#d6bd83}
 #results .wordStats~button.verseHit{border-radius:13px 5px;gap:10px;border-color:#dac593;background:#fffef9;padding:7px 9px}
+#sheet .verse.lit43{background:transparent}
+.light43{position:absolute;inset:0;pointer-events:none;z-index:2;animation:hold43 5s ease both}
+.light43 *{pointer-events:none}
+.light43 svg{position:absolute;inset:0;overflow:visible}
+.light43 path{stroke:#199360;stroke-width:1.35;fill:#3fcf8410;stroke-linejoin:round}
+.light43 .ray43{fill:none;stroke:#5aee9b;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:12 88;animation:trace43 3.2s linear infinite}
+.light43 i{position:absolute;box-sizing:border-box;border:1.5px solid #008752;border-radius:11px 4px;background:linear-gradient(120deg,#90f9af40,#e2ffd630);box-shadow:0 0 7px #00aa68aa,inset 0 0 5px #53ea9033}
+.light43 i:before{content:'';position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 12px 3px #23d682a8,inset 0 0 6px #68ee9577;animation:breathe43 1.65s ease-in-out infinite alternate}
+@keyframes breathe43{from{opacity:.12}to{opacity:1}}
+@keyframes trace43{to{stroke-dashoffset:-100}}
+@keyframes hold43{0%,100%{opacity:0}6%,88%{opacity:1}}
+#reader.soft43>:not(.qframe),#reader.soft43 .pagefoot,#reader.soft43 .line:not(:has(.lit43)),#reader.soft43 .verse:not(.lit43),#reader.soft43 .nightEnd,main:has(.soft43) #stepNav{animation:quiet43 1.85s ease-in-out}
+#reader.soft43 .line:not(:has(.lit43)) .verse{animation:none}
+@keyframes quiet43{0%{opacity:1}14%,55%{opacity:.22}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .light43,.light43 .ray43,.light43 i:before,#reader.soft43>*,#reader.soft43 .pagefoot,#reader.soft43 .line,#reader.soft43 .verse,#reader.soft43 .nightEnd,main:has(.soft43) #stepNav{animation:none!important}
+ .light43 .ray43{display:none}
+}
 #results .verseHit .matched41{direction:rtl;text-align:center;min-width:0;text-overflow:clip}
 #results .matched41 mark{font:inherit;color:#064c39;padding:0 4px;margin:0 2px;background:linear-gradient(115deg,#faefd0,#fff9d6 45%,#dcf2d9);border-radius:8px 3px;box-shadow:inset 0 0 0 1px #caab5f,0 0 6px #b5973f33}
 #results .wordStats~button.verseHit small{background:#ecf4ec;padding:3px 7px;border-radius:10px 4px;color:#105347;font-size:12px;font-weight:800}
@@ -439,7 +458,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
 `;
   // Preserve a small, serializable description of the results, never a copy of the Quran.
   const panel=box.closest('.panel');
-  function rememberHit({name,n}){
+  function rememberHit({name,n,positions}){
     const results={
       term:query.value,top:box.scrollTop,panelTop:panel.scrollTop,
       expanded:Array.from(box.querySelectorAll('details'),d=>d.open),
@@ -450,7 +469,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
     const previous=history.state;
     try{
       history.replaceState({...previous,mnStudyNav:{results}},'');
-      history.pushState({...previous,mnStudyNav:{verse:{name,n}}},'');
+      history.pushState({...previous,mnStudyNav:{verse:{name,n,positions}}},'');
     }catch{
       // Keep navigation working even in a webview that disallows history writes.
       try{history.replaceState(previous,'')}catch{}
@@ -488,7 +507,85 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       openHit(nav.verse,false);
     }
   });
+  // Locate the actual indexed occurrence without splitting Arabic text nodes.
+  function wordRanges(nodes,positions){
+    const ranges=[];
+    let i=0;
+    for(const node of nodes){
+      const text=node.firstChild;
+      for(const token of text.data.matchAll(/\S+/gu)){
+        if(!/\p{L}/u.test(clean(token[0])))continue;
+        if(!positions.includes(i++))continue;
+        const r=document.createRange();
+        r.setStart(text,token.index);
+        r.setEnd(text,token.index+token[0].length);
+        ranges.push(r.getBoundingClientRect());
+      }
+    }
+    return ranges;
+  }
+  // Walk the edges of contiguous line fragments, restarting at column breaks.
+  function outline43(rows){
+    const points=[];
+    for(const r of rows)points.push([r.l,r.t],[r.l,r.b]);
+    for(const r of rows.slice().reverse())points.push([r.r,r.b],[r.r,r.t]);
+    const near=(a,b)=>{
+      const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=Math.min(0.5,9/d);
+      return a.map((v,i)=>v+(b[i]-v)*k).join(' ');
+    };
+    return points.map((a,i)=>{
+      const before=points[(i+points.length-1)%points.length],after=points[(i+1)%points.length];
+      return (i?'L':'M')+near(a,before)+'Q'+a.join(' ')+' '+near(a,after);
+    }).join('')+'Z';
+  }
+  let clearLight=()=>{};
+  function illuminate(nodes,ranges,frame){
+    const layer=document.createElement('div'),reader=$('reader');
+    layer.className='light43';
+    layer.setAttribute('aria-hidden','true');
+    const base=frame.getBoundingClientRect(),x=base.left+frame.clientLeft,y=base.top+frame.clientTop;
+    const groups=[];
+    for(const node of nodes){
+      const r=node.getBoundingClientRect(),line=node.parentElement.getBoundingClientRect();
+      let g=groups.at(-1),prev=g?.at(-1);
+      const row={l:r.left-x-4,r:r.right-x+4,t:line.top-y,b:line.bottom-y};
+      if(!prev||Math.abs(row.t-prev.b)>3||row.l>=prev.r||row.r<=prev.l){
+        g=[];groups.push(g);
+      }else row.t=prev.b;
+      g.push(row);
+    }
+    const path=groups.map(outline43).join('');
+    layer.innerHTML='<svg width="100%" height="100%"><path d="'+path+'"/><path class="ray43" pathLength="100" d="'+path+'"/></svg>';
+    for(const r of ranges){
+      const word=document.createElement('i');
+      word.style.cssText='left:'+(r.left-x-3)+'px;top:'+(r.top-y+2)+'px;width:'+(r.width+6)+'px;height:'+(r.height-4)+'px';
+      layer.append(word);
+    }
+    frame.append(layer);
+    reader.classList.add('soft43');
+    const observer=new MutationObserver(()=>{if(!nodes[0].isConnected||reader.hidden)stop()});
+    observer.observe($('sheet'),{childList:true});
+    observer.observe(reader,{attributes:true,attributeFilter:['hidden']});
+    const width=frame.clientWidth;
+    const onResize=()=>{if(frame.clientWidth!==width)stop()};
+    window.addEventListener('resize',onResize);
+    const events=['click','popstate','pagehide','visibilitychange'];
+    function stop(){
+      clearTimeout(timer);
+      observer.disconnect();
+      window.removeEventListener('resize',onResize);
+      events.forEach(e=>window.removeEventListener(e,stop,true));
+      reader.classList.remove('soft43');
+      layer.remove();
+      nodes.forEach(v=>v.classList.remove('found','lit43'));
+      clearLight=()=>{};
+    }
+    clearLight=stop;
+    events.forEach(e=>window.addEventListener(e,stop,true));
+    const timer=setTimeout(stop,5000);
+  }
   function openHit(row,remember=true){
+    clearLight();
     if(remember)rememberHit(row);
     reset();
     choose(row.name,row.n);
@@ -496,9 +593,12 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
     document.dispatchEvent(new Event('miqatResultJump'));
     requestAnimationFrame(()=>{
       const nodes=[...$('sheet').querySelectorAll('.verse')].filter(v=>v.dataset.sura===row.name && +v.dataset.ayah===row.n);
-      nodes.forEach(v=>v.classList.add('found'));
+
       if(!nodes.length||$('reader').hidden||!$('veil').hidden)return;
       const frame=$('sheet').closest('.qframe');
+      const ranges=nodes.length>1&&row.positions?.length?wordRanges(nodes,row.positions):[];
+      nodes.forEach(v=>v.classList.add('found'));
+      if(ranges.length)nodes.forEach(v=>v.classList.add('lit43'));
       const origin=getComputedStyle($('reader')).display==='grid'?0:scrollY+frame.getBoundingClientRect().top-8;
       const view=window.visualViewport;
       const height=view?.height||innerHeight,offset=view?.offsetTop||0;
@@ -508,7 +608,13 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       if(first<origin+offset+12||last>origin+offset+height-12){
         y=first-offset-Math.max(18,(height-(last-first))/2);
       }
+      if(ranges.length){
+        const r=ranges[0],center=scrollY+(r.top+r.bottom)/2;
+        if(center-r.height/2<y+offset+12||center+r.height/2>y+offset+height-12)y=center-offset-height/2;
+        illuminate(nodes,ranges,frame);
+      }
       window.scrollTo({top:y,behavior:'instant'});
+      if(ranges.length)return;
       setTimeout(()=>nodes.forEach(v=>v.classList.remove('found')),4000);
     });
   }
@@ -657,7 +763,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       function more(){
         const batch=offset===0&&saved?Math.max(30,saved.count):30;
         const snippets=[];
-        for(const {row,best,hit} of hits.slice(offset,offset+batch)){
+        for(const {row,best,hit,matched} of hits.slice(offset,offset+batch)){
           const b=document.createElement('button'), start=document.createElement('span'), ref=document.createElement('small');
           b.className='verseHit';
           start.lang='ar';
@@ -669,7 +775,7 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
           ref.append(row.name,document.createElement('br'),'آیه '+f(row.n));
           if(best>=10000) ref.append(document.createElement('br'),'تقریبی');
           b.append(start,ref);
-          b.onclick=()=>openHit(row);
+          b.onclick=()=>openHit({name:row.name,n:row.n,positions:matched?matched.map(i=>excerpt(row,i).pos):[start.snippet.pos]});
           box.append(b);
         }
         fitBatch(snippets);
