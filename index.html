@@ -1109,18 +1109,18 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       if(ids.length<maps.length) continue;
       // Track ordered matches, keeping the cheapest preceding path for each term.
       const cost=new Float64Array(maps.length).fill(Infinity);
-      let best=Infinity;
+      let best=Infinity,hit=-1;
       for(let j=0;j<ids.length;j++){
         for(let k=Math.min(j,maps.length-1);k>=0;k--){
           const v=maps[k][ids[j]];
           if(v<0) continue;
           const c=(k?cost[k-1]+(j-1)*3:0)+(v===2?10000:v);
           if(c>=20000) continue;
-          if(k===maps.length-1) best=Math.min(best,c);
+          if(k===maps.length-1){if(c<best){best=c;hit=j}}
           else cost[k]=Math.min(cost[k],c-j*3);
         }
       }
-      if(best<Infinity) hits.push({row,best});
+      if(best<Infinity) hits.push({row,best,hit});
     }
     return hits.sort((a,b)=>a.best-b.best);
   }
@@ -1290,6 +1290,8 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
 #results .wordStats+div[role=status]{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#155242}
 #results .wordStats+div[role=status]:before,#results .wordStats+div[role=status]:after{content:"";width:19%;height:1px;background:#d6bd83}
 #results .wordStats~button.verseHit{border-radius:13px 5px;gap:10px;border-color:#dac593;background:#fffef9;padding:7px 9px}
+#results .verseHit .matched41{direction:rtl;text-align:center;min-width:0;text-overflow:clip}
+#results .matched41 mark{font:inherit;color:#064c39;padding:0 4px;margin:0 2px;background:linear-gradient(115deg,#faefd0,#fff9d6 45%,#dcf2d9);border-radius:8px 3px;box-shadow:inset 0 0 0 1px #caab5f,0 0 6px #b5973f33}
 #results .wordStats~button.verseHit small{background:#ecf4ec;padding:3px 7px;border-radius:10px 4px;color:#105347;font-size:12px;font-weight:800}
 @media(prefers-reduced-motion:no-preference){.wInfo:not([hidden]){animation:wOpen31 .24s ease-out}}
 @keyframes wOpen31{from{opacity:0;transform:translateY(-5px)}}
@@ -1444,6 +1446,56 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
   for(const id of ['searchOpen','giftOpen','closeModal']) $(id).addEventListener('click',reset);
   $('searchOpen').addEventListener('click',()=>{$('modalTitle').textContent='جست‌وجوی سوره و متن آیات';query.value='';query.focus()});
   query.oninput=()=>runSearch();
+  // Several entries in the lexical index share a single Uthmani word.
+  const joins=new Map([['لو','لوما'],['ابن','يبنؤم'],['ما','مالي'],['وما','ومالي'],['وأن','وألو']]);
+  function excerpt(row,hit){
+    const tokens=row.text.split(/\s+/).filter(w=>/\p{L}/u.test(clean(w)));
+    let pos=hit;
+    if(tokens.length!==row.ids.length){
+      pos=0;
+      for(let i=0;i<hit;i++){
+        const w=dict[row.ids[i]].word;
+        if(!['يا','ويا','ها'].includes(w)&&joins.get(w)!==clean(tokens[pos]))pos++;
+      }
+    }
+    return {tokens,pos};
+  }
+  const metrics=document.createElement('canvas').getContext('2d');
+  function fitExcerpt(node,width){
+    if(!width)return;
+    const {tokens,pos}=node.snippet,word=tokens[pos],last=tokens.length-1;
+    metrics.font='19px Quran,serif';
+    const measure=s=>metrics.measureText(s).width;
+    const space=width-17;
+    let left=pos,right=pos;
+    const before=i=>(i?'… ':'')+tokens.slice(i,pos).join(' ')+(i<pos?' ':'');
+    const after=i=>(i>pos?' ':'')+tokens.slice(pos+1,i+1).join(' ')+(i<last?' …':'');
+    const fits=(a,b)=>measure(before(a)+word+after(b))<=space;
+    for(let i=0;i<2;i++){
+      if(left&&fits(left-1,right))left--;
+      if(right<last&&fits(left,right+1))right++;
+    }
+    let a=before(left),b=after(right);
+    if(!fits(left,right))a=b='';
+    const mark=document.createElement('mark');
+    mark.textContent=word;
+    if(measure(word)>space)mark.style.fontSize=19*space/measure(word)+'px';
+    node.replaceChildren(a,mark,b);
+  }
+  function fitBatch(nodes){
+    const widths=nodes.map(n=>n.clientWidth);
+    nodes.forEach((n,i)=>fitExcerpt(n,widths[i]));
+  }
+  function refit(){fitBatch(Array.from(box.querySelectorAll('.matched41')))}
+  if(window.ResizeObserver){
+    let previous;
+    new ResizeObserver(([entry])=>{
+      const w=entry.contentRect.width;
+      if(w&&w!==previous)refit();
+      previous=w;
+    }).observe(box);
+  }else window.addEventListener('resize',refit);
+  document.fonts.ready.then(refit);
   function runSearch(saved){
     reset();
     const terms=words(query.value);
@@ -1468,17 +1520,23 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
       let offset=0;
       function more(){
         const batch=offset===0&&saved?Math.max(30,saved.count):30;
-        for(const {row,best} of hits.slice(offset,offset+batch)){
+        const snippets=[];
+        for(const {row,best,hit} of hits.slice(offset,offset+batch)){
           const b=document.createElement('button'), start=document.createElement('span'), ref=document.createElement('small');
           b.className='verseHit';
           start.lang='ar';
-          start.textContent=row.text;
+          if(terms.length===1){
+            start.className='matched41';
+            start.snippet=excerpt(row,hit);
+            snippets.push(start);
+          }else start.textContent=row.text;
           ref.append(row.name,document.createElement('br'),'آیه '+f(row.n));
           if(best>=10000) ref.append(document.createElement('br'),'تقریبی');
           b.append(start,ref);
           b.onclick=()=>openHit(row);
           box.append(b);
         }
+        fitBatch(snippets);
         offset+=batch;
         if(offset<hits.length){
           const b=document.createElement('button');
