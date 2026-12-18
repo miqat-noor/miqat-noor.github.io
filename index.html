@@ -3038,6 +3038,8 @@ svg{vertical-align:middle}#panel>svg{position:absolute;width:170px;height:170px;
 @media(max-width:440px){#lesson{padding:15px}#panel{padding:17px}#beat{flex-wrap:wrap;gap:6px;justify-content:center}header{padding:13px 3px}body{font-size:15px}#panel small{font-size:12px}#play{padding:7px 11px}footer{flex-wrap:wrap}}
 
  main{padding-top:env(safe-area-inset-top);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ #source51,#official51{display:block;line-height:2;margin-top:12px;color:#42625b;font-size:14px}
+ #source51 a,#official51 a{display:block;color:#07604e;text-underline-offset:4px;padding-block:4px}
  #leave,#road,#loop{border:1px solid #bc9e5977;border-radius:16px;min-height:42px}
  #leave{font:26px serif;width:42px}#road{font-size:14px;padding:5px 12px}
  #loop{font-size:13px;padding:2px 8px}#loop[aria-pressed=true]{background:#ffdf98;color:#173b30}
@@ -3061,8 +3063,8 @@ svg{vertical-align:middle}#panel>svg{position:absolute;width:170px;height:170px;
 <nav><button id="prev" aria-label="درس قبلی">›</button><b id="ref"></b><button id="next" aria-label="درس بعدی">‹</button></nav>
 <div id="verse" lang="ar"></div><div class="row"><button id="play"></button><small>محمود خلیل حصری</small><button id="loop" aria-pressed="false">تکرار</button></div><progress value="0" max="1"></progress><small id="msg" role="status"></small><audio preload="none"></audio></section>
 <section id="lesson"><div class="row"><h1></h1><span id="word" lang="ar"></span></div>
-<div id="tabs"><button>قاعده</button><button>تلفظ</button><button>تمرین</button></div><div id="body" aria-live="polite"></div><button id="go" class="primary"></button></section>
-<footer><span>روایت حفص از عاصم</span><a href="https://everyayah.com/data/Husary_128kbps/">منبع تلاوت</a><a href="https://content.awqaf.gov.kw/subject/2023/9/86b01692ddb642f8a5881dabea60ba5c.pdf#page=21">مخرج ضاد</a><a href="https://alquran.islam.gov.qa/droos/Download/Droos.pdf#page=62">احکام نون</a></footer></div></main>
+<div id="tabs"><button>قاعده</button><button>تلفظ</button><button>تمرین</button></div><div id="body" aria-live="polite"></div><button id="go" class="primary"></button><small id="source51"></small></section>
+<footer><span>روایت حفص از عاصم</span><a target="_blank" rel="noopener noreferrer" href="https://everyayah.com/data/Husary_128kbps/">منبع تلاوت</a></footer></div></main>
 `
  const map=[[0,1,2,3],[4,1,5,3],[2,3],[6,7,2],[8,9,8,3],[10,2,3],[11,12,13,14,15,4,16,17,18]]
 const lessons=[
@@ -3112,6 +3114,21 @@ const lessons=[
  const stage=stages.filter(s=>id>=s[0]).pop()
  $('#track').innerHTML='<b>'+stage[1]+'</b> <span style="float:left">'+fa(rec.filter(Boolean).length)+' از '+fa(steps.length)+' تمرین</span><div>'+steps.map((x,i)=>'<span class="'+(id===i?'now':rec[i]?'done':'')+'"></span>').join('')+'</div>'
  }
+ const sources51=[
+ ['الدروس الهجائية، وزارت اوقاف قطر','https://alquran.islam.gov.qa/droos/Download/Droos.pdf'],
+ ['التجويد، فصل چهارم، وزارت اوقاف کویت','https://content.awqaf.gov.kw/subject/2023/9/86b01692ddb642f8a5881dabea60ba5c.pdf'],
+ ['شرح القواعد النورانية، شبکهٔ الألوکه','https://www.alukah.net/books/files/book_12707/bookfile/alqawaeid_alnuwrania.pdf'],
+ ['التجويد المصور، منیر فتحی عطاالله','https://ayaturrahman.com/wp-content/uploads/2022/03/%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D9%85%D9%86%D9%8A%D8%B1-%D9%81%D8%AA%D8%AD%D9%89-%D8%B9%D8%B7%D8%A7%D8%A7%D9%84%D9%84%D9%87.pdf']
+ ]
+ const refs51=[[1,41],[0,64],[0,64],[0,33],[0,65],[1,53],[2,84],[1,13],[1,46],[0,66],[0,64],[1,53],[0,33],[0,62],[0,63],[0,63],[3,120],[0,65],[0,65],[0,62],[0,62],[0,62],[0,62],[0,63],[0,63],[1,52],[0,65],[0,65],[0,62]]
+ function link51(parent,name,url){
+ const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a)
+ }
+ function citation51(i){
+ const el=$('#source51');el.textContent='برای مطالعهٔ اصل قاعده به عربی'
+ function cite([n,page]){const [title,url]=sources51[n];link51(el,title+'، صفحهٔ '+fa(page),url+'#page='+page)}
+ cite(refs51[i]);if(i===18)cite([1,21])
+ }
  function road(open){
  $('#list').hidden=!open;$('#work').hidden=open;$('#road').textContent=open?'بازگشت به درس':'همهٔ درس‌ها';dialog.scrollTop=0
  if(!open)return
@@ -3119,6 +3136,13 @@ const lessons=[
  const list=$('#list');list.replaceChildren()
  function item(x,i){const b=document.createElement('button');b.className=(i===id?'here ':'')+(rec[i]?'past':'');b.innerHTML='<i>'+(rec[i]?'✓':fa(i+1))+'</i><b>'+x[5]+'</b><small>'+x[0]+' ❖ '+fa(x[2])+'</small>';b.onclick=()=>load(i);list.append(b)}
  function title(t){const h=document.createElement('h2');h.textContent=t;list.append(h)}
+ const official=document.createElement('div');official.id='official51';list.append(official)
+ official.textContent='منابع اصلی به زبان عربی، نیازمند اینترنت'
+ link51(official,'درس‌ها و تمرین‌های شنیداری وزارت اوقاف قطر','https://alquran.islam.gov.qa/droos/Download.html')
+ link51(official,'کتاب الدروس الهجائية، وزارت اوقاف قطر',sources51[0][1])
+ link51(official,'التجويد، فصل اول، وزارت اوقاف کویت','https://content.awqaf.gov.kw/subject/2023/9/925963dec35c4b9e8d2ae233edfd7941.pdf')
+ link51(official,'التجويد، فصل چهارم، مخارج و صفات حروف',sources51[1][1])
+ const note=document.createElement('small');note.textContent='تمرین‌های فارسی زیر برای میقات نور تهیه شده‌اند. ترتیب آن‌ها با دوره‌های اصلی تفاوت دارد.';official.append(note)
  if(steps.some((_,i)=>due(i))){title('وقت مرور');steps.forEach((x,i)=>{if(due(i))item(x,i)})}
  steps.forEach((x,i)=>{const s=stages.find(z=>z[0]===i);if(s)title(s[1]);item(x,i)})
  }
@@ -3126,7 +3150,7 @@ const lessons=[
  const x=override||steps[i],same=entry&&x[0]===entry[0]&&x[2]===entry[2]
  if(!same)mute()
  id=i;entry=x;k=i===18?18:-1;miss=false;state.last=i;save();road(false);track()
- $('#ref').textContent=label(x)
+ citation51(i);$('#ref').textContent=label(x)
  words=suras.get(Array.from(suras.keys())[x[1]-1]).verses[x[2]-1].trim().split(/\s+/)
  const panel=$('#verse');panel.replaceChildren()
  if(x[1]===1){
