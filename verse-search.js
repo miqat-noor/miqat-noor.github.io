@@ -493,10 +493,22 @@ const other={"1": ["فاتحه", "فاتحة الکتاب", "ام الکتاب",
     reset();
     choose(row.name,row.n);
     $('go').click();
+    document.dispatchEvent(new Event('miqatResultJump'));
     requestAnimationFrame(()=>{
       const nodes=[...$('sheet').querySelectorAll('.verse')].filter(v=>v.dataset.sura===row.name && +v.dataset.ayah===row.n);
       nodes.forEach(v=>v.classList.add('found'));
-      nodes[0]?.scrollIntoView({block:'center'});
+      if(!nodes.length||$('reader').hidden||!$('veil').hidden)return;
+      const frame=$('sheet').closest('.qframe');
+      const origin=getComputedStyle($('reader')).display==='grid'?0:scrollY+frame.getBoundingClientRect().top-8;
+      const view=window.visualViewport;
+      const height=view?.height||innerHeight,offset=view?.offsetTop||0;
+      const first=nodes[0].getBoundingClientRect().top+scrollY;
+      const last=nodes.at(-1).getBoundingClientRect().bottom+scrollY;
+      let y=origin;
+      if(first<origin+offset+12||last>origin+offset+height-12){
+        y=first-offset-Math.max(18,(height-(last-first))/2);
+      }
+      window.scrollTo({top:y,behavior:'instant'});
       setTimeout(()=>nodes.forEach(v=>v.classList.remove('found')),4000);
     });
   }
