@@ -163,27 +163,17 @@ main:has(#home:not([hidden])){padding:0;max-width:none}
 #home .nSkip{position:absolute;bottom:6%;display:flex;gap:10px;align-items:center}
 .nSkip span{font:24px serif}
 #home.nRun .nVault{min-height:max(560px,100svh)}
-#home.nRun .nBrand{margin:0;pointer-events:none;animation:reveal27 1.1s 7.08s both}
 .nRun .nVerse{animation:appear 1.25s both,sheen 2.4s both,fade24 1.2s 5.95s forwards}
-.nRun .nSymbol{transform-origin:50% 38.54px;animation:merge27 2.85s 4.55s cubic-bezier(.42,0,.2,1) both,dissolve27 .95s 7.24s both}
-.nRun .nSymbol svg{animation:rise27 1.55s var(--start,0s) ease-out backwards}
-@keyframes rise27{from{opacity:0;transform:translateY(7px) scale(.86)}to{opacity:1;transform:none}}
 .nSymbol span{white-space:nowrap;font-size:15px}
 .nRun .nDome{--start:1.45s}
 .nRun .nGift{animation:appear 1.25s 2.35s both,sheen 2.45s 2.35s both,fade24 1.05s 5.85s forwards}.nRun .nBook{z-index:1}
-.nRun .nScene{animation:fade24 1.25s 7.22s both}
-.nRun .nFlash{animation:burst 2.6s 5.65s both}
 .nRun h1{animation:sheen 2.1s 7.1s both}
 .nReady .nHub{animation:appear .72s both}
 .nReady .nBrand{animation:appear .6s both}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fade24{to{opacity:0}}
-@keyframes reveal27{from{opacity:0}to{opacity:1}}
-@keyframes burst{0%,100%{opacity:0;transform:scale(.25)}54%{opacity:.88;transform:scale(1.3)}}
 @keyframes sheen{from{background-position:100%}75%{background-position:0%}to{background-position:50%}}
 
-@keyframes merge27{from{transform:translate(var(--dx),0) scale(1)}to{transform:translate(0,var(--lift)) scale(var(--ratio))}}
-@keyframes dissolve27{from{opacity:1}to{opacity:0}}
 @media(min-width:480px){.nVault{padding-inline:34px}}
 @media(max-height:730px){.nSeal{width:76px}.nBrand{margin-top:48px}.nLinks{margin:12px 0}#home .nLinks button{min-height:82px}.nHub{margin-top:14px}.nBism{top:48px}}
 @media(prefers-reduced-motion:reduce){#home *{animation:none!important;transition:none!important}.nBook{transform:translateX(83%)}.nDome{transform:translateX(-83%)}}
@@ -193,7 +183,6 @@ main:has(#home:not([hidden])){padding:0;max-width:none}
 .nHub .nLinks button{white-space:nowrap}
 .nScene{isolation:isolate}
 .nRun .nBrand{z-index:1}
-.nRun .nBrand:before{content:"";position:absolute;top:-55%;right:0;bottom:-55%;left:0;z-index:-1;background:repeating-conic-gradient(from 6deg at 50% 40%,#ffe8a926 0deg,transparent 3deg,transparent 10deg);mask-image:radial-gradient(closest-side,#000,transparent)}
 .nRun .nSeal{filter:drop-shadow(0 0 18px #ffdc7f99)}
 .nRun h1{filter:drop-shadow(0 0 14px #ffe4896e)}
 .nIntro .nSymbol span{display:block;animation:appear 1.2s var(--start,0s) backwards,fade24 .8s 4.25s forwards}
@@ -374,7 +363,7 @@ input::selection,textarea::selection{background:#f4dfaa;color:#123e34}
 <use href="#trio24" transform="rotate(90)"/><use href="#trio24" transform="rotate(180)"/><use href="#trio24" transform="rotate(270)"/>
 <circle r="51"/><circle r="55" stroke-dasharray="1 3"/>
 </g>
-</defs></svg><main><nav id="stepNav" hidden><button hidden onclick="show('home')">خانه</button><button hidden onclick="show('tribute')">تقدیم و یادبود</button><button hidden onclick="show('hadith')">عهد قرآن</button><button hidden onclick="show('guide')">راهنمای همراهی</button></nav><section id="home" class="cover nRun nWait">
+</defs></svg><main><nav id="stepNav" hidden><button hidden onclick="show('home')">خانه</button><button hidden onclick="show('tribute')">تقدیم و یادبود</button><button hidden onclick="show('hadith')">عهد قرآن</button><button hidden onclick="show('guide')">راهنمای همراهی</button></nav><section id="home" class="cover nReady nRun nWait">
 
 <div class="nVault">
 <svg class="nArch" viewBox="0 0 360 184" aria-hidden="true">
@@ -402,7 +391,7 @@ input::selection,textarea::selection{background:#f4dfaa;color:#123e34}
 <h1 class="nLight">میقات نور</h1>
 <div class="nSlogan">قرار هر شب ما با خدا</div>
 </div>
-<div class="nHub" hidden>
+<div class="nHub">
 <button class="nRead" type="button"></button>
 <button type="button" id="free34"><b>مطالعهٔ آزاد</b><small id="nPlace"></small></button>
 <div class="nLinks">
@@ -1803,55 +1792,44 @@ $('audioOpen').onclick = () => {var _document$querySelect;
 const home=$('home'),intro=home.querySelector('.nIntro'),hub=home.querySelector('.nHub'),motion=matchMedia('(prefers-reduced-motion:reduce)');
 let timer;
 
-const parts45=Array.from(home.querySelectorAll('.nBism,.nSeal,.nBrand h1,.nSlogan'));
-const content45=home.querySelector('.homeContent42');
-let flight45=[],safety45;
-function stop45(){
- clearTimeout(safety45);flight45.forEach(a=>a.cancel());flight45=[];
- home.classList.remove('arriving45');
-}
-function geometry45(el){
- const r=el.getBoundingClientRect();
- return {x:r.left+r.width/2,y:r.top+r.height/2,size:el.classList.contains('nSeal')?r.width:parseFloat(getComputedStyle(el).fontSize)};
-}
+const content46=home.querySelector('.homeContent42'),seal46=home.querySelector('.nSeal'),twins46=home.querySelector('.nTwins');
 function enter(){
- const last=document.activeElement,brand=home.querySelector('.nBrand');
- const glide=!home.hidden&&!intro.hidden&&!motion.matches&&brand.animate&&Number(getComputedStyle(brand).opacity)>.6;
- clearTimeout(timer);stop45();
- const before=glide?parts45.map(geometry45):null;
- brand.style.visibility='';intro.hidden=true;hub.hidden=false;home.className='cover nReady';
- content45.scrollTop=0;
- if(glide){
-   home.classList.add('arriving45');
-   const after=parts45.map(geometry45);
-   safety45=setTimeout(stop45,1050);
-   flight45=parts45.map((el,i)=>{
-     const p=before[i],q=after[i];
-     const transform='translate('+(p.x-q.x)+'px,'+(p.y-q.y)+'px) scale('+(p.size/q.size)+')';
-     return el.animate([{transform},{transform:'translate(0px,0px) scale(1)'}],{duration:790,easing:'cubic-bezier(.36,0,.18,1)'});
-   });
-   flight45[0].onfinish=()=>{clearTimeout(safety45);home.classList.remove('arriving45');flight45=[]};
- }
- if(!home.hidden&&document.activeElement===document.body&&intro.contains(last))hub.querySelector('button').focus({preventScroll:true});
+ const last=document.activeElement;
+ clearTimeout(timer);
+ intro.hidden=true;
+ home.className='cover nReady';
+ hub.hidden=false;
+ content46.scrollTop=0;
+ if(!home.hidden&&intro.contains(last))hub.querySelector('button').focus({preventScroll:true});
 }
 function run(){
- clearTimeout(timer);stop45();window.scrollTo(0,0);
- hub.hidden=true;intro.hidden=false;home.className='cover nRun';if(motion.matches)home.querySelector('.nBrand').style.visibility='hidden';
- align27();
+ clearTimeout(timer);window.scrollTo(0,0);
+ hub.hidden=false;intro.hidden=false;home.className='cover nReady nRun';
+ content46.scrollTop=0;
+ align46();
  timer=setTimeout(enter,motion.matches?3500:9600);
 }
-function align27(){
+// Both scenes share the same header. Target the two actual paths in the seal.
+function align46(){
  if(home.hidden||intro.hidden||motion.matches)return;
- const seal=home.querySelector('.nSeal').getBoundingClientRect(),tw=home.querySelector('.nTwins').getBoundingClientRect();
+ const seal=seal46.getBoundingClientRect(),tw=twins46.getBoundingClientRect();
  const unit=seal.width/130;
+ const x=seal.left+seal.width/2-tw.left-tw.width/2;
+ const y=seal.top+seal.height/2-tw.top-38.54;
+ twins46.style.setProperty('--shift46',x+'px');
+ twins46.style.setProperty('--ratio46',unit*64/94);
+ twins46.style.setProperty('--halo46',(y+38.54)+'px');
  for(const [cls,delta] of [['.nBook',-11],['.nDome',-39]]){
-  const symbol=home.querySelector(cls);
-  symbol.style.setProperty('--ratio',unit*64/94);
-  symbol.style.setProperty('--lift',(seal.top+(65+delta+41*.64)*unit-tw.top-38.54)+'px');
+   home.querySelector(cls).style.setProperty('--lift46',(y+(delta+41*.64)*unit)+'px');
  }
 }
-window.addEventListener('resize',align27);
-document.fonts.ready.then(align27);
+window.addEventListener('resize',align46);
+document.fonts.ready.then(align46);
+document.addEventListener('DOMContentLoaded',align46);
+if(window.ResizeObserver){
+ const layout46=new ResizeObserver(align46);
+ layout46.observe(seal46);layout46.observe(hub);layout46.observe(twins46);
+}
 home.querySelector('.nSkip').onclick=enter;
 home.querySelector('.nReplay').onclick=run;
 const previous=show;
@@ -2449,8 +2427,6 @@ html.home44 main{padding:0;max-width:none}
 </style><style>
 #home.nReady .nSlogan{white-space:nowrap}
 #home.nReady .nSeal,#home.nReady .nBrand h1,#home .nSlogan,#home .nBism{transform-origin:50% 50%}
-#home.nReady.arriving45 .nHub{visibility:hidden;animation:none}
-#home.nReady.arriving45 .homeContent42{overflow:hidden}
 #home.nReady .nBrand h1{background-position:50%}
 @media(max-height:680px){
  #home.nReady .nBrand .nSeal{width:39px}
@@ -2464,5 +2440,60 @@ html.home44 main{padding:0;max-width:none}
  #home.nReady .nVault{padding-block:53px 20px}
  #home.nReady .nHub{margin-top:3px}
  #home.nReady .mnAct34{margin-top:3px;padding-block:4px}
+}
+</style><style>/* Reserve the home layout throughout the opening, including when installed. */
+#home.nReady .nVault{justify-content:flex-start;padding-top:56px;padding-top:clamp(54px,calc(50svh - 334px),20svh)}
+#home.nReady .nBism{position:static;margin:0 auto 4px;line-height:1.55;flex:none}
+#home.nReady.nRun .homeContent42{display:flex;overflow:hidden}
+#home.nReady.nRun .nHub{visibility:hidden;animation:none}
+#home.nRun .nHub *{animation-play-state:paused!important}
+#home.nRun .nIntro{z-index:3}
+#home.nRun .nBrand{position:relative;animation:none;pointer-events:none}
+#home.nRun .nBrand:before{display:none}
+#home.nRun .nScene,#home.nRun .nTwins{animation:none;transform:none}
+#home.nRun .nVerse{animation:appear 1.25s both,sheen 2.4s both,fade24 1s 4.3s forwards}
+#home.nRun .nGift{animation:appear 1.25s 2.35s both,sheen 2.45s 2.35s both,fade24 1.1s 5.2s forwards}
+#home.nRun .nFlash{display:none}
+#home.nRun .nTwins:before{content:'';position:absolute;left:50%;top:var(--halo46,0);width:210px;height:175px;pointer-events:none;background:radial-gradient(ellipse,#ffe79d75,rgba(251,218,122,.15) 35%,transparent 70%);animation:aura46 2.65s 6.05s both}
+#home.nRun .nSymbol{top:0;animation:lift46 3.28s 4.58s cubic-bezier(.40,0,.24,1) both}
+#home.nRun .nSymbol svg{width:94px;height:77.08px;transform-origin:center;animation:join46 3.28s 4.58s cubic-bezier(.48,0,.24,1) both,rise46 1.55s var(--start,0s) ease-out backwards,fade24 .52s 7.72s forwards}
+#home.nRun .nSymbol span{transform:translateX(var(--dx));animation:rise46 1.2s var(--start,0s) backwards,fade24 .8s 4s forwards}
+#home.nRun .nSeal{animation:rise46 1.1s 6.76s both;filter:drop-shadow(0 0 12px #eacd714d)}
+#home.nRun .nSeal use[href="#dome24"],#home.nRun .nSeal use[href="#book24"]{animation:rise46 .52s 7.72s both}
+#home.nRun .nBrand h1{animation:title46 1.38s 7.12s both,sheen 2.24s 7.18s both;filter:none}
+#home.nRun .nSlogan{animation:title46 1.15s 7.82s both}
+@keyframes rise46{from{opacity:0}to{opacity:1}}
+@keyframes lift46{from{transform:translateY(0)}to{transform:translateY(var(--lift46))}}
+@keyframes join46{from{transform:translateX(var(--dx)) scale(1)}to{transform:translateX(var(--shift46)) scale(var(--ratio46))}}
+@keyframes title46{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes aura46{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.65)}50%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(max-height:500px){
+ #home.nReady .nVault{padding-top:40px}
+ #home.nReady.nRun .nScene{margin-top:42px}
+ #home.nReady.nRun .nVerse{font-size:23px;line-height:1.45}
+ #home.nReady.nRun .nGift{font-size:14px;line-height:1.35}
+ #home.nReady.nRun .nGift strong{font-size:18px}
+ #home.nReady.nRun .nGift span{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #home.nRun .nBrand,#home.nRun .nTwins:before{visibility:hidden}
+ #home.nRun .nSymbol span{transform:none}
+}
+#home.nReady:not(.nRun) .nHub{animation:rise46 .78s ease both}
+@media(max-height:500px){
+ #home.nReady .nBism{font-size:18px}
+}
+@media(max-height:500px){
+ #home.nReady .nVault{padding-top:53px}
+ #home.nRun .nSkip{bottom:4%}
+}
+@media(max-height:370px){
+ #home.nReady.nRun .nScene{margin-top:57px;grid-gap:2px;gap:2px}
+ #home.nReady.nRun .nTwins{height:99px}
+ #home.nReady.nRun .nSymbol span{font-size:13px;line-height:1.35}
+ #home.nReady.nRun .nGift{font-size:13px;line-height:1.25}
+ #home.nReady.nRun .nGift strong{font-size:16px}
+ #home.nReady.nRun .nGift span{font-size:12px}
+ #home.nRun .nSkip{bottom:10px;left:25px;padding:0 6px;font-size:12px}
 }
 </style></body></html>
