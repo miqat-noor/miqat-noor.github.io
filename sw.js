@@ -54,7 +54,7 @@ self.addEventListener('activate', (event) => event.waitUntil((async () => {
     // Legacy readers cannot listen for updates. Schedule navigation without
     // awaiting the fetch, which itself must wait for activation to finish.
     await settle((await clientsForReader()).map(async (c) => {
-      if (!(await supportsRefresh(c))) c.navigate(c.url).catch(() => {});
+      if (await supportsRefresh(c)) c.postMessage('miqat:refresh');else c.navigate(c.url).catch(() => {});
     }));
     await Promise.all(old.map((k) => caches.delete(k)));
   }
