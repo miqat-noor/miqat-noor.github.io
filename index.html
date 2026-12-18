@@ -403,7 +403,7 @@ input::selection,textarea::selection{background:#f4dfaa;color:#123e34}
 <div class="pages47"><div class="nLinks">
 <button onclick="show('tribute')"><svg viewBox="0 0 32 32"><path d="M16 28C16 16 6 19 6 6Q11 8 13 12Q14 7 16 4Q18 7 19 12Q21 8 26 6C26 19 16 16 16 28ZM16 28Q7 28 4 19Q12 20 16 28Q20 21 28 19Q25 28 16 28"/></svg>یادبود</button>
 <button onclick="show('hadith')"><svg viewBox="0 0 32 32"><path d="M6 4H24Q28 4 28 10H23M23 5V24Q23 28 19 28H6Q2 28 2 22H16Q16 28 20 28M6 22V4M11 10H19M11 15H17"/></svg>عهد قرآن</button>
-<button onclick="show('guide')"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M23 9L18 18L9 23L14 14ZM14 14L18 18"/></svg>راهنمای همراهی</button>
+<button id="tjOpen" aria-haspopup="dialog"><svg viewBox="0 0 32 32"><path d="M3 9Q10 7 16 13Q22 7 29 9V24Q22 22 16 27Q10 22 3 24ZM16 13V27M13 5L16 2L19 5L16 8Z"/></svg>تجوید</button><button onclick="show('guide')"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M23 9L18 18L9 23L14 14ZM14 14L18 18"/></svg>راهنمای همراهی</button>
 </div></div>
 <div id="miqatInstall" hidden><button type="button" id="miqatInstallButton" aria-describedby="miqatInstallHint"><svg viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16 18 10M3 16V21H21V16"/></svg> نصب میقات نور روی گوشی</button><small id="miqatInstallHint">دسترسی مستقیم از صفحه اصلی گوشی، حتی بدون اینترنت</small><div id="miqatInstallGuide" hidden role="status"></div></div>
 <button class="nReplay" type="button">↻ ‌ تماشای دوبارهٔ مقدمه</button>
@@ -424,6 +424,7 @@ input::selection,textarea::selection{background:#f4dfaa;color:#123e34}
 <p>برای نمونه، برای شنیدن سورهٔ یوسف، <mark>«تلاوت کامل یک سوره»</mark> را انتخاب کنید. فهرست سوره‌ها را باز کنید و «یوس» را بنویسید. سپس «یوسف» و «شروع تلاوت» را بزنید.</p>
 <p>در <mark>«تلاوت محدوده دلخواه»</mark>، سوره و آیهٔ آغاز و پایان را تعیین کنید. اگر پایان را پیش از آغاز انتخاب کنید، پس از پاسخ به یک پرسش ساده، آیه‌ها برای تمرین حفظ به ترتیب معکوس پخش می‌شوند. هر آیه به‌صورت عادی خوانده می‌شود.</p>
 <p>هنگام پخش، آیهٔ جاری رنگی می‌شود. برای تمرین، «تکرار آیه» را بزنید. با لمس «قاری و محدوده تلاوت» می‌توانید تنظیمات را دوباره باز کنید. با مکث، توقف یا پایان تلاوت نیز تنظیمات باز می‌شوند.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C3 9 5 1 12 9C19 1 21 9 12 9"/></svg>هدیه یک آیه</h3><p>آیهٔ دلخواه را لمس کنید و <mark>«هدیه این آیه»</mark> را بزنید. ترجمه‌های دلخواه را انتخاب کنید یا فقط متن آیه را بفرستید. هنگام آماده‌سازی هدیه، تلاوت ادامه دارد و آیه‌ای که برای هدیه انتخاب کرده‌اید ثابت می‌ماند.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l6 6 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg>جست‌وجوی هوشمند</h3><p><mark>یافتن سوره</mark>‌ — روی ذره‌بین بزنید و نام سوره یا یکی از نام‌های دیگرش را بنویسید. مثلاً با نوشتن «فاتحه الکتاب»، سورهٔ حمد و نام‌های دیگر آن را می‌بینید. اگر واژه‌ای مانند «نور» نام سوره هم باشد، سوره پیش از آیات نمایش داده می‌شود. با انتخاب سوره می‌توانید شمارهٔ آیه را از فهرست برگزینید.</p>
+<p><mark>مسیر تجوید</mark> را از خانه باز کنید. واژه‌های حمد را لمس کنید، تلفظ را بیاموزید و به پرسش پاسخ دهید. برای پخش و تکرار صدای استاد حصری اینترنت لازم است. پیشرفت روی همین دستگاه ذخیره می‌شود و تمرین‌های موعددار در «همهٔ درس‌ها» دیده می‌شوند.</p>
 <p><mark>جست‌وجوی یک واژه</mark> — با نوشتن اولین واژه، تعداد تکرار واژه با پیشوندهای دستوری، تعداد صورت‌های هم‌ریشهٔ دیگر و تعداد آیات دقیق و تقریبی را می‌بینید. اگر واژه در یک آیه دو بار آمده باشد، دو تکرار و یک آیه شمرده می‌شود. با لمس «تکرار با پیشوندها»، تعداد عین نوشتهٔ شما و شکل‌های دیگر آن را جداگانه می‌بینید.</p>
 <p><mark>یافتن یک عبارت</mark> — با افزودن واژهٔ دوم، آمار تک‌واژه کنار می‌رود. واژه‌ها را به ترتیب آیه بنویسید. لازم نیست حتماً کنار هم باشند. برای نمونه، «خلق سماوات» و «خلق السموات» هم به یافتن «خلق السماوات» کمک می‌کنند. با لمس هر نتیجه، آیه در صفحهٔ قرآن مشخص می‌شود.</p>
 <p><mark>دقت جست‌وجو</mark> — نیازی به اعراب‌گذاری نیست و «ی» و «ک» فارسی و عربی یکسان در نظر گرفته می‌شوند. در «وَالذَّارِيَاتِ»، واو و «ال» پیشوندند، پس جست‌وجوی «ذاریات» آیهٔ اول را دقیق پیدا می‌کند. اگر واژه پیدا نشود، برنامه ابتدا حروف هم‌آوا مانند «ز» و «ذ» را بررسی می‌کند. برای واژه‌های بلندتر، کم یا زیاد شدن یک حرف و جابه‌جایی دو حرف مجاور هم بررسی می‌شود. نتایج «تقریبی» ممکن است معنای متفاوتی داشته باشند. برای یافتن آیهٔ موردنظر، واژهٔ بعدی را هم بنویسید و متن آیه را بررسی کنید.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M6 16l5-6 4 3 6-8"/></svg>مسیر پیشرفت تلاوت</h3><p>میزان پیشرفت تلاوت شبانه و پیشرفت کل قرآن، <mark>به‌صورت خودکار تا پایان صفحه جاری</mark> محاسبه و نمایش داده می‌شود و <mark>نیازی به ثبت دستی نیست.</mark></p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z M9 10l2 2 4-4"/></svg>ادامه از آخرین محل مطالعه</h3><p>آخرین موقعیت مطالعه شما <mark>به‌صورت خودکار در مرورگر همین دستگاه ذخیره می‌شود</mark> تا در مراجعه بعدی از همان محل به تلاوت ادامه دهید. پاک کردن داده‌های مرورگر ممکن است این اطلاعات را حذف کند.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18"/></svg>انتخاب شب تلاوت</h3><p>از طریق منوی انتخاب شب، می‌توانید <mark>مستقیماً به هر یک از ۱۲۴ شب</mark> دسترسی داشته باشید و محدوده آیات اختصاص‌یافته به آن شب را مشاهده فرمایید.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18 M3 9q3-3 6-3 M14 6q4 0 7 3 M6 13q3-3 6-2 M9 17q3-2 6 0 M12 21h.01"/></svg>همراهی بدون اینترنت</h3><p>پس از بارگذاری کامل برنامه، مطالعهٔ متن قرآن و ترجمه‌ها بدون اینترنت امکان‌پذیر است. برای <mark>شنیدن تلاوت به اینترنت نیاز دارید</mark>. صدا آیه‌به‌آیه پخش می‌شود و نیازی به دانلود دستی سوره نیست. استفاده از میقات نور رایگان، بدون تبلیغات و بدون ثبت‌نام است.</p></article><article class="guide-item"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13v17H4z M17 6h3v16H7 M7 7h7 M7 11h7"/></svg>صفحه‌بندی قرآن</h3><p>صفحه‌بندی آیات متناسب با ساختار مطالعه شبانه طراحی شده است؛ بنابراین <mark>شماره صفحات نرم‌افزار با شماره صفحات مصحف چاپی یکسان نیست.</mark></p></article><footer class="guide-end">
@@ -3012,4 +3013,188 @@ html.home44 main{padding:0;max-width:none}
 #results .wordStats~button.verseHit small:has(.times45){line-height:1.28}
 #results .verseHit .times45{display:block;color:#07604e;background:#fff2c9;font:700 11px/1.45 Qaf;border-radius:8px;white-space:nowrap}
 </style>
+<style>
+#home .pages47 .nLinks{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#home .pages47 .nLinks button{min-width:0;font-size:clamp(11px,3.2vw,15px);padding-inline:0}
+#home .pages47 #tjOpen{background:linear-gradient(#22836e,#0d493c);border-color:#e4c47f}
+#tjFrame{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;z-index:2147483645;border:0;margin:0;padding:0;overscroll-behavior:contain;overflow:auto;background:#f6f3e9;text-align:right}
+#tjFrame:not([open]){display:none}
+</style>
+<script id="tajwid50">
+(()=>{
+const trigger=document.getElementById('tjOpen')
+let dialog,enter,exit
+trigger.onclick=()=>{
+if(!dialog){
+ dialog=document.createElement('dialog');dialog.id='tjFrame';dialog.setAttribute('aria-label','مسیر آموزش تجوید')
+ document.body.append(dialog)
+ const host=document.createElement('div');dialog.append(host)
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML=`<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}:host{display:block;margin:0;background:#f6f3e9;color:#113f36;font:500 16px/1.85 Qaf,Tahoma;min-height:100%}button,select{cursor:pointer;font:inherit;color:inherit;background:none;border:0}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #d59a31}header,section,footer{max-width:680px;margin:auto}header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:18px 6px}header strong{font-size:21px}small,footer{font-size:13px;color:#57716b}main{padding:0 12px 24px}section{border-radius:26px;box-shadow:0 10px 34px #57421c10}
+#panel{background:radial-gradient(ellipse at 50% 140%,#106958,#073c35 75%);color:#fff9de;position:relative;overflow:hidden;padding:18px 22px 22px;border:1px solid #bc9e59;outline:1px solid #e8c47785;outline-offset:-7px}
+svg{vertical-align:middle}#panel>svg{position:absolute;width:170px;height:170px;opacity:.38;top:-62px;right:-65px;pointer-events:none}#panel>svg+svg{left:-65px;right:auto}nav{justify-content:center;position:relative}nav button{font:24px serif;border:1px solid #daca9060;width:38px;height:38px;border-radius:50%;background:#063d36}select{font-weight:800;background:#063d36;padding:3px 8px;border-radius:10px}#verse{text-align:center;padding:19px 0;font:clamp(25px,6.6vw,35px)/2.05 Quran,serif}#verse button{font:inherit;padding:0 4px;position:relative;border-radius:12px}#verse .sel{color:#fff3b1;background:#fff2b31c;box-shadow:inset 0 -2px #f4cb70,0 0 16px #f4cb7020}#verse .sel:after{content:'';position:absolute;bottom:-4px;right:calc(50% - 4px);width:8px;height:8px;background:#ffda88;transform:rotate(45deg)}
+#panel .row{border-top:1px solid #fff3; padding-top:13px}#play{background:#ffdf98;color:#123e34;font-weight:800;border-radius:30px;padding:7px 17px;font-size:15px;white-space:nowrap}#panel small{color:#d8e6d9}#lesson{background:#fffef9;margin-top:14px;padding:19px 23px;border:1px solid #e6deca}h1{font-size:clamp(18px,4.6vw,23px);line-height:1.55;margin:5px 0}#word{color:#087359;font:27px/1.9 Quran;white-space:nowrap}#tabs{display:flex;margin:14px 0;background:#efefe6;border-radius:14px;padding:4px}#tabs button{flex:1;padding:6px 0;border-radius:11px;font-size:15px}#tabs .on,.primary{background:#086351;color:white;font-weight:800}p{margin:10px 0}#body{min-height:120px}.primary{padding:8px 18px;border-radius:13px}#beat{display:flex;align-items:center;justify-content:space-between;background:#eff6ed;border-radius:14px;padding:10px;width:100%;font-size:14px;font-weight:800}#beat span{display:flex;gap:5px}i{font-style:normal;border-radius:50%;width:26px;height:26px;background:#fff;border:1px solid #cdb476;line-height:25px}i.lit{background:#08775d;color:#fff;box-shadow:0 0 9px #1fa17970}#answers{display:flex;gap:8px}#answers button{flex:1;border:1px solid #c8b277;padding:8px;border-radius:12px}#answers .bad{background:#ffead6}footer{padding:14px 5px}a{color:inherit}progress{width:100%;height:4px;accent-color:#fed785;display:block;margin-top:11px}
+@media(max-width:440px){#lesson{padding:15px}#panel{padding:17px}#beat{flex-wrap:wrap;gap:6px;justify-content:center}header{padding:13px 3px}body{font-size:15px}#panel small{font-size:12px}#play{padding:7px 11px}footer{flex-wrap:wrap}}
+
+ main{padding-top:env(safe-area-inset-top);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ #leave,#road,#loop{border:1px solid #bc9e5977;border-radius:16px;min-height:42px}
+ #leave{font:26px serif;width:42px}#road{font-size:14px;padding:5px 12px}
+ #loop{font-size:13px;padding:2px 8px}#loop[aria-pressed=true]{background:#ffdf98;color:#173b30}
+ #track,#work,#list{max-width:680px;margin:auto}
+ #track{padding:0 6px 15px;font-size:14px}#track div{display:flex;gap:4px;margin-top:8px}#track div span{height:5px;flex:1;background:#dfdfcf;border-radius:9px}
+ #track .done{background:#08775d}#track .now{background:#bc8521}
+ #ref{background:#073d35;border-radius:12px;padding:4px 11px}
+ #list{padding:6px 14px 20px;background:#fffef9}#list button{display:flex;width:100%;align-items:center;text-align:right;gap:12px;border-bottom:1px solid #ece6d5;padding:11px 1px}
+ #list b{flex:1;font-size:15px}#list h2{font-size:17px;margin:18px 0 0;color:#8b6116}#list i{text-align:center;font-size:13px}#list .past i{color:white;background:#08775d}#list .here{background:#fff5da}
+ #go{width:100%;margin-top:12px}#verse{padding:12px 0;font-size:clamp(24px,6.6vw,32px)}
+ #verse .fragment{color:#fff3b1;border-bottom:2px solid #e1bc6c}
+ #verse button{margin-bottom:5px}#panel .row{flex-wrap:wrap}
+ #msg{display:block;text-align:center}#body{min-height:0}#lesson{padding-top:12px}
+ #word{font-size:24px}#lesson>.row{flex-wrap:wrap}#tabs{margin:8px 0}
+ #answers button{font-size:15px}#tips{display:block;text-align:center;margin:8px 0 0}
+ #body p{line-height:1.9}#feedback{color:#066249}#verse .sel{transition:background .22s}
+ @media(prefers-reduced-motion:no-preference){#lesson{animation:appear50 .25s ease-out}@keyframes appear50{from{opacity:.6;transform:translateY(5px)}}}
+ </style><svg width="0" height="0" style="position:absolute"><defs><g id="petal"><path d="M0 0L-19 -46 0 -89 19 -46Z M0 -22L-9 -46 0 -67 9 -46Z"/></g><g id="flower" fill="none" stroke="#f4ce79" stroke-width="1.3"><use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/><circle r="75"/><circle r="80"/></g></defs></svg>
+<main><header><button id="leave" aria-label="بازگشت به خانه">×</button><strong>مسیر تجوید</strong><button id="road">همهٔ درس‌ها</button></header>
+<div id="track"></div><section id="list" hidden></section><div id="work"><section id="panel"><svg viewBox="-90 -90 180 180"><use href="#flower"/></svg><svg viewBox="-90 -90 180 180"><use href="#flower"/></svg>
+<nav><button id="prev" aria-label="درس قبلی">›</button><b id="ref"></b><button id="next" aria-label="درس بعدی">‹</button></nav>
+<div id="verse" lang="ar"></div><div class="row"><button id="play"></button><small>محمود خلیل حصری</small><button id="loop" aria-pressed="false">تکرار</button></div><progress value="0" max="1"></progress><small id="msg" role="status"></small><audio preload="none"></audio></section>
+<section id="lesson"><div class="row"><h1></h1><span id="word" lang="ar"></span></div>
+<div id="tabs"><button>قاعده</button><button>تلفظ</button><button>تمرین</button></div><div id="body" aria-live="polite"></div><button id="go" class="primary"></button></section>
+<footer><span>روایت حفص از عاصم</span><a href="https://everyayah.com/data/Husary_128kbps/">منبع تلاوت</a><a href="https://content.awqaf.gov.kw/subject/2023/9/86b01692ddb642f8a5881dabea60ba5c.pdf#page=21">مخرج ضاد</a><a href="https://alquran.islam.gov.qa/droos/Download/Droos.pdf#page=62">احکام نون</a></footer></div></main>
+`
+ const map=[[0,1,2,3],[4,1,5,3],[2,3],[6,7,2],[8,9,8,3],[10,2,3],[11,12,13,14,15,4,16,17,18]]
+const lessons=[
+['هَمسِ سین','سینِ ساکن با جریان هوا ادا می‌شود.','هوای «س» را آرام عبور بده و بدون افزودن حرکت به میم برس.','هنگام ادای سین چه می‌کنی؟','عبور هوا','حبس هوا'],
+['ترقیق لام لفظ جلاله','پیش از لامِ نام خدا کسره آمده است. در این عبارت لام را نازک بخوان.','لام مشدد را کامل ادا کن و صدای آن را درشت نکن.','لام در اینجا چگونه ادا می‌شود؟','نازک','درشت'],
+['لام شمسی','لامِ «ال» در حرف بعدی ادغام شده است. تشدید روی آن حرف نشانهٔ این ادغام است.','لام را جدا نخوان. حرف مشدد پس از آن را کامل ادا کن.','لام را جدا می‌خوانیم؟','خیر','بله'],
+['مد عارض للسکون','اگر اینجا وقف کنی، حرف آخر ساکن می‌شود. یای مدی پیش از آن را می‌توانی ۲، ۴ یا ۶ حرکت بکشی.','در وقف، حرکت پایانی را نخوان. برای تمرین، کشش دوحرکتی را انتخاب کن.','کدام کشش هنگام وقف درست است؟','۲، ۴ یا ۶','فقط ۶'],
+['لام قمری','لامِ «ال» ساکن است و پیش از میم یا حاء به‌روشنی شنیده می‌شود.','نوک زبان را برای لام به لثهٔ دندان‌های بالایی برسان و بدون مکث به حرف بعد برو.','لام در این واژه چگونه است؟','آشکار','ادغام‌شده'],
+['تفخیم راء','راء در این واژه فتحه دارد و درشت خوانده می‌شود.','راء را درشت ادا کن و از لرزش پی‌درپی نوک زبان بپرهیز.','راء را چگونه می‌خوانی؟','درشت','نازک'],
+['مد طبیعی','الف کوچک بالای میم، کشش صدای «ما» را نشان می‌دهد.','«ما» را به اندازهٔ دو حرکت بکش و سپس لام را بخوان.','کشش «ما» چند حرکت است؟','۲','۶'],
+['حرف لِین','واو ساکن پس از فتحه آمده است.','از فتحهٔ یاء به واو نرم برو. در وصل، آن را مثل «او» نکش.','پیش از واو چه حرکتی می‌بینی؟','فتحه','ضمه'],
+['تشدید یاء','یای مشدد از یک یای ساکن و یک یای متحرک تشکیل شده است.','صدای یاء را کامل نگه دار و بدون فاصله به فتحهٔ آن برس.','کدام حرف مشدد است؟','یاء','کاف'],
+['مخرج عین','عین از میانهٔ حلق ادا می‌شود.','عینِ ساکن را از میانهٔ حلق ادا کن و پس از آن مصوت اضافه نکن.','محل ادای عین کجاست؟','میانهٔ حلق','لب‌ها'],
+['همزهٔ وصل','در آغاز این آیه همزهٔ وصل را با کسره می‌خوانیم.','برای شروع از همین واژه، با صدای «اِهْـ» آغاز کن.','در آغاز، چه حرکتی می‌خوانی؟','کسره','فتحه'],
+['تفخیم صاد','صاد از حروف استعلاء است و حتی با کسره نیز صفت درشتی خود را حفظ می‌کند.','هنگام ادای صاد، عقب زبان را بالا بیاور تا صدای سین شنیده نشود.','صاد در این واژه چه حرکتی دارد؟','کسره','فتحه'],
+['تشدید لام','لامِ مشدد را به اندازهٔ هر دو بخش ساکن و متحرک آن ادا کن.','بدون افزودن حرکت میان دو لام، از لام مشدد به ذال برو.','تشدید روی کدام حرف است؟','لام','ذال'],
+['اظهار حلقی','بعد از نون ساکن، حرف عین آمده است. عین یکی از شش حرف حلقی است.','نون را واضح ادا کن و بدون کشش اضافه، مستقیم به عین برس.','کدام حرف باعث اظهار شده است؟','عین','میم'],
+['اظهار شفوی','وقتی به «غَیْرِ» وصل می‌کنی، میم ساکن پیش از غین قرار می‌گیرد.','لب‌ها را برای میم به هم برسان و بعد غین را آشکار بخوان.','پس از میم چه حرفی می‌آید؟','غین','واو'],
+['حرف لِین','یای ساکن پس از فتحه آمده است.','از فتحهٔ غین به یاء نرم برو و در وصل به آن کشش اضافه نده.','کدام حرف ساکن است؟','یاء','غین'],
+['اظهار شفوی','در وصل به «وَلَا»، میم ساکن پیش از واو آمده است.','لب‌ها را برای میم کامل ببند و بعد برای واو گرد کن تا میم پنهان نشود.','میم قبل از واو چه حکمی دارد؟','اظهار','اخفا'],
+['حذف الف در وصل','وقتی «وَلَا» را به واژهٔ بعد وصل می‌کنی، همزهٔ وصل می‌افتد و الف مدی «لَا» نیز خوانده نمی‌شود.','فتحهٔ لام را کوتاه بخوان و مستقیم به ضاد مشدد برس.','در وصل، فتحهٔ لام را می‌کشی؟','خیر','بله'],
+['مدّ لازم کَلِمی مُثَقَّل','بعد از الفِ مدّیِ «ضَآ»، لام مشدّد آمده است. هر دو در یک کلمه‌اند، پس صدای «آ» را شش حرکت می‌کشیم.','یک یا هر دو کنارهٔ زبان را به سطح داخلی دندان‌های آسیای بالا برسان. ضاد مشدّد را ادا کن، «آ» را یک‌نفس بکش و به لام مشدّد برس.','الف بعد از ضاد را چند حرکت می‌کشی؟','۶ حرکت','۲ حرکت','۴ حرکت']]
+
+ const extras=[
+ ['زلزله',99,7,0,2,'ادغام با غنّه','در وصل، نون ساکنِ «فَمَن» به یاء رسیده است.','نون را جدا نخوان. با دو حرکت غنّه به یاء برس.','در این ادغام چه می‌شنوی؟','غنّه','قلقله'],
+ ['بقره',2,5,3,2,'ادغام بدون غنّه','نون ساکن پیش از راء آمده است.','در وصل، نون را در راء ادغام کن و راء مشدّد را بدون غنّه بخوان.','در اینجا غنّه داریم؟','خیر','بله'],
+ ['بقره',2,27,4,2,'اقلاب','نون ساکن پیش از باء به میم مخفی تبدیل می‌شود. میم کوچک بالای نون را ببین.','با دو حرکت غنّه به باء برس. نون را آشکار نخوان.','کدام حرف باعث اقلاب است؟','باء','راء'],
+ ['فلق',113,2,0,2,'اخفای حقیقی','نون ساکن پیش از شین قرار گرفته است.','بدون تماس کامل نوک زبان با مخرج نون، دو حرکت غنّه بده و شین را بخوان.','حکم نون در اینجا چیست؟','اخفا','اظهار'],
+ ['فیل',105,4,0,2,'اخفای شفوی','میم ساکنِ آخر «تَرْمِیهِم» پیش از باء است.','در وصل، میم را با دو حرکت غنّه و بدون فشار لب‌ها به باء برسان.','کدام حرف را مخفی می‌خوانی؟','میم','نون'],
+ ['بقره',2,29,3,2,'ادغام میم در میم','دو میم به هم رسیده‌اند. اولی ساکن است و دومی حرکت دارد.','دو میم را مثل یک میم مشدّد با دو حرکت غنّه ادا کن.','غنّه چند حرکت است؟','۲','۶'],
+ ['فلق',113,1,3,1,'قلقله هنگام وقف','هنگام وقف بر آخر آیه، قاف ساکن می‌شود. قاف یکی از حروف قلقله است.','صدای قاف را با رها کردن مخرج آشکار کن. به انتهای آن فتحه، کسره یا ضمه اضافه نکن.','در وقف کدام حرف قلقله دارد؟','قاف','لام'],
+ ['نصر',110,1,1,1,'مدّ متّصل','بعد از الف مدّی، همزه در همان کلمه آمده است.','در وصل و به روایت حفص از طریق شاطبیه، الف را چهار یا پنج حرکت بکش.','همزه کجاست؟','همان کلمه','کلمهٔ بعد'],
+ ['کوثر',108,1,0,2,'مدّ منفصل','الف مدّی در پایان یک واژه و همزه در آغاز واژهٔ بعد است.','در وصل و به روایت حفص از طریق شاطبیه، چهار یا پنج حرکت بکش.','چه چیزی این مد را منفصل می‌کند؟','دو واژه','تشدید نون'],
+ ['فیل',105,4,1,2,'ادغام تنوین با غنّه','در وصل، تنوینِ «بِحِجَارَةٍ» پیش از میم قرار دارد.','صدای نونِ تنوین را در میم ادغام کن و میم را با دو حرکت غنّه بخوان.','تنوین در چه حرفی ادغام می‌شود؟','میم','سین']
+ ]
+ const steps=[[0,0],[1,0],[0,2],[4,0],[3,0],[3,1],[5,0],[4,1],[6,0],[1,2],[0,1],[6,4],[6,1],[6,2],[6,3],[6,6],[6,7],[0,3],[6,8]].map(([a,w])=>['حمد',1,a+1,w,1,...lessons[map[a][w]]]).concat(extras)
+ const stages=[[0,'پایه‌های خواندن'],[7,'مخرج و صفات حروف'],[13,'وصل و وقف در حمد'],[19,'نون و میم ساکن'],[25,'تمرین ترکیبی']]
+ const $=s=>root.querySelector(s), box=$('#body'),tabs=[...$('#tabs').children],audio=$('audio'),play=$('#play'),fa=n=>n.toLocaleString('fa-IR'), key='miqat.tajwid.1'
+ let state={},id=0,k,timer,entry,words,miss=false,source=''
+ try{state=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+ if(!Array.isArray(state.records))state={records:[]}
+ const rec=state.records,save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){$('#msg').textContent='ذخیرهٔ تمرین در این مرورگر ممکن نیست'}}
+ const due=i=>rec[i]&&rec[i].at<=Date.now()
+ const label=x=>x[0]+' ❖ آیهٔ '+fa(x[2])
+ const mute=()=>{audio.pause();audio.removeAttribute('src');audio.load();source='';play.textContent='▶ تلاوت آیه';$('progress').value=0;$('#msg').textContent=''}
+ function track(){
+ const stage=stages.filter(s=>id>=s[0]).pop()
+ $('#track').innerHTML='<b>'+stage[1]+'</b> <span style="float:left">'+fa(rec.filter(Boolean).length)+' از '+fa(steps.length)+' تمرین</span><div>'+steps.map((x,i)=>'<span class="'+(id===i?'now':rec[i]?'done':'')+'"></span>').join('')+'</div>'
+ }
+ function road(open){
+ $('#list').hidden=!open;$('#work').hidden=open;$('#road').textContent=open?'بازگشت به درس':'همهٔ درس‌ها';dialog.scrollTop=0
+ if(!open)return
+ audio.pause();clearInterval(timer)
+ const list=$('#list');list.replaceChildren()
+ function item(x,i){const b=document.createElement('button');b.className=(i===id?'here ':'')+(rec[i]?'past':'');b.innerHTML='<i>'+(rec[i]?'✓':fa(i+1))+'</i><b>'+x[5]+'</b><small>'+x[0]+' ❖ '+fa(x[2])+'</small>';b.onclick=()=>load(i);list.append(b)}
+ function title(t){const h=document.createElement('h2');h.textContent=t;list.append(h)}
+ if(steps.some((_,i)=>due(i))){title('وقت مرور');steps.forEach((x,i)=>{if(due(i))item(x,i)})}
+ steps.forEach((x,i)=>{const s=stages.find(z=>z[0]===i);if(s)title(s[1]);item(x,i)})
+ }
+ function load(i,override){
+ const x=override||steps[i],same=entry&&x[0]===entry[0]&&x[2]===entry[2]
+ if(!same)mute()
+ id=i;entry=x;k=i===18?18:-1;miss=false;state.last=i;save();road(false);track()
+ $('#ref').textContent=label(x)
+ words=suras.get(Array.from(suras.keys())[x[1]-1]).verses[x[2]-1].trim().split(/\s+/)
+ const panel=$('#verse');panel.replaceChildren()
+ if(x[1]===1){
+ words.forEach((word,j)=>{const b=document.createElement('button');b.textContent=word;b.className=j===x[3]?'sel':'';b.setAttribute('aria-pressed',j===x[3]);b.onclick=()=>{
+ const rule=map[x[2]-1][j],target=steps.findIndex((y,n)=>n<19&&map[y[2]-1][y[3]]===rule)
+ if(target>=0){load(target,['حمد',1,x[2],j,1,...lessons[rule]])}
+ };panel.append(b,' ')})
+ }else{
+ const start=Math.max(0,x[3]-2),end=Math.min(words.length,x[3]+x[4]+2)
+ panel.innerHTML=(start?'… ':'')+words.slice(start,x[3]).join(' ')+' <span class="fragment">'+words.slice(x[3],x[3]+x[4]).join(' ')+'</span> '+words.slice(x[3]+x[4],end).join(' ')+(end<words.length?' …':'')
+ }
+ $('h1').textContent=x[5];$('#word').textContent=words.slice(x[3],x[3]+x[4]).join(' ')
+ if(!$('#tips'))$('#panel').insertAdjacentHTML('beforeend','<small id="tips"></small>')
+ $('#tips').textContent=x[1]===1?'برای تغییر درس، واژه‌ای را لمس کن':'بخش طلایی را هنگام شنیدن آیه دنبال کن'
+ show(0)
+ }
+ function show(t){
+ clearInterval(timer);tabs.forEach((b,j)=>{b.className=j===t?'on':'';b.setAttribute('aria-pressed',j===t)})
+ const l=entry.slice(5);k=id===4?6:k
+ box.innerHTML='<p>'+l[t+1]+'</p>'
+ $('#go').hidden=false;$('#go').textContent=t===0?'چطور بخوانم؟':'تمرین این درس';$('#go').onclick=()=>show(t+1)
+ if(t===2){
+ $('#go').hidden=true
+ const opts=l.slice(4)
+ for(let j=opts.length-1;j>0;j--){const n=Math.floor(Math.random()*(j+1));[opts[j],opts[n]]=[opts[n],opts[j]]}
+ box.innerHTML+='<div id="answers"></div><p id="feedback"></p>'
+ opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+ if(o!==l[4]){miss=true;b.className='bad';b.disabled=true;$('#feedback').textContent='دوباره دقت کن. '+l[1];return}
+ b.className='primary';for(const el of $('#answers').children)el.disabled=true
+ const prev=rec[id],n=miss?0:prev&&!due(id)?prev.n:Math.min(3,(prev?prev.n:0)+1)
+ if(!prev||miss||due(id))rec[id]={n,at:Date.now()+[600000,86400000,259200000,604800000][n]}
+ save();track()
+ $('#feedback').textContent='آفرین! '+l[1]+(miss?' این درس را ده دقیقهٔ دیگر مرور کن.':'')
+ const order=steps.map((_,j)=>(id+1+j)%steps.length),review=order.find(due),next=order.find(j=>!rec[j])
+ $('#go').hidden=false;$('#go').textContent=review!==undefined?'مرور پیشنهادی':next!==undefined?'درس بعدی  ‹':'همهٔ تمرین‌ها انجام شد  ✓'
+ $('#go').onclick=()=>review!==undefined?load(review):next!==undefined?load(next):road(true)
+ };$('#answers').append(b)})
+ }
+ if((k===18||k===6)&&t!==2){const duration=k===6?2:6;box.insertAdjacentHTML("beforeend",'<button id="beat">تمرین کشش ◀<span>'+Array.from({length:duration},(_,i)=>'<i>'+fa(i+1)+'</i>').join('')+'</span></button><small>ضرب‌آهنگ تمرینی است و با تلاوت هم‌زمان نیست.</small>');$('#beat').onclick=()=>{clearInterval(timer);let j=0,all=[...box.querySelectorAll('i')];all.forEach(el=>el.className='');let step=()=>{if(j===duration){clearInterval(timer);return}all[j++].className='lit'};step();timer=setInterval(step,400)}}
+
+ }
+ tabs.forEach((b,j)=>b.onclick=()=>show(j))
+ $('#prev').onclick=()=>load((id+steps.length-1)%steps.length)
+ $('#next').onclick=()=>load((id+1)%steps.length)
+ $('#road').onclick=()=>road($('#list').hidden)
+ $('#loop').onclick=()=>{audio.loop=!audio.loop;$('#loop').setAttribute('aria-pressed',audio.loop)}
+ audio.onplaying=()=>{play.textContent='Ⅱ مکث';$('#msg').textContent=''}
+ audio.onpause=()=>play.textContent='▶ تلاوت آیه'
+ audio.ontimeupdate=()=>$('progress').value=audio.currentTime/audio.duration||0
+ play.onclick=async()=>{
+ if(!audio.paused){audio.pause();return}
+ if(!navigator.onLine&&!source){$('#msg').textContent='برای شنیدن تلاوت به اینترنت وصل شو.';return}
+ miqatReader.close()
+ if(!source){source='https://everyayah.com/data/Husary_128kbps/'+[entry[1],entry[2]].map(n=>('00'+n).slice(-3)).join('')+'.mp3';audio.src=source}
+ try{await audio.play()}catch(e){if(e.name!=='AbortError'){mute();$('#msg').textContent='صدا دریافت نشد. اتصال اینترنت را بررسی کن و دوباره بزن.'}}
+ }
+ function close(){if(history.state&&history.state.tj50)history.back();else exit()}
+ $('#leave').onclick=close
+ dialog.oncancel=e=>{e.preventDefault();close()}
+ exit=()=>{clearInterval(timer);mute();if(dialog.close)dialog.close();else dialog.removeAttribute('open');trigger.focus()}
+ enter=()=>{if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');load(Number.isInteger(state.last)&&steps[state.last]?state.last:0)}
+ addEventListener('popstate',e=>{if(dialog.open||dialog.hasAttribute('open'))exit();else if(e.state&&e.state.tj50)enter()})
+ addEventListener('pagehide',()=>{audio.pause();clearInterval(timer)})
+ }
+ try{history.pushState({tj50:true},'')}catch(e){}
+ enter()
+}
+})()
+</script>
+
 </body></html>
