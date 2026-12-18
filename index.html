@@ -1803,15 +1803,39 @@ $('audioOpen').onclick = () => {var _document$querySelect;
 const home=$('home'),intro=home.querySelector('.nIntro'),hub=home.querySelector('.nHub'),motion=matchMedia('(prefers-reduced-motion:reduce)');
 let timer;
 
+const parts45=Array.from(home.querySelectorAll('.nBism,.nSeal,.nBrand h1,.nSlogan'));
+const content45=home.querySelector('.homeContent42');
+let flight45=[],safety45;
+function stop45(){
+ clearTimeout(safety45);flight45.forEach(a=>a.cancel());flight45=[];
+ home.classList.remove('arriving45');
+}
+function geometry45(el){
+ const r=el.getBoundingClientRect();
+ return {x:r.left+r.width/2,y:r.top+r.height/2,size:el.classList.contains('nSeal')?r.width:parseFloat(getComputedStyle(el).fontSize)};
+}
 function enter(){
- const last=document.activeElement,brand=home.querySelector('.nBrand'),before=brand.getBoundingClientRect();
- const glide=!home.hidden&&!intro.hidden&&!motion.matches&&Number(getComputedStyle(brand).opacity)>.6;
- clearTimeout(timer);brand.style.visibility='';intro.hidden=true;hub.hidden=false;home.className='cover nReady';
- if(glide&&brand.animate)brand.animate([{transform:'translateY('+(before.top-brand.getBoundingClientRect().top)+'px)'},{transform:'none'}],{duration:760,easing:'cubic-bezier(.22,.7,.25,1)'});
+ const last=document.activeElement,brand=home.querySelector('.nBrand');
+ const glide=!home.hidden&&!intro.hidden&&!motion.matches&&brand.animate&&Number(getComputedStyle(brand).opacity)>.6;
+ clearTimeout(timer);stop45();
+ const before=glide?parts45.map(geometry45):null;
+ brand.style.visibility='';intro.hidden=true;hub.hidden=false;home.className='cover nReady';
+ content45.scrollTop=0;
+ if(glide){
+   home.classList.add('arriving45');
+   const after=parts45.map(geometry45);
+   safety45=setTimeout(stop45,1050);
+   flight45=parts45.map((el,i)=>{
+     const p=before[i],q=after[i];
+     const transform='translate('+(p.x-q.x)+'px,'+(p.y-q.y)+'px) scale('+(p.size/q.size)+')';
+     return el.animate([{transform},{transform:'translate(0px,0px) scale(1)'}],{duration:790,easing:'cubic-bezier(.36,0,.18,1)'});
+   });
+   flight45[0].onfinish=()=>{clearTimeout(safety45);home.classList.remove('arriving45');flight45=[]};
+ }
  if(!home.hidden&&document.activeElement===document.body&&intro.contains(last))hub.querySelector('button').focus({preventScroll:true});
 }
 function run(){
- clearTimeout(timer);window.scrollTo(0,0);
+ clearTimeout(timer);stop45();window.scrollTo(0,0);
  hub.hidden=true;intro.hidden=false;home.className='cover nRun';if(motion.matches)home.querySelector('.nBrand').style.visibility='hidden';
  align27();
  timer=setTimeout(enter,motion.matches?3500:9600);
@@ -2244,8 +2268,8 @@ html:has(#home:not([hidden])),body:has(#home:not([hidden])){overflow:hidden;over
  #home.nReady .nReplay{padding:3px 8px;min-height:36px}
 }
 @media(max-height:735px){
- #home.nReady .nBrand{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:12px}
- #home.nReady .nSeal{grid-row:1/3;width:55px}
+ #home.nReady .nBrand{display:block}
+ #home.nReady .nSeal{width:44px}
  #home.nReady .nSlogan{font-size:14px;line-height:1.7}
  #home.nReady .nLinks button{min-height:65px}
  #home.nReady .nLinks svg{width:26px;height:26px}
@@ -2421,5 +2445,24 @@ html.home44 main{padding:0;max-width:none}
  #veil .panel{max-height:calc(100vh - 10px);max-height:calc(100dvh - 10px);padding:6px}
  #veil #results{max-height:none;overflow:visible}
  #veil .panel h2{margin:0;font-size:17px}
+}
+</style><style>
+#home.nReady .nSlogan{white-space:nowrap}
+#home.nReady .nSeal,#home.nReady .nBrand h1,#home .nSlogan,#home .nBism{transform-origin:50% 50%}
+#home.nReady.arriving45 .nHub{visibility:hidden;animation:none}
+#home.nReady.arriving45 .homeContent42{overflow:hidden}
+#home.nReady .nBrand h1{background-position:50%}
+@media(max-height:680px){
+ #home.nReady .nBrand .nSeal{width:39px}
+ #home.nReady .nBrand h1{font-size:30px;line-height:1.16}
+ #home.nReady .nSlogan{line-height:1.45}
+}
+@media(max-height:605px){
+ #home.nReady .nBrand .nSeal{width:34px}
+ #home.nReady .nBrand h1{font-size:28px}
+ #home.nReady .nSlogan{font-size:13px}
+ #home.nReady .nVault{padding-block:53px 20px}
+ #home.nReady .nHub{margin-top:3px}
+ #home.nReady .mnAct34{margin-top:3px;padding-block:4px}
 }
 </style></body></html>
