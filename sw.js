@@ -1,5 +1,5 @@
 const settle = (jobs) => Promise.all(jobs.map((job) => job.catch(() => null)));
-const CACHE = 'miqat-noor-v16';
+const CACHE = 'miqat-noor-v45';
 const root = new URL('./', self.location.href);
 const index = new URL('index.html', root).href;
 const reader = (url) => url.origin === root.origin && [root.pathname, new URL(index).pathname].includes(url.pathname);
@@ -8,7 +8,7 @@ const clientsForReader = async () => (await self.clients.matchAll({ type: 'windo
 async function validated(response) {var _response$headers$get;
   if (response.status !== 200 || response.redirected || !((_response$headers$get = response.headers.get('content-type')) !== null && _response$headers$get !== void 0 && _response$headers$get.includes('text/html'))) throw Error('Unavailable');
   const html = await response.clone().text();
-  if (!html.includes('/* miqat-auto-update */') || !html.includes('id="verse-search-') || !html.trimEnd().endsWith('</body></html>')) throw Error('Incomplete reader');
+  if (!html.includes('const lines45=') || !html.includes('/* miqat-auto-update */') || !html.includes('id="verse-search-') || !html.trimEnd().endsWith('</body></html>')) throw Error('Incomplete reader');
   return html;
 }
 
@@ -22,7 +22,7 @@ self.addEventListener('install', (event) => event.waitUntil((async () => {
     const client = windows.find((c) => reader(new URL(c.url)));
     let page;
     try {
-      page = await fetch((client === null || client === void 0 ? void 0 : client.url) || root.href);
+      page = await fetch((client === null || client === void 0 ? void 0 : client.url) || root.href, {cache:'reload'});
       await validated(page);
     } catch (_unused) {
       page = await fetch(index, { cache: 'reload' });

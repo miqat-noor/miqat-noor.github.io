@@ -250,7 +250,13 @@
           if (c - j * 3 < cost[k]) {cost[k] = c - j * 3;paths[k] = k ? [...paths[k - 1], j] : [j];}
         }
       }
-      if (best < Infinity) hits.push({ row, best, hit, matched });
+      if (best < Infinity) {
+        if (maps.length === 1) {
+          matched = [];
+          for (let j=0;j<ids.length;j++) if(maps[0][ids[j]]>=0) matched.push(j);
+        }
+        hits.push({ row, best, hit, matched });
+      }
     }
     return hits.sort((a, b) => a.best - b.best);
   }
@@ -276,7 +282,8 @@
       x.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="' + path + '"/></svg>';
       return x;
     };
-    const total = sum([...forms.values()]),raw = forms.get(word) || 0;
+    const occurrences = hits.reduce((n,h)=>n+h.matched.length,0);
+    const total = exact ? occurrences : 0,raw = forms.get(word) || 0;
     const panel = el('section', 'wordStats'),hero = el('div', 'wHero'),grid = el('div', 'wGrid');
     panel.setAttribute('aria-label', 'آمار واژه');
     const crest = el('span', 'wCrest');
@@ -293,7 +300,7 @@
     'M3 10c6-8 12 8 18 0M3 16c6-8 12 8 18 0'];
 
     const controls = [];
-    for (const [i, [title, n]] of [['تکرار با پیشوندها', total], ['صورت هم‌ریشهٔ دیگر', relatives.size], ['آیهٔ دقیق', exact], ['آیهٔ تقریبی', hits.length - exact]].entries()) {
+    for (const [i, [title, n]] of [[exact?'تکرار با پیشوندها':'تکرار تقریبی', occurrences], ['صورت هم‌ریشهٔ دیگر', relatives.size], ['آیهٔ دقیق', exact], ['آیهٔ تقریبی', hits.length - exact]].entries()) {
       const cell = el(i < 2 ? 'button' : 'div', 'wScore');
       const metric = el('span', 'wMetric');
       metric.append(icon(paths[i]), el('b', '', f(n)));
@@ -779,8 +786,13 @@
           } else start.textContent = row.text;
           ref.append(row.name, document.createElement('br'), 'آیه ' + f(row.n));
           if (best >= 10000) ref.append(document.createElement('br'), 'تقریبی');
+          const positions = [...new Set(matched.map(i=>excerpt(row,i).pos))];
+          if (terms.length===1 && positions.length>1) {
+            const count=document.createElement('span');count.className='times45';
+            count.textContent=f(positions.length)+' تکرار';ref.append(count);
+          }
           b.append(start, ref);
-          b.onclick = () => openHit({ name: row.name, n: row.n, positions: matched ? matched.map((i) => excerpt(row, i).pos) : [start.snippet.pos] });
+          b.onclick = () => openHit({ name: row.name, n: row.n, positions });
           box.append(b);
         }
         fitBatch(snippets);
