@@ -840,7 +840,7 @@ move=function(dir){
  }
 };
 const observe45=window.IntersectionObserver&&new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('seen45',e.isIntersecting)));
-document.addEventListener('visibilitychange',()=>$('sheet').classList.toggle('sleep45',document.hidden));
+document.addEventListener('visibilitychange',()=>$('reader').classList.toggle('sleep45',document.hidden));
 function renderRows45(p){
  const sheet=$('sheet');observe45?.disconnect();
  const labels=[];
@@ -887,6 +887,7 @@ function renderRows45(p){
  let caption=$('limit45');
  if(!caption){caption=document.createElement('div');caption.id='limit45';$('pageinfo').append(caption)}
  caption.textContent=labels.join('  ❖  ');
+ if(labels.length){if(observe45)observe45.observe(caption);else caption.classList.add('seen45')}
  justifyReadingLines();
 }
 
@@ -2697,8 +2698,17 @@ html.home44 main{padding:0;max-width:none}
 </style><style>
 #reader[data-reading=night] .seal45{position:relative;color:#fff9cb;background:radial-gradient(ellipse,#086654 47%,#064737 65%,transparent 68%);border-radius:50%;pointer-events:none;text-shadow:0 1px 2px #063626}
 #reader[data-reading=night] .seal45:after{content:"";position:absolute;inset:50% auto auto 50%;width:100%;height:1.55em;transform:translate(-50%,-50%);background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='%23bf8d35' stroke-width='2' d='M32 2L41 10H54V23L62 32L54 41V54H41L32 62L23 54H10V41L2 32L10 23V10H23Z'/%3E%3Ccircle cx='32' cy='32' r='21' stroke='%23f8db88' fill='none'/%3E%3C/svg%3E");pointer-events:none}
-@keyframes pulse45{50%{filter:drop-shadow(0 0 3px #14c58aba);opacity:.73}}
-@media(prefers-reduced-motion:no-preference){#reader[data-reading=night]:not([hidden]) #sheet:not(.sleep45) .seal45.seen45:after{animation:pulse45 3.8s ease-in-out infinite}}
+#reader[data-reading=night] .seal45:after{width:1.6em;height:1.6em}
+#reader[data-reading=night] .seal45:before{content:"";position:absolute;top:50%;left:50%;width:1.6em;height:1.6em;transform:translate(-50%,-50%);pointer-events:none;z-index:1;background:radial-gradient(circle at 50% 8%,#fffde5 4%,#ffbf35 8%,transparent 14%),radial-gradient(circle at 50% 92%,#fffbc8 3%,#19dba4 7%,transparent 12%)}
+#reader[data-reading=night] #limit45{position:relative;overflow:hidden;isolation:isolate}
+#reader[data-reading=night] #limit45:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 31%,#7bffd32b 41%,#ffe39a73 50%,#7bffd32b 59%,transparent 69%),linear-gradient(90deg,transparent 24%,#ffdd77 45%,#fffadc 50%,#ffdd77 55%,transparent 76%) bottom center/100% 2px no-repeat;transform:translateX(100%)}
+@keyframes orbit47{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes gleam47{0%{transform:translateX(100%)}76%,100%{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:no-preference){
+ #reader[data-reading=night]:not([hidden]):not(.sleep45) .seal45.seen45:after{animation:orbit47 15s linear infinite}
+ #reader[data-reading=night]:not([hidden]):not(.sleep45) .seal45.seen45:before{animation:orbit47 3.6s linear infinite reverse}
+ #reader[data-reading=night]:not([hidden]):not(.sleep45) #limit45.seen45:after{animation:gleam47 3.6s ease-in-out infinite}
+}
 #reader #limit45{display:none}
 #reader[data-reading=night] #limit45:not(:empty){display:inline-block;background:#09564a;color:#ffefb9;border:1px solid #e6c57f;border-radius:20px;padding:2px 12px;font:700 13px Qaf;text-align:center;pointer-events:none}
 #reader #pagebar{height:9px;border:0;border-radius:20px;overflow:hidden;background:#d6e8df;appearance:none;accent-color:#00ab79;box-shadow:0 0 0 1px #bc9c58}
