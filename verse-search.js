@@ -192,13 +192,26 @@
     if (short !== word && short.length >= 3 && keys.has(fold(short))) return short;
     return word;
   }
+  // Some corpus entries share one written word. Resolve once for both statistics and highlights.
+  const joins = new Map([['لو', 'لوما'], ['ابن', 'يبنؤم'], ['ما', 'مالي'], ['وما', 'ومالي'], ['وأن', 'وألو']]);
+  const locationOf = (row,i) => row.locations ? row.locations[i] : i;
   const rows = [];
   let longest = 0;
   for (const [name, s] of suras) s.verses.forEach((text, i) => {
     const ids = Array.from(refs[rows.length], (c) => c.charCodeAt(0) - 0x4e00);
     ids.forEach((id) => dict[id].count++);
     longest = Math.max(longest, ids.length);
-    rows.push({ name, n: i + 1, text, ids });
+    const tokens=text.split(/\s+/).map(clean).filter(w=>w.match(letters44));
+    let locations;
+    if(tokens.length!==ids.length){
+      let pos=0;
+      locations=ids.map(id=>{
+        const w=dict[id].word,at=pos;
+        if(!['يا','ويا','ها'].includes(w)&&joins.get(w)!==tokens[pos])pos++;
+        return at;
+      });
+    }
+    rows.push({ name, n: i + 1, text, ids, locations });
   });
   const recent = new Map();
   function scores(word) {
@@ -255,7 +268,8 @@
           matched = [];
           for (let j=0;j<ids.length;j++) if(maps[0][ids[j]]>=0) matched.push(j);
         }
-        hits.push({ row, best, hit, matched });
+        const positions=[...new Set(matched.map(i=>locationOf(row,i)))];
+        hits.push({ row, best, hit, positions });
       }
     }
     return hits.sort((a, b) => a.best - b.best);
@@ -282,7 +296,7 @@
       x.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="' + path + '"/></svg>';
       return x;
     };
-    const occurrences = hits.reduce((n,h)=>n+h.matched.length,0);
+    const occurrences = hits.reduce((n,h)=>n+h.positions.length,0);
     const total = exact ? occurrences : 0,raw = forms.get(word) || 0;
     const panel = el('section', 'wordStats'),hero = el('div', 'wHero'),grid = el('div', 'wGrid');
     panel.setAttribute('aria-label', 'آمار واژه');
@@ -700,19 +714,8 @@
   for (const id of ['searchOpen', 'giftOpen', 'closeModal']) $(id).addEventListener('click', reset);
   $('searchOpen').addEventListener('click', () => {$('modalTitle').textContent = 'جست‌وجوی سوره و متن آیات';query.value = '';query.focus();});
   query.oninput = () => runSearch();
-  // Several entries in the lexical index share a single Uthmani word.
-  const joins = new Map([['لو', 'لوما'], ['ابن', 'يبنؤم'], ['ما', 'مالي'], ['وما', 'ومالي'], ['وأن', 'وألو']]);
   function excerpt(row, hit) {
-    const tokens = row.text.split(/\s+/).filter((w) => clean(w).match(letters44));
-    let pos = hit;
-    if (tokens.length !== row.ids.length) {
-      pos = 0;
-      for (let i = 0; i < hit; i++) {
-        const w = dict[row.ids[i]].word;
-        if (!['يا', 'ويا', 'ها'].includes(w) && joins.get(w) !== clean(tokens[pos])) pos++;
-      }
-    }
-    return { tokens, pos };
+    return { tokens: row.text.split(/\s+/).filter(w=>clean(w).match(letters44)), pos: locationOf(row,hit) };
   }
   const metrics = document.createElement('canvas').getContext('2d');
   function fitExcerpt(node, width) {
@@ -724,17 +727,32 @@
     let left = pos,right = pos;
     const before = (i) => (i ? '… ' : '') + tokens.slice(i, pos).join(' ') + (i < pos ? ' ' : '');
     const after = (i) => (i > pos ? ' ' : '') + tokens.slice(pos + 1, i + 1).join(' ') + (i < last ? ' …' : '');
-    const fits = (a, b) => measure(before(a) + word + after(b)) <= space;
+    const {positions}=node.snippet;
+    const fits = (a,b) => measure(before(a)+word+after(b)) + 14*(positions.filter(i=>i>=a&&i<=b).length-1) <= space;
+    // Prefer nearby repetitions to extra surrounding words within the same width.
+    for(const i of positions){
+      if(Math.abs(i-pos)>5)continue;
+      if(fits(Math.min(left,i),Math.max(right,i))){
+        left=Math.min(left,i);right=Math.max(right,i);
+      }
+    }
     for (let i = 0; i < 2; i++) {
       if (left && fits(left - 1, right)) left--;
       if (right < last && fits(left, right + 1)) right++;
     }
-    let a = before(left),b = after(right);
-    if (!fits(left, right)) a = b = '';
-    const mark = document.createElement('mark');
-    mark.textContent = word;
-    if (measure(word) > space) mark.style.fontSize = 19 * space / measure(word) + 'px';
-    node.replaceChildren(a, mark, b);
+    const trim=!fits(left,right);
+    const parts=[];
+    if(left&&!trim)parts.push('… ');
+    for(let i=left;i<=right;i++){
+      if(i>left)parts.push(' ');
+      if(!positions.includes(i)){parts.push(tokens[i]);continue}
+      const mark=document.createElement('mark');
+      mark.textContent=tokens[i];
+      if(measure(tokens[i])>space)mark.style.fontSize=19*space/measure(tokens[i])+'px';
+      parts.push(mark);
+    }
+    if(right<last&&!trim)parts.push(' …');
+    node.replaceChildren(...parts);
   }
   function fitBatch(nodes) {
     const widths = nodes.map((n) => n.clientWidth);
@@ -775,19 +793,18 @@
       function more() {
         const batch = offset === 0 && saved ? Math.max(30, saved.count) : 30;
         const snippets = [];
-        for (const { row, best, hit, matched } of hits.slice(offset, offset + batch)) {
+        for (const { row, best, hit, positions } of hits.slice(offset, offset + batch)) {
           const b = document.createElement('button'),start = document.createElement('span'),ref = document.createElement('small');
           b.className = 'verseHit';
           start.lang = 'ar';
           if (terms.length === 1) {
             start.className = 'matched41';
-            start.snippet = excerpt(row, hit);
+            start.snippet = {...excerpt(row, hit),positions};
             snippets.push(start);
           } else start.textContent = row.text;
           ref.append(row.name, document.createElement('br'), 'آیه ' + f(row.n));
           if (best >= 10000) ref.append(document.createElement('br'), 'تقریبی');
-          const positions = [...new Set(matched.map(i=>excerpt(row,i).pos))];
-          if (terms.length===1 && positions.length>1) {
+          if (terms.length===1) {
             const count=document.createElement('span');count.className='times45';
             count.textContent=f(positions.length)+' تکرار';ref.append(count);
           }

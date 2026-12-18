@@ -894,7 +894,7 @@ render=function(){readerFocus30=null;miqatReader.close();if(!pages.length)return
 $('range').replaceChildren(miqatLabels.pair(addr(first[0],first[1]),addr(last[0],last[2])));
 const x0=p.items[0],x1=p.items.at(-1);
 $('pageinfo').replaceChildren('صفحه '+f(state.p+1)+' از '+f(list.length),miqatLabels.pair(addr(x0.s,x0.n),addr(x1.s,x1.n)));
-const nightCount=p.portion.at(-1).j,count=(night45()?p.portion:p.items).at(-1).id+1;$('pagestat').textContent='این صفحه: '+f(p.completed)+' آیه | پیشرفت امشب: '+f(nightCount)+' از '+f(d[0])+' آیه';$('pagebar').max=d[0];$('pagebar').value=nightCount;$('stat').textContent='پیشرفت کلی: '+f(count)+' از ۶٬۲۳۶ آیه';$('bar').value=count;$('globalPage').textContent='❖ '+f(p.number)+' ❖';$('detail').hidden=true;activeVerse=null;paint28();$('prev').disabled=$('prev2').disabled=night45()?state.i===0&&state.p===0:p.number===1;$('next').disabled=$('next2').disabled=night45()?state.i===days.length-1&&state.p===list.length-1:p.number===604;save()}
+const nightCount=p.portion.at(-1).j,count=(night45()?p.portion:p.items).at(-1).id+1;$('pagestat').textContent='سهم امشب در این صفحه: '+f(p.completed)+' آیه  ❖  '+f(nightCount)+' از '+f(d[0])+' آیه';$('pagebar').max=d[0];$('pagebar').value=nightCount;$('stat').textContent='پیشرفت کلی: '+f(count)+' از ۶٬۲۳۶ آیه';$('bar').value=count;$('globalPage').textContent='❖ '+f(p.number)+' ❖';$('detail').hidden=true;activeVerse=null;paint28();$('prev').disabled=$('prev2').disabled=night45()?state.i===0&&state.p===0:p.number===1;$('next').disabled=$('next2').disabled=night45()?state.i===days.length-1&&state.p===list.length-1:p.number===604;save()}
 ;
 paint28=function(){
  if(!pages.length)return;
@@ -1011,7 +1011,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
   window.addEventListener('wheel', (e) => {if (!active() || blocked(e.target) || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;e.preventDefault();clearTimeout(delay);const now = performance.now();if (now - wheelTime > 180) wheelSum = 0;wheelTime = now;wheelSum += e.deltaY;if (!busy && Math.abs(wheelSum) > 24) {step(Math.sign(wheelSum));wheelSum = 0;}}, { passive: false });
   window.addEventListener('resize', () => {compact();});
 })();
-</script><script id="verse-search-v29">// Search a separate index. Always display the original verse.
+</script><script id="verse-search-v46">// Search a separate index. Always display the original verse.
 (() => {
   /*
   # PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
@@ -1205,13 +1205,26 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
     if (short !== word && short.length >= 3 && keys.has(fold(short))) return short;
     return word;
   }
+  // Some corpus entries share one written word. Resolve once for both statistics and highlights.
+  const joins = new Map([['لو', 'لوما'], ['ابن', 'يبنؤم'], ['ما', 'مالي'], ['وما', 'ومالي'], ['وأن', 'وألو']]);
+  const locationOf = (row,i) => row.locations ? row.locations[i] : i;
   const rows = [];
   let longest = 0;
   for (const [name, s] of suras) s.verses.forEach((text, i) => {
     const ids = Array.from(refs[rows.length], (c) => c.charCodeAt(0) - 0x4e00);
     ids.forEach((id) => dict[id].count++);
     longest = Math.max(longest, ids.length);
-    rows.push({ name, n: i + 1, text, ids });
+    const tokens=text.split(/\s+/).map(clean).filter(w=>w.match(letters44));
+    let locations;
+    if(tokens.length!==ids.length){
+      let pos=0;
+      locations=ids.map(id=>{
+        const w=dict[id].word,at=pos;
+        if(!['يا','ويا','ها'].includes(w)&&joins.get(w)!==tokens[pos])pos++;
+        return at;
+      });
+    }
+    rows.push({ name, n: i + 1, text, ids, locations });
   });
   const recent = new Map();
   function scores(word) {
@@ -1268,7 +1281,8 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
           matched = [];
           for (let j=0;j<ids.length;j++) if(maps[0][ids[j]]>=0) matched.push(j);
         }
-        hits.push({ row, best, hit, matched });
+        const positions=[...new Set(matched.map(i=>locationOf(row,i)))];
+        hits.push({ row, best, hit, positions });
       }
     }
     return hits.sort((a, b) => a.best - b.best);
@@ -1295,7 +1309,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
       x.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="' + path + '"/></svg>';
       return x;
     };
-    const occurrences = hits.reduce((n,h)=>n+h.matched.length,0);
+    const occurrences = hits.reduce((n,h)=>n+h.positions.length,0);
     const total = exact ? occurrences : 0,raw = forms.get(word) || 0;
     const panel = el('section', 'wordStats'),hero = el('div', 'wHero'),grid = el('div', 'wGrid');
     panel.setAttribute('aria-label', 'آمار واژه');
@@ -1713,19 +1727,8 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
   for (const id of ['searchOpen', 'giftOpen', 'closeModal']) $(id).addEventListener('click', reset);
   $('searchOpen').addEventListener('click', () => {$('modalTitle').textContent = 'جست‌وجوی سوره و متن آیات';query.value = '';query.focus();});
   query.oninput = () => runSearch();
-  // Several entries in the lexical index share a single Uthmani word.
-  const joins = new Map([['لو', 'لوما'], ['ابن', 'يبنؤم'], ['ما', 'مالي'], ['وما', 'ومالي'], ['وأن', 'وألو']]);
   function excerpt(row, hit) {
-    const tokens = row.text.split(/\s+/).filter((w) => clean(w).match(letters44));
-    let pos = hit;
-    if (tokens.length !== row.ids.length) {
-      pos = 0;
-      for (let i = 0; i < hit; i++) {
-        const w = dict[row.ids[i]].word;
-        if (!['يا', 'ويا', 'ها'].includes(w) && joins.get(w) !== clean(tokens[pos])) pos++;
-      }
-    }
-    return { tokens, pos };
+    return { tokens: row.text.split(/\s+/).filter(w=>clean(w).match(letters44)), pos: locationOf(row,hit) };
   }
   const metrics = document.createElement('canvas').getContext('2d');
   function fitExcerpt(node, width) {
@@ -1737,17 +1740,32 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
     let left = pos,right = pos;
     const before = (i) => (i ? '… ' : '') + tokens.slice(i, pos).join(' ') + (i < pos ? ' ' : '');
     const after = (i) => (i > pos ? ' ' : '') + tokens.slice(pos + 1, i + 1).join(' ') + (i < last ? ' …' : '');
-    const fits = (a, b) => measure(before(a) + word + after(b)) <= space;
+    const {positions}=node.snippet;
+    const fits = (a,b) => measure(before(a)+word+after(b)) + 14*(positions.filter(i=>i>=a&&i<=b).length-1) <= space;
+    // Prefer nearby repetitions to extra surrounding words within the same width.
+    for(const i of positions){
+      if(Math.abs(i-pos)>5)continue;
+      if(fits(Math.min(left,i),Math.max(right,i))){
+        left=Math.min(left,i);right=Math.max(right,i);
+      }
+    }
     for (let i = 0; i < 2; i++) {
       if (left && fits(left - 1, right)) left--;
       if (right < last && fits(left, right + 1)) right++;
     }
-    let a = before(left),b = after(right);
-    if (!fits(left, right)) a = b = '';
-    const mark = document.createElement('mark');
-    mark.textContent = word;
-    if (measure(word) > space) mark.style.fontSize = 19 * space / measure(word) + 'px';
-    node.replaceChildren(a, mark, b);
+    const trim=!fits(left,right);
+    const parts=[];
+    if(left&&!trim)parts.push('… ');
+    for(let i=left;i<=right;i++){
+      if(i>left)parts.push(' ');
+      if(!positions.includes(i)){parts.push(tokens[i]);continue}
+      const mark=document.createElement('mark');
+      mark.textContent=tokens[i];
+      if(measure(tokens[i])>space)mark.style.fontSize=19*space/measure(tokens[i])+'px';
+      parts.push(mark);
+    }
+    if(right<last&&!trim)parts.push(' …');
+    node.replaceChildren(...parts);
   }
   function fitBatch(nodes) {
     const widths = nodes.map((n) => n.clientWidth);
@@ -1788,19 +1806,18 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
       function more() {
         const batch = offset === 0 && saved ? Math.max(30, saved.count) : 30;
         const snippets = [];
-        for (const { row, best, hit, matched } of hits.slice(offset, offset + batch)) {
+        for (const { row, best, hit, positions } of hits.slice(offset, offset + batch)) {
           const b = document.createElement('button'),start = document.createElement('span'),ref = document.createElement('small');
           b.className = 'verseHit';
           start.lang = 'ar';
           if (terms.length === 1) {
             start.className = 'matched41';
-            start.snippet = excerpt(row, hit);
+            start.snippet = {...excerpt(row, hit),positions};
             snippets.push(start);
           } else start.textContent = row.text;
           ref.append(row.name, document.createElement('br'), 'آیه ' + f(row.n));
           if (best >= 10000) ref.append(document.createElement('br'), 'تقریبی');
-          const positions = [...new Set(matched.map(i=>excerpt(row,i).pos))];
-          if (terms.length===1 && positions.length>1) {
+          if (terms.length===1) {
             const count=document.createElement('span');count.className='times45';
             count.textContent=f(positions.length)+' تکرار';ref.append(count);
           }
@@ -2198,7 +2215,7 @@ if(home.hidden||motion.matches)enter();else run();
     const i = pages[x.i] ? x.i : 0;
     const p = Math.min(Math.max(0, Number(x.p) || 0), pages[i].length - 1);
     const items = pages[i][p].items,at = items.find((a) => a.s === x.s && a.n === x.n) || items[0];
-    return { i, p, s: at.s, n: at.n };
+    return { ...suras.get(at.s).locations[at.n-1], s: at.s, n: at.n };
   }
   let casual = resolve(locate45(state));
   const label = (x) => 'سورهٔ ' + x.s + ' آیهٔ ' + f(x.n);
@@ -2336,16 +2353,21 @@ if(home.hidden||motion.matches)enter();else run();
     card($('return34'));
     $('note34').textContent = nightly ? 'همراه قرآنی عزیز، جای شما با ورق زدن در این مسیر ذخیره می‌شود.' : 'همراه قرآنی عزیز، در مطالعهٔ آزاد، نشان قرار شبانه‌تان ثابت می‌ماند.';
     $('adopt34').textContent = nightly ? 'رفتن به مطالعهٔ آزاد' : (mark ? 'جایگزینی نشان با ' : 'ثبت نشان در ') + label(casual);
-    $('adopt34').hidden = !nightly && (mark === null || mark === void 0 ? void 0 : mark.i) === state.i && mark.p === state.p;
+    $('adopt34').hidden = !nightly && (mark === null || mark === void 0 ? void 0 : mark.i) === casual.i && mark.p === casual.p && mark.s===casual.s && mark.n===casual.n;
     dialog.showModal();
   };
   $('adopt34').onclick = () => {
     dialog.close();
-    if (nightly) {free();state.i=casual.i;state.p=casual.p;render();} else {nightly = true;paint();render();saveNight(casual);}
+    if (nightly) {free();state.i=casual.i;state.p=casual.p;render();} else {state.i=casual.i;state.p=casual.p;nightly = true;paint();render();saveNight(casual);}
   };
   const movePage = move;
   move = function (n) {movePage(n);if (nightly) saveNight();};
-  $('night').addEventListener('change', () => {if (nightly) saveNight();});
+  $('night').addEventListener('change', () => {
+    if(!nightly)return;
+    saveNight();
+    const a=mark,pg=pages[state.i][state.p];
+    if(pg.items[0]!==pg.portion[0])requestAnimationFrame(()=>{if(nightly&&mark===a&&!$('reader').hidden)focusVerse(a.s,a.n)});
+  });
   const pick = choose;
   choose = function (name, n, jump) {if (jump) free();const result = pick(name, n, jump);if (jump) remember(name, n || 1);return result;};
   $('go').addEventListener('click', free, true);
@@ -2684,6 +2706,7 @@ html.home44 main{padding:0;max-width:none}
 #pagebar::-webkit-progress-value{background:linear-gradient(90deg,#ffdb72 0%,#00c68a 9%,#00855f 80%,#00614b);border-radius:20px;transition:width .4s}
 #pagebar::-moz-progress-bar{background:linear-gradient(90deg,#ffdb72,#00c68a 9%,#00614b)}
 #reader #sheet .line.center45{text-align:center!important;white-space:nowrap}
+#results .wordStats~button.verseHit small:has(.times45){line-height:1.28}
 #results .verseHit .times45{display:block;color:#07604e;background:#fff2c9;font:700 11px/1.45 Qaf;border-radius:8px;white-space:nowrap}
 </style>
 </body></html>
