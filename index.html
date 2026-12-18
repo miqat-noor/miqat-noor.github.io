@@ -1507,7 +1507,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) (() => {
 
       if (!nodes.length || $('reader').hidden || !$('veil').hidden) return;
       const frame = $('sheet').closest('.qframe');
-      const ranges = nodes.length > 1 && (_row$positions = row.positions) !== null && _row$positions !== void 0 && _row$positions.length ? wordRanges(nodes, row.positions) : [];
+      const ranges = (_row$positions = row.positions) !== null && _row$positions !== void 0 && _row$positions.length ? wordRanges(nodes, row.positions) : [];
       nodes.forEach((v) => v.classList.add('found'));
       if (ranges.length) nodes.forEach((v) => v.classList.add('lit43'));
       const origin = getComputedStyle($('reader')).display === 'grid' ? 0 : scrollY + frame.getBoundingClientRect().top - 8;
