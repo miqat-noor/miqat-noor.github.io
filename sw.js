@@ -12,12 +12,28 @@ async function validated(response){
 }
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
-  const page=await fetch(index+'?release=16',{cache:'no-store'});
-  await validated(page);
+  // Keep the existing offline copy across worker upgrades.
   const cache=await caches.open(CACHE);
-  await cache.put(index,page);
+  if(!await cache.match(index)){
+    // Reuse the navigation response from the browser HTTP cache, including
+    // deep links. Default fetch revalidates stale entries and handles misses.
+    const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    const client=windows.find(c=>reader(new URL(c.url)));
+    let page;
+    try{
+      page=await fetch(client?.url || root.href);
+      await validated(page);
+    }catch{
+      page=await fetch(index,{cache:'reload'});
+      await validated(page);
+    }
+    await cache.put(index,page);
+  }
   await Promise.allSettled(['manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png']
-    .map(path=>cache.add(new URL(path,root))));
+    .map(async path=>{
+      const url=new URL(path,root);
+      if(!await cache.match(url)) await cache.add(url);
+    }));
   await self.skipWaiting();
 })()));
 
