@@ -4023,10 +4023,18 @@ async function journey(landing=false){
  if(token!==gen54||mode!==dest||document.hidden)return
  if(now-last<45){frame54=requestAnimationFrame(render);return}
  last=now
- const t=reduced?1:Math.min(1,(now-begin)/(landing?1700:5500)),u=t*t*(3-2*t)
- const mid=arc(landing?0:u),lat=Math.asin(bound(mid[2],-1,1)),lon=Math.atan2(mid[1],mid[0])+(1-u)*(landing?.95:.3)
+ const journeyMs55=12000
+ const t=reduced?1:bound((now-begin)/(landing?1700:journeyMs55),0,1)
+ const ease=x=>{const f=bound(x,0,1);return f*f*(3-2*f)}
+ const departure=ease(t/.18),arrival=ease((t-.79)/.21)
+ const u=landing?ease(t):ease((t-.11)/.82)
+ const mid=arc(landing?0:u),lat=Math.asin(bound(mid[2],-1,1)),lon=Math.atan2(mid[1],mid[0])+(landing?.95*(1-u):.58*(1-departure)+.08*(1-u))
  const sl=Math.sin(lat),cl=Math.cos(lat),so=Math.sin(lon),co=Math.cos(lon)
- const R=landing?235*Math.exp(4.5*u):250*(1+1.6*u*u),px=pixels.data
+ const R=landing?235*Math.exp(4.5*u):238+110*departure+160*u+190*arrival,px=pixels.data
+ if(!landing){
+ const caption=t<.11?'آغاز سفر از محل شما':t<.79?'در مسیر خانهٔ خدا':t<.93?'نزدیک مکهٔ مکرمه':'مکهٔ مکرمه  ❖  کعبه'
+ if(el('step54').textContent!==caption)txt('step54',caption)
+ }
  for(let y=0;y<270;y++)for(let x=0;x<270;x++){
  const a=(x-135)/(.45*R),b=(135-y)/(.45*R),h=1-a*a-b*b,idx=4*(y*270+x)
  if(h<=0){px[idx+3]=0;continue}
@@ -4047,7 +4055,7 @@ async function journey(landing=false){
  }
  if(!landing){route(1,'#ffecab77',2);ctx.shadowColor='#ffda65';ctx.shadowBlur=11;route(u,'#ffe68c',4)}
  function mark(v,k){const [x,y,z]=project(v);if(z<=0)return;ctx.save();ctx.translate(x,y)
- if(k){ctx.fillStyle='#161e21';ctx.strokeStyle='#ffd580';ctx.lineWidth=2;ctx.fillRect(-18,-31,36,32);ctx.strokeRect(-18,-31,36,32);ctx.fillStyle='#ffdb82';ctx.fillRect(-18,-24,36,4);ctx.fillRect(4,-13,7,13)}
+ if(k){ctx.scale(1+.48*arrival,1+.48*arrival);ctx.fillStyle='#161e21';ctx.strokeStyle='#ffd580';ctx.lineWidth=2;ctx.fillRect(-18,-31,36,32);ctx.strokeRect(-18,-31,36,32);ctx.fillStyle='#ffdb82';ctx.fillRect(-18,-24,36,4);ctx.fillRect(4,-13,7,13)}
  else{ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fillStyle='#fff5b0';ctx.fill()}
  ctx.restore()}
  mark(A,false);if(!landing){mark(arc(u),false);mark(B,true)}ctx.restore()
