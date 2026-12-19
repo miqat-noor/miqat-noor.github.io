@@ -3252,6 +3252,13 @@ const lessons=[
 #credit54 a{display:inline}
 #earth54{display:block;width:100%;margin:auto;max-width:48vh}
 #err54{color:#ffdaa0}
+#other54 #seek56{margin:0;accent-color:#f5ce71;padding:0;min-height:26px;touch-action:pan-y}
+#journey54 #step54{color:#fff7d8;min-height:25px}
+#journey54 #range54{font-size:13px}
+#journey54 small a{display:inline}
+#other54 #towns56{max-height:180px;overflow:auto;overscroll-behavior:contain}
+#qib52 #towns56 button{display:block;width:100%;margin-bottom:4px}
+#journey54 #earth54{max-width:45vh;max-width:45dvh}
 #qib52.mapMode54{width:min(96vw,480px)}
 @media(max-width:350px){#qib52 #modes54 button{padding:3px;font-size:10px}#aya54{font-size:19px}}
 #landing54{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#06332f;pointer-events:none}
@@ -3311,8 +3318,12 @@ const lessons=[
 <div id="journey54" hidden>
 <canvas id="earth54" width="600" height="600" aria-label="مسیر روی کرهٔ زمین از موقعیت انتخابی تا کعبه"></canvas>
 <strong id="range54"></strong><div id="step54"></div>
-<button id="replay54">تکرار سفر</button> <button id="home54">نمای محل من</button>
-<small>نقشهٔ زمین از Natural Earth</small></div>
+<input id="seek56" type="range" min="0" max="1000" dir="ltr" aria-label="جابه‌جایی در مسیر سفر">
+<div class="row54"><button id="play56">مکث</button><button id="replay54">تکرار سفر</button><button id="voice56" aria-pressed="false">خواندن نام‌ها</button></div>
+<small id="audio56" role="status"></small><small id="note56"></small>
+<details id="list56" hidden><summary id="summary56"></summary><div id="towns56"></div></details>
+<button id="home54">نمای محل من</button>
+<small>نقشه از Natural Earth ❖ داده‌های گزیدهٔ <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> با <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></div>
 <div id="rem54">برای صحبت با خدا، وضو داری؟</div>
 </div>
 <div id="needle54">
@@ -3700,6 +3711,7 @@ function placeText(){
 }
 function switch54(n){
  hide('landing54',true);tiles.style.transform='';if(mode===n)return
+ if(mode===2)clear56()
  gen54++;working=false;cancelAnimationFrame(frame54);drag=null
  if(n){stop();toggle53(false)}
  mode=n;d.scrollTop=0;d.classList.toggle('mapMode54',!!n)
@@ -3718,6 +3730,7 @@ function render54(){
  if(layer)paint54()
 }
 function cleanup54(){
+ clear56()
  release54()
  gen54++;cancelAnimationFrame(frame54);mode=0;layer='';drag=photo=point=origin=center=null;precision=null;wall=[];working=false
  hide('landing54',true);tiles.replaceChildren();el('file54').value=el('lat54').value=el('lon54').value='';el('hi54').removeAttribute('href')
@@ -4005,7 +4018,219 @@ function texture(){
  })
  return texture54
 }
+let atlas56,places56,playing56,voice56=false
+const voiceButton=el('voice56'),seek56=el('seek56'),play56=el('play56')
+function voices56(){
+ return window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.localService):[]
+}
+function quiet56(){
+ if(playing56&&window.speechSynthesis)speechSynthesis.cancel()
+ playing56=null
+}
+function speak56(label){
+ if(!voice56||!label)return
+ const persian=/[\u0600-\u06ff]/.test(label),vs=voices56()
+ const voice=vs.find(v=>v.lang.toLowerCase().startsWith(persian?'fa':'en'))||vs.find(v=>persian&&v.lang.startsWith('ar'))
+ if(!voice){txt('audio56','صدای آفلاین مناسب این نام روی دستگاه پیدا نشد.');return}
+ quiet56()
+ const speech=new SpeechSynthesisUtterance(label)
+ speech.voice=voice;speech.lang=voice.lang;speech.rate=.95
+ playing56=speech
+ speech.onend=()=>{if(playing56===speech)playing56=null}
+ speech.onerror=()=>{if(playing56===speech){playing56=null;txt('audio56','صدا در این مرورگر پخش نشد.')}}
+ speechSynthesis.speak(speech)
+}
+voiceButton.onclick=()=>{
+ voice56=!voice56;voiceButton.setAttribute('aria-pressed',String(voice56))
+ voiceButton.textContent=voice56?'گوینده روشن':'خواندن نام‌ها'
+ txt('audio56','')
+ if(voice56)speak56('سفر نور');else quiet56()
+}
+function clear56(){
+ quiet56();cancelAnimationFrame(frame54)
+ play56.onclick=seek56.oninput=null
+ el('towns56').replaceChildren();el('list56').open=false
+}
+async function load56(){
+ if(!places56)places56=fetch('places56.json').then(r=>r.json()).catch(()=>{places56=null;return []})
+ if(!atlas56)atlas56=new Promise(resolve=>{
+ const img=new Image()
+ img.onload=()=>resolve(img)
+ img.onerror=()=>{atlas56=null;resolve(null)}
+ img.src='atlas56.webp'
+ })
+ return Promise.all([places56,atlas56])
+}
+function flight56(){
+ voices56()
+ clear56()
+ const token=++gen54,earth=el('earth54'),ctx=earth.getContext('2d'),{km,angle}=bearing54(point)
+ const current=()=>token===gen54&&mode===2&&!document.hidden
+ const vector=([p,l])=>[Math.cos(p*rad)*Math.cos(l*rad),Math.cos(p*rad)*Math.sin(l*rad),Math.sin(p*rad)]
+ const A=vector(point),B=vector(target54),omega=km/6371
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+ const tangent=B.map((x,i)=>(x-A[i]*Math.cos(omega))/(Math.sin(omega)||1))
+ const arc=t=>angle==null?A:A.map((x,i)=>x*Math.cos(t*omega)+tangent[i]*Math.sin(t*omega))
+ const ease=v=>{const x=bound(v,0,1);return x*x*(3-2*x)}
+ const overview=bound(193/Math.sin(omega/2),208,42000)
+ const cruise=Math.max(overview,Math.min(42000,Math.max(3400,13500*Math.sqrt(1950/Math.max(1,km)))))
+ const duration=bound(22000+km*6,24000,60000)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let towns=[],featured=[],startTime=0,last=-100,paused=false,progress=0,said='',loaded=false,ready=false
+ const scene=document.createElement('canvas'),N=332
+ scene.width=scene.height=N
+ const brush=scene.getContext('2d'),pixels=brush.createImageData(N,N),px=pixels.data
+ let land,atlas
+ seek56.value=0;play56.disabled=seek56.disabled=true;play56.textContent='مکث'
+ txt('step54','نمای کامل مسیر تا خانهٔ خدا');txt('range54',num(Math.round(km))+' کیلومتر تا کعبه')
+ txt('note56','در حال آماده‌سازی نقشه و شهرها…')
+ ctx.clearRect(0,0,600,600)
+ function calculate(rows){
+ const near=[]
+ for(const [lat,lon,pop,name] of rows){
+ const v=vector([lat,lon]),x=dot(v,A),y=dot(v,tangent),along=Math.atan2(y,x)
+ if(along<0||along>omega)continue
+ const dist=Math.acos(Math.min(1,Math.hypot(x,y)))*6371
+ if(dist>Math.min(55,km*.15))continue
+ const pos=along/omega
+ if(pos*km<1||(1-pos)*km<4)continue
+ near.push({name,v,dist,pos,pop,score:pop*.9-Math.min(dist,55)*.32+(dist<3?5:0)})
+ }
+ towns=near.sort((a,b)=>b.score-a.score)
+ const gap=1550/(duration*.72)
+ for(const c of towns){
+ if(featured.every(f=>Math.abs(f.pos-c.pos)>gap))featured.push(c)
+ }
+ featured.sort((a,b)=>a.pos-b.pos)
+ const list=el('towns56')
+ list.replaceChildren()
+ const route=towns.filter(c=>c.dist<=10||featured.includes(c)).sort((a,b)=>a.pos-b.pos)
+ for(const c of route){
+ const btn=document.createElement('button')
+ btn.textContent=c.name+'  ❖  '+num(c.dist)+' کیلومتر'
+ btn.onclick=()=>{el('list56').open=false;seekTo(.2+.72*c.pos);txt('step54','نزدیک '+c.name+' ❖ فاصله تا مرکز '+num(c.dist)+' کیلومتر');speak56(c.name);earth.scrollIntoView({block:'nearest'})}
+ list.append(btn)
+ }
+ txt('summary56','شهرهای مسیر و فاصلهٔ مرکز آن‌ها از خط سفر ('+num(route.length)+')')
+ el('list56').hidden=!route.length
+ }
+ function render(t){
+ if(!current()||!ready)return
+ const zoom=ease((t-.065)/.135),arrival=ease((t-.92)/.08),u=bound((t-.2)/.72,0,1)
+ const camera=arc(.5*(1-zoom)+u*zoom)
+ const lat=Math.asin(bound(camera[2],-1,1)),lon=Math.atan2(camera[1],camera[0])
+ const sl=Math.sin(lat),cl=Math.cos(lat),so=Math.sin(lon),co=Math.cos(lon)
+ const R=overview*Math.exp(Math.log(cruise/overview)*zoom)*(1+arrival*.48)
+ const scale=600/(N*R)
+ for(let y=0;y<N;y++){
+ const b=(N/2-y)*scale
+ for(let x=0;x<N;x++){
+ const a=(x-N/2)*scale,i=4*(y*N+x),h=1-a*a-b*b
+ if(h<0){px[i+3]=0;continue}
+ const z=Math.sqrt(h),l=.5+(lon+Math.atan2(a,cl*z-sl*b))/(2*Math.PI),p=.5-Math.asin(bound(sl*z+cl*b,-1,1))/Math.PI
+ const light=.66+.32*z-.13*a+.1*b
+ if(atlas){
+ const fx=l*4096,fy=Math.min(2046.99,p*2048),ix=Math.floor(fx),iy=Math.floor(fy),ax=fx-ix,ay=fy-iy
+ const j=((ix&4095)+4096*iy)*4,k=(((ix+1)&4095)+4096*iy)*4
+ for(let n=0;n<3;n++)px[i+n]=((atlas[j+n]*(1-ax)+atlas[k+n]*ax)*(1-ay)+(atlas[j+16384+n]*(1-ax)+atlas[k+16384+n]*ax)*ay)*light*[.59,.70,.69][n]+[0,12,16][n]
+ }else{
+ const green=land[4*(1024*Math.min(511,Math.floor(512*p))+(Math.floor(1024*l)&1023))]
+ px[i]=(green?41:4)*light;px[i+1]=(green?135:51)*light;px[i+2]=(green?106:66)*light
+ }
+ px[i+3]=255
+ }}
+ brush.putImageData(pixels,0,0);ctx.clearRect(0,0,600,600);ctx.save();ctx.translate(300,300)
+ ctx.beginPath();ctx.arc(0,0,285,0,Math.PI*2);ctx.clip()
+ ctx.shadowColor='#69d1b3';ctx.shadowBlur=15;ctx.drawImage(scene,-300,-300,600,600);ctx.shadowBlur=0
+ function project(v){
+ const f=v[0]*co+v[1]*so
+ return [R*(v[1]*co-v[0]*so),R*(sl*f-cl*v[2]),cl*f+sl*v[2]]
+ }
+ function line(to,color,width,dash=[]){
+ ctx.beginPath();let pen=false
+ for(let i=0;i<=150;i++){const [x,y,z]=project(arc(to*i/150));if(z<0){pen=false;continue}if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true}
+ ctx.setLineDash(dash);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([])
+ }
+ line(1,'#15322ed0',8);line(1,'#ffe7a4',4,t<.065?[]:[10,7])
+ ctx.shadowColor='#fff196';ctx.shadowBlur=15;line(u,'#ffde6e',6);ctx.shadowBlur=0
+ const [sx,sy]=project(A),[ex,ey]=project(B),[cx,cy]=project(arc(u))
+ const boxes=[[ex,ey,50,45],[sx,sy,19,19],[cx,cy,20,20]]
+ function label(text,x,y,gold=false){
+ ctx.font='800 23px Qaf,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+ const w=ctx.measureText(text).width+22
+ if(w>375)return false
+ for(const [a,b] of [[0,-43],[0,43],[w/2+25,0],[-w/2-25,0],[0,-68],[0,68],[w/2+55,0],[-w/2-55,0]]){
+ const xx=x+a,yy=y+b
+ if(Math.hypot(Math.abs(xx)+w/2,Math.abs(yy)+20)>284||boxes.some(([X,Y,W,H])=>Math.abs(X-xx)<W+w/2+3&&Math.abs(Y-yy)<H+20))continue
+ boxes.push([xx,yy,w/2,20]);ctx.fillStyle=gold?'#ffdf89':'#042f2fe8'
+ ctx.beginPath();if(ctx.roundRect)ctx.roundRect(xx-w/2,yy-20,w,40,11);else ctx.rect(xx-w/2,yy-20,w,40);ctx.fill()
+ ctx.fillStyle=gold?'#073e32':'#fff9e4';ctx.fillText(text,xx,yy+1);return true
+ }return false
+ }
+ function dotAt(x,y,size,color){
+ ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff9d6';ctx.lineWidth=2;ctx.stroke()
+ }
+ if(Math.hypot(sx,sy)<270){dotAt(sx,sy,10,'#03ab85');label('مبدأ',sx,sy)}
+ if(Math.hypot(ex,ey)<275){
+ ctx.save();ctx.translate(ex,ey);ctx.scale(1+arrival*.55,1+arrival*.55)
+ ctx.fillStyle='#132022';ctx.strokeStyle='#ffdc85';ctx.lineWidth=2;ctx.fillRect(-18,-31,36,32);ctx.strokeRect(-18,-31,36,32);ctx.fillStyle='#ffdc85';ctx.fillRect(-18,-24,36,4);ctx.fillRect(4,-13,7,13);ctx.restore()
+ label('کعبه',ex,ey,true)
+ }
+ const nearest=featured.find(c=>Math.abs(c.pos-u)<.5*1550/(duration*.72))
+ if(t>=.2&&t<.92){
+ for(const city of nearest?[nearest,...towns.filter(c=>c!==nearest)]:towns){
+ if(boxes.length>=11)break
+ const [x,y,z]=project(city.v)
+ if(z<0||Math.hypot(x,y)>246||boxes.some(([X,Y,W,H])=>Math.abs(X-x)<W+6&&Math.abs(Y-y)<H+6)&&city!==nearest)continue
+ if(label(city.name,x,y,city===nearest))dotAt(x,y,5,city===nearest?'#ffd36d':'#083e38')
+ }
+ }
+ ctx.shadowColor='#fff5a2';ctx.shadowBlur=18;dotAt(cx,cy,8,'#ffda57');ctx.shadowBlur=0
+ ctx.restore();ctx.beginPath();ctx.arc(300,300,285,0,Math.PI*2);ctx.strokeStyle='#f8ca75';ctx.lineWidth=2;ctx.stroke()
+ const caption=t<.065?'مبدأ و کعبه':t<.2?'نزدیک شدن به مبدأ':t>=.92?'مکهٔ مکرمه  ❖  کعبه':nearest?'نزدیک '+nearest.name+'  ❖  '+num(nearest.dist)+' کیلومتر تا مرکز شهر':'در مسیر خانهٔ خدا'
+ if(el('step54').textContent!==caption)txt('step54',caption)
+ const next=t<.2?'':t>=.92?'مکهٔ مکرمه':nearest?nearest.name:''
+ if(next!==said){said=next;if(!paused)speak56(next)}
+ txt('range54',num(Math.round(km*u))+' کیلومتر طی‌شده  ❖  '+num(Math.round(km*(1-u)))+' کیلومتر مانده')
+ seek56.value=Math.round(t*1000)
+ }
+ function tick(now){
+ if(!current()||paused)return
+ if(now-last>48){
+ progress=bound((now-startTime)/duration,0,1);last=now;render(progress)
+ }
+ if(progress<1)frame54=requestAnimationFrame(tick)
+ else{paused=true;play56.textContent='از ابتدا'}
+ }
+ function seekTo(t){
+ cancelAnimationFrame(frame54);quiet56();paused=true;progress=t;play56.textContent=t>=1?'از ابتدا':'ادامه';render(t)
+ }
+ function begin(){
+ if(!current()||ready||!land)return
+ ready=true;play56.disabled=seek56.disabled=false;startTime=performance.now()
+ if(reduced)seekTo(0);else tick(startTime)
+ }
+ play56.onclick=()=>{
+ if(!paused)return seekTo(progress)
+ if(progress>=1)progress=0
+ paused=false;play56.textContent='مکث';startTime=performance.now()-duration*progress;frame54=requestAnimationFrame(tick)
+ }
+ seek56.oninput=()=>seekTo(Number(seek56.value)/1000)
+ texture().then(x=>{if(!current())return;land=x;if(loaded)begin();else setTimeout(begin,2800)})
+ load56().then(([rows,img])=>{
+ if(!current())return
+ if(img){
+ const c=document.createElement('canvas');c.width=4096;c.height=2048;const b=c.getContext('2d');b.drawImage(img,0,0)
+ atlas=b.getImageData(0,0,4096,2048).data;c.width=c.height=1
+ }
+ if(rows.length&&angle!=null)calculate(rows)
+ loaded=true;txt('note56',!rows.length?'فهرست شهرها بارگیری نشد. پس از اتصال، سفر را تکرار کن.':!img?'نمای سادهٔ زمین': 'نام‌ها بر اساس نزدیکی مرکز شهر به مسیر هستند.')
+ begin();if(paused)render(progress)
+ })
+}
 async function journey(landing=false){
+ if(landing!==true)return flight56()
+
  landing=landing===true; const dest=landing?1:2
  cancelAnimationFrame(frame54)
  const token=++gen54,earth=el(landing?'landing54':'earth54'),ctx=earth.getContext('2d'),{km,angle}=bearing54(point)
@@ -4067,7 +4292,7 @@ async function journey(landing=false){
 el('replay54').onclick=()=>journey()
 el('earth54').onclick=()=>journey()
 el('home54').onclick=()=>switch54(1)
-document.addEventListener('visibilitychange',()=>{hide('landing54',true);if(mode===2&&point&&!document.hidden)journey()})
+document.addEventListener('visibilitychange',()=>{hide('landing54',true);if(document.hidden)quiet56();else if(mode===2&&point)journey()})
 
 function leave(){cleanup54();stop();toggle53(false);if(d.close)d.close();else d.removeAttribute('open');button.focus({preventScroll:true})}
 function close(){leave();if(history.state&&history.state.q52)history.back()}

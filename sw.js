@@ -1,5 +1,5 @@
 const settle = (jobs) => Promise.all(jobs.map((job) => job.catch(() => null)));
-const CACHE = 'miqat-noor-v55';
+const CACHE = 'miqat-noor-v56';
 const root = new URL('./', self.location.href);
 const index = new URL('index.html', root).href;
 const reader = (url) => url.origin === root.origin && [root.pathname, new URL(index).pathname].includes(url.pathname);
@@ -8,7 +8,7 @@ const clientsForReader = async () => (await self.clients.matchAll({ type: 'windo
 async function validated(response) {var _response$headers$get;
   if (response.status !== 200 || response.redirected || !((_response$headers$get = response.headers.get('content-type')) !== null && _response$headers$get !== void 0 && _response$headers$get.includes('text/html'))) throw Error('Unavailable');
   const html = await response.clone().text();
-  if (!html.includes('journeyMs55') || !html.includes('id="modes54"') || !html.includes('id="diag53"') || !html.includes('id="compass52"') || !html.includes('id="source51"') || !html.includes('id="verse-search-v49"') || !html.includes('/* miqat-auto-update */') || !html.includes('id="verse-search-') || !html.trimEnd().endsWith('</body></html>')) throw Error('Incomplete reader');
+  if (!html.includes('function flight56()') || !html.includes('id="modes54"') || !html.includes('id="diag53"') || !html.includes('id="compass52"') || !html.includes('id="source51"') || !html.includes('id="verse-search-v49"') || !html.includes('/* miqat-auto-update */') || !html.includes('id="verse-search-') || !html.trimEnd().endsWith('</body></html>')) throw Error('Incomplete reader');
   return html;
 }
 
@@ -82,6 +82,18 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request,url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== root.origin) return;
+  if (['places56.json','atlas56.webp'].some(name=>url.href===new URL(name,root).href)) {
+    event.respondWith(caches.open(CACHE).then(async c=>{
+      const hit=await c.match(req);
+      if(hit)return hit;
+      const res=await fetch(req);
+      if(res.ok&&!res.redirected&&/^(image[/]webp|application[/]json)/i.test(res.headers.get('content-type')||'')){
+        try{await c.put(req,res.clone())}catch(_){}
+      }
+      return res;
+    }));
+    return;
+  }
   const page = req.mode === 'navigate' && reader(url);
   event.respondWith(caches.open(CACHE).then(async (cache) =>
   (await cache.match(page ? index : req)) || fetch(req)));
