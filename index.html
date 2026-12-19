@@ -3225,6 +3225,37 @@ const lessons=[
 #reader .toolpair{gap:clamp(2px,1vw,6px)}
 @media(max-width:390px){#reader .compacttools button{width:clamp(29px,9vw,35px);margin:0}}
 @media(min-width:900px){#reader .compacttools{gap:3px}#reader .toolpair{gap:3px}#reader .compacttools button{margin:0;width:32px}}
+#qib52{overflow-y:auto}
+#qib52 #modes54{margin:0 36px 10px 40px;display:flex;justify-content:center;gap:3px}
+#qib52 #modes54 button,#other54 .row54 button{font:800 clamp(11px,3.3vw,14px)/1.45 Qaf;padding:4px 7px;min-height:40px;flex:auto;border-color:#e4bf7255;white-space:nowrap}
+#qib52 #modes54{margin-right:0}
+#qib52 button[aria-pressed=true]{color:#173e32;background:linear-gradient(120deg,#ffedb9,#e7bd72)}
+#other54{font:500 14px/1.7 Qaf;color:#f8f2d8}
+#other54 .row54{display:flex;gap:5px;margin:6px 0}
+#other54 strong,#other54 small,#other54 a{display:block;color:#ffdc91;margin:4px 0}
+#other54 button{padding:4px 9px;font-size:14px}
+#other54 details{margin:8px 0;font-size:13px;text-align:right}
+#other54 summary{cursor:pointer;color:#fbdf9b;text-align:center;padding:6px}
+#other54 input{background:#fffaf0;width:100%;margin:4px 0;font-size:16px}
+#aya54{font:22px/1.9 Quran,serif;color:#ffedab}
+#place54,#credit54,#tip54,#notice54,#err54{font-size:13px}
+#notice54{background:#ffffff0b;padding:10px;border-radius:12px}
+#rem54{margin-top:10px;border-top:1px solid #dfbc7955;padding-top:8px;color:#edcf91}
+#board54{position:relative;overflow:hidden;border-radius:18px 6px;outline:1px solid #c0ae76;touch-action:none;direction:ltr;isolation:isolate;background:#152f30;cursor:crosshair;height:clamp(200px,38vh,340px)}
+#tiles54,#lines54,#tiles54 img{position:absolute;inset:0;max-width:none;max-height:none;pointer-events:none;border:0;margin:0;padding:0;border-radius:0;box-shadow:none}
+#tiles54,#lines54{width:100%;height:100%}
+#north54,#zoom54{position:absolute;top:7px;left:6px}
+#north54{background:#103933ed;padding:3px 7px;border-radius:9px;color:white;font-size:12px;pointer-events:none}
+#zoom54{left:auto;right:5px;display:grid;gap:4px}
+#qib52 #zoom54 button{padding:0;width:34px;min-height:34px;background:#082f2ee8;font:22px sans-serif}
+#credit54{font:10px/1.4 sans-serif;margin:5px 0}
+#credit54 a{display:inline}
+#earth54{display:block;width:100%;margin:auto;max-width:48vh}
+#err54{color:#ffdaa0}
+#qib52.mapMode54{width:min(96vw,480px)}
+@media(max-width:350px){#qib52 #modes54 button{padding:3px;font-size:10px}#aya54{font-size:19px}}
+#landing54{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#06332f;pointer-events:none}
+
 #qib52:not([open]){display:none}
 #qib52{position:fixed;inset:0;z-index:2147483646;margin:auto;width:min(92vw,400px);height:fit-content;max-height:96vh;max-height:96dvh;padding:14px 12px 20px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 43%,#186459,#083d37 55%,#032a29);border:4px double #ddbd77;border-radius:32px 10px;color:#fff4d4;box-shadow:0 12px 50px #001c1a60;text-align:center;overscroll-behavior:contain;font:500 15px/1.75 Qaf}
 #qib52::backdrop{background:#031e1cd1;backdrop-filter:blur(6px)}
@@ -3251,7 +3282,40 @@ const lessons=[
 @media(prefers-reduced-motion:reduce){#qNeedle{transition:none}}
 </style>
 <dialog id="qib52" aria-label="قبله‌نما" dir="rtl">
-<button id="qClose" aria-label="بستن قبله‌نما">×</button>
+<button id="qClose" aria-label="بستن قبله‌نما">×</button><div id="modes54" role="group" aria-label="روش یافتن قبله">
+<button aria-pressed="true">عقربهٔ نور</button><button aria-pressed="false">رو به خانهٔ خدا</button><button aria-pressed="false">سفر نور</button>
+</div>
+<div id="other54" hidden>
+<div lang="ar" id="aya54">فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ</div>
+<div id="place54"></div>
+<div id="get54" hidden><button id="gps54">یافتن موقعیت من</button>
+<details><summary>ورود دستی مختصات</summary><input id="lat54" aria-label="عرض جغرافیایی" dir="ltr" placeholder="عرض جغرافیایی" inputmode="text"><input id="lon54" aria-label="طول جغرافیایی" dir="ltr" placeholder="طول جغرافیایی" inputmode="text"><button id="set54">تأیید</button></details></div>
+<div id="map54" hidden>
+<div class="row54"><button id="sat54">ماهواره</button><button id="street54">ساختمان‌ها</button><button id="photo54">عکس من</button></div>
+<input type="file" id="file54" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="notice54">برای دریافت تصویر، محدودهٔ نقشه با انتخاب «ماهواره» به EOX یا با انتخاب «ساختمان‌ها» به OpenFreeMap فرستاده می‌شود. عکس شخصی روی گوشی می‌ماند.</div>
+<div id="view54" hidden>
+<div id="board54"><div id="tiles54"></div><canvas id="lines54"></canvas><canvas id="landing54" width="600" height="600" hidden></canvas><div id="north54">↑ شمال</div><div id="zoom54"><button aria-label="بزرگ‌نمایی">+</button><button aria-label="کوچک‌نمایی">−</button></div></div>
+<div id="credit54" dir="ltr"></div>
+<div id="err54" role="status"></div>
+<div class="row54"><button id="pin54">جای من</button><button id="wall54">امتداد دیوار</button><button id="reset54">بازنشانی</button></div>
+<strong id="result54" role="status"></strong>
+<div id="tip54"></div>
+<button id="reverse54" hidden>جابه‌جایی ابتدا و انتها</button>
+</div>
+<details id="help54"><summary>چطور دیوار خانه را پیدا کنم؟</summary>
+تصویر ماهواره‌ای برای محله است. برای دیوار، «ساختمان‌ها» را بزن یا از نمای ماهواره‌ای صافِ خانه با شمال در بالای تصویر اسکرین‌شات بگیر و از «عکس من» انتخاب کن. زاویهٔ دیوار به چرخش عکس حساس است. دو سر یک دیوار بلند و مستقیم را به‌ترتیب انتخاب کن.
+<a id="hi54" target="_blank" rel="noopener noreferrer">دیدن این نقطه در Google Maps</a>
+<small>باز کردن این پیوند مختصات را به گوگل می‌فرستد.</small></details>
+</div>
+<div id="journey54" hidden>
+<canvas id="earth54" width="600" height="600" aria-label="مسیر روی کرهٔ زمین از موقعیت انتخابی تا کعبه"></canvas>
+<strong id="range54"></strong><div id="step54"></div>
+<button id="replay54">تکرار سفر</button> <button id="home54">نمای محل من</button>
+<small>نقشهٔ زمین از Natural Earth</small></div>
+<div id="rem54">برای صحبت با خدا، وضو داری؟</div>
+</div>
+<div id="needle54">
 <svg viewBox="0 0 340 350" aria-label="برای صحبت با خدا، وضو داری؟" role="img">
 <defs>
 <path id="qArc" d="M22 161 A149 149 0 0 1 318 161"/>
@@ -3288,7 +3352,7 @@ const lessons=[
 <button id="capture53" disabled>ثبت اختلاف با مرجع</button>
 <textarea id="report53" readonly hidden rows="7" aria-label="گزارش اختلاف قبله"></textarea>
 <button id="copy53" hidden>کپی گزارش</button>
-</div></dialog>
+</div></div></dialog>
 <script id="compass52">
 (()=>{
 const el=id=>document.getElementById(id),d=el('qib52'),button=el('qOpen'),needle=el('qNeedle'),bubble=el('qBubble'),msg=el('qMsg'),retry=el('qRetry')
@@ -3564,6 +3628,7 @@ function sense(e){
 }
 function location52(p){
  const {latitude:lat,longitude:lon,accuracy}=p.coords
+ if(!layer)setPoint54([lat,lon],accuracy)
  gps=accuracy
  const phi=lat*rad,k=21.422487*rad,l=(39.826206-lon)*rad
  const east=Math.sin(l)*Math.cos(k),north=Math.cos(phi)*Math.sin(k)-Math.sin(phi)*Math.cos(k)*Math.cos(l)
@@ -3595,10 +3660,411 @@ async function start(){
  locTimer=setTimeout(()=>{if(token===run&&bearing==null)fail('دقت موقعیت برای تعیین قبله کافی نیست. در فضای باز دوباره امتحان کن.')},22000)
  }catch(e){if(token===run)fail('دسترسی به حسگرها ممکن نشد. تنظیمات مرورگر را بررسی کن.')}
 }
-function leave(){stop();toggle53(false);if(d.close)d.close();else d.removeAttribute('open');button.focus({preventScroll:true})}
+const modes=[...el('modes54').children],board=el('board54'),tiles=el('tiles54'),lines=el('lines54'),result=el('result54'),tipMap=el('tip54'),target54=[21.422487,39.826206]
+let mode=0,origin=null,point=null,precision=null,center,layer='',z=18,tool='pin',wall=[],photo,scale54,drag,frame54,gen54=0,working=false
+const hide=(id,v)=>el(id).hidden=v,txt=(id,s)=>el(id).textContent=s
+const [sat,street,photoBtn]=['sat54','street54','photo54'].map(el)
+const bound=(v,a,b)=>Math.max(a,Math.min(v,b))
+function bearing54(a,b=target54){
+ const p=a[0]*rad,k=b[0]*rad,l=(b[1]-a[1])*rad
+ const x=Math.sin(l)*Math.cos(k),y=Math.cos(p)*Math.sin(k)-Math.sin(p)*Math.cos(k)*Math.cos(l)
+ const h=Math.hypot(x,y),km=6371*Math.atan2(h,Math.sin(p)*Math.sin(k)+Math.cos(p)*Math.cos(k)*Math.cos(l))
+ return {angle:h<.000001?null:norm(Math.atan2(x,y)/rad),km}
+}
+function setPoint54(p,acc=null){
+ if(!p.every(Number.isFinite)||Math.abs(p[0])>85||Math.abs(p[1])>180)return false
+ origin=p;point=p;precision=acc;center=project54(p);return true
+}
+function gpsMap(){
+ if(!navigator.geolocation){txt('place54','مکان‌یابی در دسترس نیست. مختصات را وارد کن.');return}
+ const token=++gen54;working=true;txt('place54','در حال یافتن موقعیت…')
+ navigator.geolocation.getCurrentPosition(p=>{
+ if(token!==gen54||!mode)return
+ working=false
+ if(setPoint54([p.coords.latitude,p.coords.longitude],p.coords.accuracy))render54()
+ else txt('place54','مکان بیرون از محدودهٔ نقشه است.')
+ },()=>{if(token===gen54){working=false;txt('place54','موقعیت دریافت نشد. مجوز مکان را بررسی کن یا مختصات را وارد کن.')}},{enableHighAccuracy:true,maximumAge:30000,timeout:14000})
+}
+el('gps54').onclick=gpsMap
+el('set54').onclick=()=>{
+ const p=['lat54','lon54'].map(id=>{const s=el(id).value.trim().replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace('٫','.');return s?Number(s):NaN})
+ if(!setPoint54(p)){txt('place54','عرض بین منفی ۸۵ و ۸۵ و طول بین منفی ۱۸۰ و ۱۸۰ باشد.');return}
+ gen54++;working=false;render54()
+}
+function placeText(){
+ const {angle,km}=bearing54(point)
+ const bad=angle==null||point===origin&&precision!=null&&km*1000<precision*2
+ txt('place54',bad?'موقعیت را دقیق‌تر مشخص کن':('قبله از شمال حقیقی '+deg(angle)+'  ❖  '+(point!==origin?'نشان دستی':precision==null?'مختصات دستی':'دقت مکان '+num(Math.round(precision))+' متر')))
+ el('hi54').href='https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=19&center='+point.map(x=>x.toFixed(5)).join(',')
+ return bad?null:angle
+}
+function switch54(n){
+ hide('landing54',true);tiles.style.transform='';if(mode===n)return
+ gen54++;working=false;cancelAnimationFrame(frame54);drag=null
+ if(n){stop();toggle53(false)}
+ mode=n;d.scrollTop=0;d.classList.toggle('mapMode54',!!n)
+ modes.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ hide('other54',!n);hide('needle54',!!n)
+ if(!n){start();return}
+ render54()
+ if(!point)gpsMap()
+}
+modes.forEach((b,i)=>b.onclick=()=>switch54(i))
+function render54(){
+ hide('get54',!!point);hide('map54',mode!==1||!point);hide('journey54',mode!==2||!point)
+ if(!point)return
+ placeText()
+ if(mode===2){journey();return}
+ if(layer)paint54()
+}
+function cleanup54(){
+ release54()
+ gen54++;cancelAnimationFrame(frame54);mode=0;layer='';drag=photo=point=origin=center=null;precision=null;wall=[];working=false
+ hide('landing54',true);tiles.replaceChildren();el('file54').value=el('lat54').value=el('lon54').value='';el('hi54').removeAttribute('href')
+ hide('view54',true);hide('notice54',false);hide('other54',true);hide('needle54',false)
+ d.classList.remove('mapMode54');modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===0))
+ el('help54').open=false;el('get54').querySelector('details').open=false
+}
+function project54([lat,lon]){return [(lon+180)/360,(1-Math.asinh(Math.tan(lat*rad))/Math.PI)/2]}
+function inverse54([x,y]){return [Math.atan(Math.sinh(Math.PI*(1-2*y)))/rad,norm(x*360)-180]}
+function world54(){return layer==='photo'?scale54:256*2**z}
+function at54(x,y){const w=world54();return [center[0]+(x-board.clientWidth/2)/w,center[1]+(y-board.clientHeight/2)/w]}
+function xy54(p){let dx=p[0]-center[0];if(layer!=='photo')dx-=Math.round(dx);return [board.clientWidth/2+dx*world54(),board.clientHeight/2+(p[1]-center[1])*world54()]}
+function choose54(l){
+ const fly=!layer&&l!=='photo'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ hide('landing54',true);cancelAnimationFrame(frame54)
+ release54()
+ layer=l;wall=[];tool='pin';drag=null;tiles.replaceChildren();hide('notice54',true);hide('view54',false)
+ ;[sat,street,photoBtn].forEach((b,i)=>b.setAttribute('aria-pressed',l===['sat','street','photo'][i]))
+ if(l==='photo'){center=[photo.width/2,photo.height/2];scale54=Math.min(board.clientWidth/photo.width,board.clientHeight/photo.height);photo.pin=null}
+ else{z=l==='sat'?13:18;center=project54(point)}
+ el('credit54').innerHTML=l==='sat'?'<a href="https://cloudless.eox.at/" target="_blank" rel="noopener">EOX Sentinel-2 cloudless</a> · Modified Copernicus Sentinel data 2016 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>':l==='street'?'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a>':'تصویر شخصی، شمال باید بالای عکس باشد'
+ paint54()
+ if(fly){hide('landing54',false);journey(true)}
+}
+sat.onclick=()=>choose54('sat');street.onclick=()=>choose54('street')
+photoBtn.onclick=()=>el('file54').click()
+el('file54').onchange=e=>{
+ const file=e.target.files[0];if(!file)return
+ e.target.value='';const url=URL.createObjectURL(file),img=new Image(),token=gen54
+ img.onload=()=>{URL.revokeObjectURL(url);if(token!==gen54||mode!==1)return;photo={img,width:img.naturalWidth,height:img.naturalHeight};choose54('photo')}
+ img.onerror=()=>{URL.revokeObjectURL(url);txt('place54','عکس باز نشد. فایل PNG یا JPEG را انتخاب کن.')}
+ img.src=url
+}
+let layerToken=0,controller54,template54,cache54=new Map()
+function release54(){
+ layerToken++;if(controller54)controller54.abort()
+ controller54=null;cache54.clear();tiles.style.transform=''
+}
+function read54(buffer){
+ /* Bundled vector tile reader with dependencies, minified
+Copyright (c) 2024, Mapbox
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of pbf nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Copyright (c) 2024, Mapbox
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+    * Neither the name of Mapbox nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Copyright (c) 2024, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+var vt54=(()=>{var S=Object.defineProperty;var D=Object.getOwnPropertyDescriptor;var T=Object.getOwnPropertyNames;var I=Object.prototype.hasOwnProperty;var C=(i,t)=>{for(var e in t)S(i,e,{get:t[e],enumerable:!0})},L=(i,t,e,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of T(t))!I.call(i,s)&&s!==e&&S(i,s,{get:()=>t[s],enumerable:!(r=D(t,s))||r.enumerable});return i};var A=i=>L(S({},"__esModule",{value:!0}),i);var nt={};C(nt,{decode:()=>rt});function l(i,t){this.x=i,this.y=t}l.prototype={clone(){return new l(this.x,this.y)},add(i){return this.clone()._add(i)},sub(i){return this.clone()._sub(i)},multByPoint(i){return this.clone()._multByPoint(i)},divByPoint(i){return this.clone()._divByPoint(i)},mult(i){return this.clone()._mult(i)},div(i){return this.clone()._div(i)},rotate(i){return this.clone()._rotate(i)},rotateAround(i,t){return this.clone()._rotateAround(i,t)},matMult(i){return this.clone()._matMult(i)},unit(){return this.clone()._unit()},perp(){return this.clone()._perp()},round(){return this.clone()._round()},mag(){return Math.sqrt(this.x*this.x+this.y*this.y)},equals(i){return this.x===i.x&&this.y===i.y},dist(i){return Math.sqrt(this.distSqr(i))},distSqr(i){let t=i.x-this.x,e=i.y-this.y;return t*t+e*e},angle(){return Math.atan2(this.y,this.x)},angleTo(i){return Math.atan2(this.y-i.y,this.x-i.x)},angleWith(i){return this.angleWithSep(i.x,i.y)},angleWithSep(i,t){return Math.atan2(this.x*t-this.y*i,this.x*i+this.y*t)},_matMult(i){let t=i[0]*this.x+i[1]*this.y,e=i[2]*this.x+i[3]*this.y;return this.x=t,this.y=e,this},_add(i){return this.x+=i.x,this.y+=i.y,this},_sub(i){return this.x-=i.x,this.y-=i.y,this},_mult(i){return this.x*=i,this.y*=i,this},_div(i){return this.x/=i,this.y/=i,this},_multByPoint(i){return this.x*=i.x,this.y*=i.y,this},_divByPoint(i){return this.x/=i.x,this.y/=i.y,this},_unit(){return this._div(this.mag()),this},_perp(){let i=this.y;return this.y=this.x,this.x=-i,this},_rotate(i){let t=Math.cos(i),e=Math.sin(i),r=t*this.x-e*this.y,s=e*this.x+t*this.y;return this.x=r,this.y=s,this},_rotateAround(i,t){let e=Math.cos(i),r=Math.sin(i),s=t.x+e*(this.x-t.x)-r*(this.y-t.y),n=t.y+r*(this.x-t.x)+e*(this.y-t.y);return this.x=s,this.y=n,this},_round(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this},constructor:l};l.convert=function(i){if(i instanceof l)return i;if(Array.isArray(i))return new l(+i[0],+i[1]);if(i.x!==void 0&&i.y!==void 0)return new l(+i.x,+i.y);throw new Error("Expected [x, y] or {x, y} point format")};var p=class{constructor(t,e,r,s,n){this.properties={},this.extent=r,this.type=0,this.id=void 0,this._pbf=t,this._geometry=-1,this._keys=s,this._values=n,t.readFields(U,this,e)}loadGeometry(){let t=this._pbf;t.pos=this._geometry;let e=t.readVarint()+t.pos,r=[],s,n=1,o=0,h=0,a=0;for(;t.pos<e;){if(o<=0){let d=t.readVarint();n=d&7,o=d>>3}if(o--,n===1||n===2)h+=t.readSVarint(),a+=t.readSVarint(),n===1&&(s&&r.push(s),s=[]),s&&s.push(new l(h,a));else if(n===7)s&&s.push(s[0].clone());else throw new Error(`unknown command ${n}`)}return s&&r.push(s),r}bbox(){let t=this._pbf;t.pos=this._geometry;let e=t.readVarint()+t.pos,r=1,s=0,n=0,o=0,h=1/0,a=-1/0,d=1/0,x=-1/0;for(;t.pos<e;){if(s<=0){let w=t.readVarint();r=w&7,s=w>>3}if(s--,r===1||r===2)n+=t.readSVarint(),o+=t.readSVarint(),n<h&&(h=n),n>a&&(a=n),o<d&&(d=o),o>x&&(x=o);else if(r!==7)throw new Error(`unknown command ${r}`)}return[h,d,a,x]}toGeoJSON(t,e,r){let s=this.extent*Math.pow(2,r),n=this.extent*t,o=this.extent*e,h=this.loadGeometry();function a(u){return[(u.x+n)*360/s-180,360/Math.PI*Math.atan(Math.exp((1-(u.y+o)*2/s)*Math.PI))-90]}function d(u){return u.map(a)}let x;if(this.type===1){let u=[];for(let P of h)u.push(P[0]);let f=d(u);x=u.length===1?{type:"Point",coordinates:f[0]}:{type:"MultiPoint",coordinates:f}}else if(this.type===2){let u=h.map(d);x=u.length===1?{type:"LineString",coordinates:u[0]}:{type:"MultiLineString",coordinates:u}}else if(this.type===3){let u=R(h),f=[];for(let P of u)f.push(P.map(d));x=f.length===1?{type:"Polygon",coordinates:f[0]}:{type:"MultiPolygon",coordinates:f}}else throw new Error("unknown feature type");let w={type:"Feature",geometry:x,properties:this.properties};return this.id!=null&&(w.id=this.id),w}};p.types=["Unknown","Point","LineString","Polygon"];function U(i,t,e){i===1?t.id=e.readVarint():i===2?H(e,t):i===3?t.type=e.readVarint():i===4&&(t._geometry=e.pos)}function H(i,t){let e=i.readVarint()+i.pos;for(;i.pos<e;){let r=t._keys[i.readVarint()],s=t._values[i.readVarint()];t.properties[r]=s}}function R(i){let t=i.length;if(t<=1)return[i];let e=[],r,s;for(let n=0;n<t;n++){let o=q(i[n]);o!==0&&(s===void 0&&(s=o<0),s===o<0?(r&&e.push(r),r=[i[n]]):r&&r.push(i[n]))}return r&&e.push(r),e}function q(i){let t=0;for(let e=0,r=i.length,s=r-1,n,o;e<r;s=e++)n=i[e],o=i[s],t+=(o.x-n.x)*(n.y+o.y);return t}var k=class{constructor(t,e){this.version=1,this.name="",this.extent=4096,this.length=0,this._pbf=t,this._keys=[],this._values=[],this._features=[],t.readFields(v,this,e),this.length=this._features.length}feature(t){if(t<0||t>=this._features.length)throw new Error("feature index out of bounds");this._pbf.pos=this._features[t];let e=this._pbf.readVarint()+this._pbf.pos;return new p(this._pbf,e,this.extent,this._keys,this._values)}};function v(i,t,e){i===15?t.version=e.readVarint():i===1?t.name=e.readString():i===5?t.extent=e.readVarint():i===2?t._features.push(e.pos):i===3?t._keys.push(e.readString()):i===4&&t._values.push(G(e))}function G(i){let t=null,e=i.readVarint()+i.pos;for(;i.pos<e;){let r=i.readVarint()>>3;t=r===1?i.readString():r===2?i.readFloat():r===3?i.readDouble():r===4?i.readVarint64():r===5?i.readVarint():r===6?i.readSVarint():r===7?i.readBoolean():null}if(t==null)throw new Error("unknown feature value");return t}var g=class{constructor(t,e){this.layers=t.readFields(N,{},e)}};function N(i,t,e){if(i===3){let r=new k(e,e.readVarint()+e.pos);r.length&&(t[r.name]=r)}}var M=23283064365386963e-26,j=12,E=typeof TextDecoder>"u"?null:new TextDecoder("utf-8"),m=0,V=1,F=2,_=5,y=class{constructor(t=new Uint8Array(16)){this.buf=ArrayBuffer.isView(t)?t:new Uint8Array(t),this.dataView=new DataView(this.buf.buffer),this.pos=0,this.type=0,this.length=this.buf.length}readFields(t,e,r=this.length){for(;this.pos<r;){let s=this.readVarint(),n=s>>3,o=this.pos;this.type=s&7,t(n,e,this),this.pos===o&&this.skip(s)}return e}readMessage(t,e){return this.readFields(t,e,this.readVarint()+this.pos)}readFixed32(){let t=this.dataView.getUint32(this.pos,!0);return this.pos+=4,t}readSFixed32(){let t=this.dataView.getInt32(this.pos,!0);return this.pos+=4,t}readFixed64(){let t=this.dataView.getUint32(this.pos,!0)+this.dataView.getUint32(this.pos+4,!0)*4294967296;return this.pos+=8,t}readSFixed64(){let t=this.dataView.getUint32(this.pos,!0)+this.dataView.getInt32(this.pos+4,!0)*4294967296;return this.pos+=8,t}readFloat(){let t=this.dataView.getFloat32(this.pos,!0);return this.pos+=4,t}readDouble(){let t=this.dataView.getFloat64(this.pos,!0);return this.pos+=8,t}readVarint(t){let e=this.buf,r,s;return s=e[this.pos++],r=s&127,s<128||(s=e[this.pos++],r|=(s&127)<<7,s<128)||(s=e[this.pos++],r|=(s&127)<<14,s<128)||(s=e[this.pos++],r|=(s&127)<<21,s<128)?r:(s=e[this.pos],r|=(s&15)<<28,W(r,t,this))}readVarint64(){return this.readVarint(!0)}readSVarint(){let t=this.readVarint();return t%2===1?(t+1)/-2:t/2}readBoolean(){return!!this.readVarint()}readString(){let t=this.readVarint()+this.pos,e=this.pos;return this.pos=t,t-e>=j&&E?E.decode(this.buf.subarray(e,t)):it(this.buf,e,t)}readBytes(){let t=this.readVarint()+this.pos,e=this.buf.subarray(this.pos,t);return this.pos=t,e}readPackedVarint(t=[],e){let r=this.readPackedEnd();for(;this.pos<r;)t.push(this.readVarint(e));return t}readPackedSVarint(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readSVarint());return t}readPackedBoolean(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readBoolean());return t}readPackedFloat(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readFloat());return t}readPackedDouble(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readDouble());return t}readPackedFixed32(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readFixed32());return t}readPackedSFixed32(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readSFixed32());return t}readPackedFixed64(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readFixed64());return t}readPackedSFixed64(t=[]){let e=this.readPackedEnd();for(;this.pos<e;)t.push(this.readSFixed64());return t}readPackedEnd(){return this.type===F?this.readVarint()+this.pos:this.pos+1}skip(t){let e=t&7;if(e===m)for(;this.buf[this.pos++]>127;);else if(e===F)this.pos=this.readVarint()+this.pos;else if(e===_)this.pos+=4;else if(e===V)this.pos+=8;else throw new Error(`Unimplemented type: ${e}`)}writeTag(t,e){this.writeVarint(t<<3|e)}realloc(t){let e=this.length||16;for(;e<this.pos+t;)e*=2;if(e!==this.length){let r=new Uint8Array(e);r.set(this.buf),this.buf=r,this.dataView=new DataView(r.buffer),this.length=e}}finish(){return this.length=this.pos,this.pos=0,this.buf.subarray(0,this.length)}writeFixed32(t){this.realloc(4),this.dataView.setInt32(this.pos,t,!0),this.pos+=4}writeSFixed32(t){this.realloc(4),this.dataView.setInt32(this.pos,t,!0),this.pos+=4}writeFixed64(t){this.realloc(8),this.dataView.setInt32(this.pos,t&-1,!0),this.dataView.setInt32(this.pos+4,Math.floor(t*M),!0),this.pos+=8}writeSFixed64(t){this.realloc(8),this.dataView.setInt32(this.pos,t&-1,!0),this.dataView.setInt32(this.pos+4,Math.floor(t*M),!0),this.pos+=8}writeVarint(t){if(t=+t||0,t>268435455||t<0){X(t,this);return}this.realloc(4),this.buf[this.pos++]=t&127|(t>127?128:0),!(t<=127)&&(this.buf[this.pos++]=(t>>>=7)&127|(t>127?128:0),!(t<=127)&&(this.buf[this.pos++]=(t>>>=7)&127|(t>127?128:0),!(t<=127)&&(this.buf[this.pos++]=t>>>7&127)))}writeSVarint(t){this.writeVarint(t<0?-t*2-1:t*2)}writeBoolean(t){this.writeVarint(+t)}writeString(t){t=String(t),this.realloc(t.length*4),this.pos++;let e=this.pos;this.pos=st(this.buf,t,this.pos);let r=this.pos-e;r>=128&&B(e,r,this),this.pos=e-1,this.writeVarint(r),this.pos+=r}writeFloat(t){this.realloc(4),this.dataView.setFloat32(this.pos,t,!0),this.pos+=4}writeDouble(t){this.realloc(8),this.dataView.setFloat64(this.pos,t,!0),this.pos+=8}writeBytes(t){let e=t.length;this.writeVarint(e),this.realloc(e);for(let r=0;r<e;r++)this.buf[this.pos++]=t[r]}writeRawMessage(t,e){this.pos++;let r=this.pos;t(e,this);let s=this.pos-r;s>=128&&B(r,s,this),this.pos=r-1,this.writeVarint(s),this.pos+=s}writeMessage(t,e,r){this.writeTag(t,F),this.writeRawMessage(e,r)}writePackedVarint(t,e){e.length&&this.writeMessage(t,z,e)}writePackedSVarint(t,e){e.length&&this.writeMessage(t,J,e)}writePackedBoolean(t,e){e.length&&this.writeMessage(t,K,e)}writePackedFloat(t,e){e.length&&this.writeMessage(t,Y,e)}writePackedDouble(t,e){e.length&&this.writeMessage(t,b,e)}writePackedFixed32(t,e){e.length&&this.writeMessage(t,Q,e)}writePackedSFixed32(t,e){e.length&&this.writeMessage(t,Z,e)}writePackedFixed64(t,e){e.length&&this.writeMessage(t,tt,e)}writePackedSFixed64(t,e){e.length&&this.writeMessage(t,et,e)}writeBytesField(t,e){this.writeTag(t,F),this.writeBytes(e)}writeFixed32Field(t,e){this.writeTag(t,_),this.writeFixed32(e)}writeSFixed32Field(t,e){this.writeTag(t,_),this.writeSFixed32(e)}writeFixed64Field(t,e){this.writeTag(t,V),this.writeFixed64(e)}writeSFixed64Field(t,e){this.writeTag(t,V),this.writeSFixed64(e)}writeVarintField(t,e){this.writeTag(t,m),this.writeVarint(e)}writeSVarintField(t,e){this.writeTag(t,m),this.writeSVarint(e)}writeStringField(t,e){this.writeTag(t,F),this.writeString(e)}writeFloatField(t,e){this.writeTag(t,_),this.writeFloat(e)}writeDoubleField(t,e){this.writeTag(t,V),this.writeDouble(e)}writeBooleanField(t,e){this.writeVarintField(t,+e)}};function W(i,t,e){let r=e.buf,s,n;if(n=r[e.pos++],s=(n&112)>>4,n<128||(n=r[e.pos++],s|=(n&127)<<3,n<128)||(n=r[e.pos++],s|=(n&127)<<10,n<128)||(n=r[e.pos++],s|=(n&127)<<17,n<128)||(n=r[e.pos++],s|=(n&127)<<24,n<128)||(n=r[e.pos++],s|=(n&1)<<31,n<128))return c(i,s,t);throw new Error("Expected varint not more than 10 bytes")}function c(i,t,e){return e?t*4294967296+(i>>>0):(t>>>0)*4294967296+(i>>>0)}function X(i,t){let e,r;if(i>=0?(e=i%4294967296|0,r=i/4294967296|0):(e=~(-i%4294967296),r=~(-i/4294967296),e^4294967295?e=e+1|0:(e=0,r=r+1|0)),i>=18446744073709552e3||i<-18446744073709552e3)throw new Error("Given varint doesn't fit into 10 bytes");t.realloc(10),$(e,r,t),O(r,t)}function $(i,t,e){e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos++]=i&127|128,i>>>=7,e.buf[e.pos]=i&127}function O(i,t){let e=(i&7)<<4;t.buf[t.pos++]|=e|((i>>>=3)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127|((i>>>=7)?128:0),i&&(t.buf[t.pos++]=i&127)))))}function B(i,t,e){let r=t<=16383?1:t<=2097151?2:t<=268435455?3:Math.floor(Math.log(t)/(Math.LN2*7));e.realloc(r);for(let s=e.pos-1;s>=i;s--)e.buf[s+r]=e.buf[s]}function z(i,t){for(let e=0;e<i.length;e++)t.writeVarint(i[e])}function J(i,t){for(let e=0;e<i.length;e++)t.writeSVarint(i[e])}function Y(i,t){for(let e=0;e<i.length;e++)t.writeFloat(i[e])}function b(i,t){for(let e=0;e<i.length;e++)t.writeDouble(i[e])}function K(i,t){for(let e=0;e<i.length;e++)t.writeBoolean(i[e])}function Q(i,t){for(let e=0;e<i.length;e++)t.writeFixed32(i[e])}function Z(i,t){for(let e=0;e<i.length;e++)t.writeSFixed32(i[e])}function tt(i,t){for(let e=0;e<i.length;e++)t.writeFixed64(i[e])}function et(i,t){for(let e=0;e<i.length;e++)t.writeSFixed64(i[e])}function it(i,t,e){let r="",s=t;for(;s<e;){let n=i[s],o=null,h=n>239?4:n>223?3:n>191?2:1;if(s+h>e)break;let a,d,x;h===1?n<128&&(o=n):h===2?(a=i[s+1],(a&192)===128&&(o=(n&31)<<6|a&63,o<=127&&(o=null))):h===3?(a=i[s+1],d=i[s+2],(a&192)===128&&(d&192)===128&&(o=(n&15)<<12|(a&63)<<6|d&63,(o<=2047||o>=55296&&o<=57343)&&(o=null))):h===4&&(a=i[s+1],d=i[s+2],x=i[s+3],(a&192)===128&&(d&192)===128&&(x&192)===128&&(o=(n&15)<<18|(a&63)<<12|(d&63)<<6|x&63,(o<=65535||o>=1114112)&&(o=null))),o===null?(o=65533,h=1):o>65535&&(o-=65536,r+=String.fromCharCode(o>>>10&1023|55296),o=56320|o&1023),r+=String.fromCharCode(o),s+=h}return r}function st(i,t,e){for(let r=0,s,n;r<t.length;r++){if(s=t.charCodeAt(r),s>55295&&s<57344)if(n)if(s<56320){i[e++]=239,i[e++]=191,i[e++]=189,n=s;continue}else s=n-55296<<10|s-56320|65536,n=null;else{s>56319||r+1===t.length?(i[e++]=239,i[e++]=191,i[e++]=189):n=s;continue}else n&&(i[e++]=239,i[e++]=191,i[e++]=189,n=null);s<128?i[e++]=s:(s<2048?i[e++]=s>>6|192:(s<65536?i[e++]=s>>12|224:(i[e++]=s>>18|240,i[e++]=s>>12&63|128),i[e++]=s>>6&63|128),i[e++]=s&63|128)}return e}function rt(i){return new g(new y(new Uint8Array(i))).layers}return A(nt);})();
+
+ return vt54.decode(buffer)
+}
+async function streets54(w,h,wp){
+ const token=++layerToken
+ if(!controller54)controller54=new AbortController()
+ const signal=controller54.signal
+ let canvas=tiles.querySelector('canvas')
+ if(!canvas){canvas=document.createElement('canvas');canvas.style.cssText='display:block;width:100%;height:100%';tiles.append(canvas)}
+ const r=Math.min(2,devicePixelRatio||1)
+ canvas.width=w*r;canvas.height=h*r
+ const ctx=canvas.getContext('2d');ctx.scale(r,r);ctx.fillStyle='#e2e4d8';ctx.fillRect(0,0,w,h)
+ txt('err54','در حال دریافت نقشه…')
+ try{
+ if(!template54){
+ const info=await fetch('https://tiles.openfreemap.org/planet',{signal,credentials:'omit'})
+ const pattern=(await info.json()).tiles[0]
+ if(!pattern.startsWith('https://tiles.openfreemap.org/'))throw Error()
+ if(token!==layerToken)return
+ template54=pattern
+ }
+ const n=2**Math.min(z,14),sz=wp/n,left=center[0]*wp-w/2,top=center[1]*wp-h/2,requests=[]
+ for(let y=Math.max(0,Math.floor(top/sz));y<Math.min(n,(top+h)/sz);y++)for(let x=Math.floor(left/sz);x<(left+w)/sz;x++){
+ const url=template54.replace('{z}',Math.min(z,14)).replace('{x}',((x%n)+n)%n).replace('{y}',y)
+ if(!cache54.has(url)){
+ if(cache54.size>=8)cache54.delete(cache54.keys().next().value)
+ cache54.set(url,fetch(url,{signal,credentials:'omit'}).then(res=>{if(!res.ok)throw Error();return res.arrayBuffer()}).then(read54))
+ }
+ requests.push(cache54.get(url).then(data=>({dx:x*sz-left,dy:y*sz-top,data})))
+ }
+ const parts=await Promise.all(requests)
+ if(token!==layerToken)return
+ let buildings=0
+ ctx.lineJoin='round';ctx.lineCap='round'
+ function each(key,cb){
+ for(const {data,dx,dy} of parts){
+ const l=data[key];if(!l)continue
+ ctx.save();ctx.beginPath();ctx.rect(dx,dy,sz+.5,sz+.5);ctx.clip();ctx.translate(dx,dy)
+ const k=sz/l.extent
+ for(let i=0;i<l.length;i++){
+ const feature=l.feature(i),box=feature.bbox()
+ if(dx+box[0]*k>w||dx+box[2]*k<0||dy+box[1]*k>h||dy+box[3]*k<0)continue
+ const geo=feature.loadGeometry()
+ ctx.beginPath()
+ for(const ring of geo){for(let j=0;j<ring.length;j++){const v=ring[j];if(j)ctx.lineTo(v.x*k,v.y*k);else ctx.moveTo(v.x*k,v.y*k)}}
+ cb(feature,geo,k)
+ }
+ ctx.restore()
+ }
+ }
+ each('landuse',f=>{ctx.fillStyle=['park','grass','garden','cemetery'].includes(f.properties.class)?'#b4d7ac':'#d6dbcd';ctx.fill('evenodd')})
+ each('water',()=>{ctx.fillStyle='#9cccd7';ctx.fill('evenodd')})
+ each('transportation',f=>{const type=f.properties.class;ctx.strokeStyle=['trunk','primary','motorway'].includes(type)?'#fff0bf':'#fff';ctx.lineWidth=bound((['path','service'].includes(type)?2:6)*2**(z-16),1.5,26);ctx.stroke()})
+ each('building',()=>{buildings++;ctx.fillStyle='#b9b3a5';ctx.fill('evenodd');ctx.lineWidth=1;ctx.strokeStyle='#7d796e';ctx.stroke()})
+ const labels=new Set()
+ each('transportation_name',(f,g,k)=>{
+ const name=f.properties['name:fa']||f.properties.name
+ if(!name||!g[0]||labels.has(name)||labels.size>10)return
+ const ring=g[0],a=ring[0],b=ring[ring.length-1],len=Math.hypot(b.x-a.x,b.y-a.y)*k
+ ctx.font='500 12px Qaf,sans-serif'
+ if(len<ctx.measureText(name).width+8)return
+ const cx=(a.x+b.x)*k/2,cy=(a.y+b.y)*k/2
+ const matrix=ctx.getTransform()
+ if(cx+matrix.e/r<0||cx+matrix.e/r>w||cy+matrix.f/r<0||cy+matrix.f/r>h)return
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.atan((b.y-a.y)/(b.x-a.x)));ctx.textAlign='center';ctx.textBaseline='middle'
+ ctx.strokeStyle='white';ctx.lineWidth=3;ctx.strokeText(name,0,0);ctx.fillStyle='#405648';ctx.fillText(name,0,0);ctx.restore();labels.add(name)
+ })
+ txt('err54',buildings?'':'در این نما ساختمانی ثبت نشده است. از «عکس من» استفاده کن.')
+ }catch(err){if(token===layerToken){cache54.clear();txt('err54','نقشه دریافت نشد. دوباره «ساختمان‌ها» را بزن یا عکس انتخاب کن.')}}
+}
+
+function paint54(){
+ if(mode!==1||!point||!layer)return
+ const w=board.clientWidth,h=board.clientHeight,wp=world54()
+ if(!w||!h)return
+ txt('err54','')
+ if(layer==='street'){streets54(w,h,wp)}else if(layer==='photo'){
+ const img=photo.img,[x,y]=xy54([0,0]);if(!img.isConnected)tiles.append(img)
+ img.style.cssText='left:'+x+'px;top:'+y+'px;width:'+photo.width*wp+'px;height:'+photo.height*wp+'px'
+ }else{
+ const n=2**z,left=center[0]*wp-w/2,top=center[1]*wp-h/2,keep=new Set()
+ const error=()=>{if(tiles.querySelector('[data-failed]'))txt('err54','تصویر کامل دریافت نشد. اتصال را بررسی کن یا لایهٔ دیگری را بزن.')}
+ for(let y=Math.max(0,Math.floor(top/256));y<Math.min(n,(top+h)/256);y++)for(let x=Math.floor(left/256);x<(left+w)/256;x++){
+ const col=((x%n)+n)%n,key=z+'_'+x+'_'+y
+ let img=tiles.querySelector('[data-tile="'+key+'"]')
+ if(!img){
+ img=new Image();img.dataset.tile=key;img.alt='';img.draggable=false;img.referrerPolicy='origin'
+ img.onerror=()=>{img.dataset.failed='1';error()}
+ img.src='https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/'+z+'/'+y+'/'+col+'.jpg'
+ tiles.append(img)
+ }
+ keep.add(img);img.style.cssText='width:256px;height:256px;left:'+Math.round(x*256-left)+'px;top:'+Math.round(y*256-top)+'px'
+ }
+ for(const i of [...tiles.children])if(!keep.has(i))i.remove()
+ error()
+ }
+ overlay54()
+}
+function overlay54(){
+ const w=board.clientWidth,h=board.clientHeight,c=lines.getContext('2d'),ratio=Math.min(devicePixelRatio||1,2),angle=placeText()
+ lines.width=w*ratio;lines.height=h*ratio;c.scale(ratio,ratio)
+ function path(a,b,col,size){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=size;c.stroke()}
+ function dot(p,r,col){c.beginPath();c.arc(...p,r,0,Math.PI*2);c.fillStyle=col;c.fill();c.strokeStyle='#fff4c9';c.lineWidth=2;c.stroke()}
+ const personal=layer==='photo',here=personal?photo.pin:project54(point)
+ if(here){
+ const p=xy54(here)
+ if(!personal&&point===origin&&precision!=null)dot(p,Math.min(800,precision*world54()/(40075017*Math.cos(point[0]*rad))),'#0aafbe35')
+ if(angle!=null){
+ const t=rad*angle,dx=Math.sin(t),dy=-Math.cos(t),end=[p[0]+dx*1200,p[1]+dy*1200]
+ path(p,end,'#392910',6);path(p,end,'#ffdb5b',3)
+ c.save();c.translate(...p);c.rotate(t);c.shadowBlur=4;c.shadowColor='black'
+ c.beginPath();c.moveTo(0,-65);c.lineTo(9,-42);c.lineTo(0,-47);c.lineTo(-9,-42);c.closePath();c.fillStyle='#ffde71';c.fill();c.restore()
+ }
+ dot(p,9,'#007a5c');dot(p,3,'#ffefa5')
+ }
+ const a=wall.map(xy54)
+ if(a.length===2){path(a[0],a[1],'#023a37',6);path(a[0],a[1],'#51ffdf',3)}
+ a.forEach((p,i)=>{dot(p,11,'#004c44');c.font='bold 14px Qaf';c.fillStyle='white';c.textAlign='center';c.fillText(i?'۲':'۱',p[0],p[1]+5)})
+ hide('reverse54',wall.length!==2)
+ el('wall54').disabled=!here||angle==null
+ el('wall54').setAttribute('aria-pressed',tool==='wall');el('pin54').setAttribute('aria-pressed',tool==='pin')
+ result.textContent=''
+ tipMap.textContent=tool==='pin'?(personal?'روی محل خودت در عکس شمال‌بالا بزن. مختصات از موقعیت انتخابی گرفته می‌شود.':(layer==='sat'?'نمای منطقه در سال ۲۰۱۶، برای دیدن دیوار از نقشهٔ ساختمان یا عکس استفاده کن. ':'')+'برای اصلاح نشان روی نقشه بزن. خط طلایی جهت قبله است.'):wall.length===0?'نقطهٔ اول را روی یک سر دیوار بزن.':wall.length===1?'سر دیگر همان دیوار را به‌عنوان نقطهٔ دوم بزن.':'برای اندازه‌گیری تازه دوباره نقطهٔ اول را بزن.'
+ if(a.length===2&&angle!=null){
+ const dx=a[1][0]-a[0][0],dy=a[1][1]-a[0][1]
+ if(Math.hypot(dx,dy)<32){result.textContent='فاصلهٔ دو نقطه کم است. بزرگ‌نمایی کن.';return}
+ const turn=delta(angle-Math.atan2(dx,-dy)/rad)
+ result.textContent='رو به نقطهٔ ۲ از نقطهٔ ۱، '+(Math.abs(turn)<.05?'در راستای قبله هستی':side(turn)+' بچرخ.')
+ }
+}
+el('wall54').onclick=()=>{tool='wall';wall=[];overlay54()}
+el('pin54').onclick=()=>{tool='pin';wall=[];overlay54()}
+el('reverse54').onclick=()=>{wall.reverse();overlay54()}
+el('reset54').onclick=()=>{point=origin;choose54(layer)}
+;[...el('zoom54').children].forEach((b,i)=>b.onclick=()=>{
+ if(layer==='photo'){const fit=Math.min(board.clientWidth/photo.width,board.clientHeight/photo.height);scale54=bound(scale54*(i?.7:1.43),fit,fit*12)}
+ else z=bound(z+(i?-1:1),3,layer==='sat'?14:20)
+ paint54()
+})
+board.onpointerdown=e=>{
+ if(!el('landing54').hidden){hide('landing54',true);cancelAnimationFrame(frame54)}
+ if(drag||e.target.closest('button')||e.button!==0)return
+ board.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,c:center.slice(),m:false}
+}
+board.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+ if(!drag.m&&Math.hypot(dx,dy)<6)return
+ drag.m=true;const w=world54(),photoMode=layer==='photo'
+ center=[drag.c[0]-dx/w,drag.c[1]-dy/w]
+ if(photoMode)center[0]=bound(center[0],0,photo.width)
+ center[1]=bound(center[1],0,photoMode?photo.height:1)
+ tiles.style.transform='translate('+(drag.c[0]-center[0])*w+'px,'+(drag.c[1]-center[1])*w+'px)'
+ overlay54()
+}
+board.onpointercancel=board.onlostpointercapture=()=>{if(drag){drag=null;tiles.style.transform='';paint54()}}
+board.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ const moved=drag.m;drag=null;tiles.style.transform=''
+ if(moved){paint54();return}
+ const r=board.getBoundingClientRect(),p=at54(e.clientX-r.left,e.clientY-r.top)
+ if(layer==='photo'&&(p[0]<0||p[1]<0||p[0]>photo.width||p[1]>photo.height))return
+ if(tool==='pin'){if(layer==='photo')photo.pin=p;else point=inverse54(p)}
+ else{if(wall.length===2)wall=[];wall.push(p)}
+ overlay54()
+}
+addEventListener('resize',()=>{if(mode===1&&layer)paint54()})
+let texture54
+function texture(){
+ if(!texture54)texture54=new Promise((resolve,reject)=>{
+ const img=new Image()
+ img.onload=()=>{const m=document.createElement('canvas');m.width=1024;m.height=512;const c=m.getContext('2d');c.drawImage(img,0,0);resolve(c.getImageData(0,0,1024,512).data)}
+ img.onerror=reject;img.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIAAQAAAAA0tiMUAAAel0lEQVR4nO1dy48kyVn/RWV5sgzNZNpCYmSWyVxsATeah/AirbdyzcUHBP4DQLQ4IcRjuQ3y4ophV8weDB7EBSEhNxfOPviCBNocvGL3ALhAiAMyIttetIN5OGcY7KwlKz8OkY/IjEdGVFfPHOjfoTsznr/6IuKLLx4ZAVzjGte4xjWucY1rXMMbayIqnmqOGyKiqn2JiIiIyqeX/SoUWRIHxM8nmdDVo8uRAICv5benAdbnn0fUdMIgvnhaBJIuy6LPvOWDpHwaBH62y7BejwmERLVbEvwy+VMhZTiFPsq0cNblJfIP+swKNf9cDplm4j+b6ghGzSUIREQN3SUi8WcMLgXc9K/RpGCScUBPhES0ISKiQMlfymgZfb5/Z5MkFJF4IRhyUxiUMs1yMy4RCTM6y9Kekxx7DlQA9kssp94DgRqI2MuZIZk2CW+8gIgeVFFX39dTAUhtgJGtSQa0O0RtMuKMLug12hMRPVCroJzohhpk5rTCQ7ouViKikhi9R0QNsxNIqE4Kc1rRIdUwJIBV31PiZkRU6AhwOXAVWVr7qb8yDGsh0qBGSEQ5NHpQSpRRsZ5JzhPrNkZUICCq084MkZHL4XNNIs7eKhjVQAl8KKFyQ0QFNGVQShFCPk0ikvJkRF8opwGsCOkCYYmI7lK9IWrQmmUyipmfIOW4IfLsENZFSMGuiCgPagApoKkE9l8wlNDmtRFh5tIkFogopyKi4nkqgi6t0JlAJPl2wTttGLhZc2siKlebL1dy3HExcHPszZBH34WU6H9GJTcKQ1+QAdhW+OulMZu9mUDAd90j6/O63/7fAbvAoXOIxI+oNhL5UVu01Co2VIBeAEOWCRVyE9FnTnnE2xcqeyGNKwHXxgWAcCDXc57JcoygI5xi9ENHyqA0x1/3cs96CRRZ772aJcBE71ph84jqqFz2ikwmYNGucoXr8RXK2/Y0rxICIuIIGkb/TeXmy7TpEpSbgaUe9S19XGZ5QCWAcN5GjIii8m5SrzZfpoLeo3tdq1o71UGRQ9ScqNqrhmo0apBQRURfqSLaNyCid9OBmUsdJABImhsqgQZAOBaeTg+k+HcAKR4B7zMA+39pc4uHMHvLDxB+jEVfnfowALcQzrWJDb1NRN+ukVQVkwtcKgKLPhWNYF2vp7+fqAZHROOeTA3lBw2BBgBo16iBG0b5hsZtuKtNL0luNTZEVCO8Ry3Bcsp200nxkvyrzrxP5N+SMSKiBgiJb4ioa/XhF/qIb8pSBIBoqFtUAiE165mcRTT0+fct67nud5UIqUik8EOtbsIpgbWkbjMgIEqsBBolOpEQwmK96Bocv0clpPCRlACfCmCsGwMiuwQajJTy4Jqt6fdut4ReqylHVNWblptEYKIIAyJq4v51BUbNxk4gLJD0tbHvZirRexQiq8836yaNmlY3A2xnEkAydlxXwVwdIKI6Iqou3QwF8vHvqNGak3bUkvAvh65GJe17iaRyGBOnRyMwWJxVQuWmTMFKvDJLAIA67D8IHYF99hclxWUM0KmD4QHgSBLIu9SSasO7Z7cB4XFmPHsC5eDGnjxFArx/Gor0RqmG0+EYJdAKO+CIBm0UFU75H0UCLYF9g199qewcfzh1i3wMCZQQ1lJCpXerOooEtgD7pnjyngs5CoEcWIiKmHrHZU9t6cOABVvs2RJbY4B9Jix5YoyxFMCOMcYYy7BnLVYAdjGAR/757xagV7FnP24MUQPp8wt1PJHhre7xFoDqFQD9iNYdFQAWQ52K7tBg83bVm4wRdfYpkwygNennUp0a0ALANzleNDFs2P0/+xSQ7sFbvoIAsY/1YXIAf+n92wVWAJAMS1MKahEkokT8bs2YLCKiWjOT6YRmEKIeBZAACOmu+OGaUSkR9cazPwGhBzKjiM6Bnz/ZvL6Lf90UkAFAUc5LWw9BgBv9OfDkw/gMf5TK+akpHIAUwG4xE50A3P8v4E5b9wpDuNx/UYRSAG8I/uY5g/cB4Ek+oXQE7JfvA3jEBQFRs7eacN0P60Zi7xrSyxwNwB413smA7cgo/eKHb5sjtAT2q/+Z+jTAAZ3Qw+blBsjaKpSkAEgn3XLInQNoy0RF/BgX3IdAQTex+0T3Fn6ZiGoqVIVcABAzl0Euwiq1jRER1XjVokw0ANb1UG4MCVHZQF2XEAQSolwZj48IVLpFHZv+ATZvAGiLgABg+xigWJvHGZCu9F4A8ASo8ILRWwUtWc74SJa3215uWghC8RJRnRhbOl0QFR4FUAFB0U7m9Xqs+QNR36azb0JDZMDiTGtubgDgC36t4CGwT7GaZNVNsScTugDaiQnt3GgDIAIRdOtqBnAAwHoiUda002SJJnQ4cJnE2hcAFpsGuOdMAAAQdCPqvi94/GBOdFzjtgCAjwAIs7noHYTol91SX0fgZtkus5Tj4K8C3chHk8UCBYAiB1bOrUCMWXsV0BE4Pf+U7N8jKPrH3JAiA0bTyDPYog3PAQx9wZsdk2lde86WWIMcQFD4LEvmWtdhdUtRhugqYaGJRgXAmqS2WJUTtFwTGuuB230/q1T2siuwWyoBEfh/i9ftP1pGSyDFbkTgn1NjjKhoC/iGxjOPIRvrDujr2KgZhpKhoVB5DmcAAKZm8kIOgMLf4KkzgT7giey65sNzNC21unNRewNaVwCqNKic1VC/9lHICcXD41Il0PVQytg/aIIGAJ0qccyoXzwBgKQb4CzGcgGCL9lFKOMEDQPA//bUPc7ip2YM6DCfch720PBJ2Kh5njR7G2bwOwCQGK3rkJsJ5NOwzZq496iwGRFQBiaq1WmZRGmAO74GeWtjXJgIUJY5J7UyjpRmUXYP6tDsfDt1uWtMpoZPN6SFhoCSYqY8tIjfOcPDy+WvG9uWU4cfbf/vzyYeX8uAeOo4i3MAqFJzgMhUfV/LlbAJ7UyhjUg4pCGhxtbV9HoCn1NXrFP846n5p+hRAvbFhLWp/SZq2IYb5WXEeAuLpg4UWlqPXm5UH/ZXPLb8lAMR/LeOd15rN8Wl3gKg8UKCRgLNB3S0/vKjHJpNg5pi8YOGAN3LVMf9X7yrtcsL7xwpOp0Lsk5Uue0oZ5pJyrV/CTTjeRjdkPOv/kh1u6GfSyzmfowGYxteN03X6PIiBLYJzUPz108zxqaY6dTta/4E6nGWWglo3DgDaVYVDpg1rOZ3Mul2ERNlMd7LlbCbSVWdR5FwOQH3md43U3xEdR1T+lOHdIrxqzsBWoEyW3KUPXrFJaH/nA2hLwL9Br5IauCsTByKgDvtJ9ShNBIQnUcdzWycETQnbcxjtl9LQEJtnsOQ0Ew2NjgTeGuXmhPNAODh4102n06NH5gloHOjn7NYn98sRLw3tvMEHoKN1L+rBB5b1H4aAwCKPXfYNFFM5rtdCdzX9gMZYoAersr23bbNsUXukJluGVXLVDSXMhRf4QEuA9XRmiv0EtB00aTtIG4AwN1TMd9DLr+PfguLYdHZRMAZ4qcUf876WdR3ZmK8/yUsxyx1BHx3QdxEft8xarXFZDDnKoHc4kf8xScAA5tfPNwC9T/xAwgwIwHiKHNRQ27qJvLGyDG1IRwJPOYmnwbItgEAlKeMn5iCSRHS2SCaZlhqAzIiKsAK5rx/gY+mvz0I6AO2BEpsvk7li7M6YC0mng8hYKjcYqsnK/HST1L9g3P51wnVAMKxNHXjAv+PRItv4EuzUyX1GZ5AaamXUkRLtMsOj+5gezoXutpnpeqq7XoVl7lergI/K+YIlE+2sRsBTVy98woAB30aQD67iYPSOF4BWM4FhPuHZWHXPm4gmd3G0gBJDSDMR2loJZBPHQwE6ra4km+hvJXO/CoGpAsAKwcC0/xMX0T0zaWGfgPGCBci3dOx62W39T4GEKMCHs72RIvqgwxYZQ6pRtPyM4QLiArgN/esROgwa14xAr7P5UtwVwKLn6I8IiKkCHPjfrgePCBuWSiQoPwYE+kgx0YsALAct5OZBWwExLGeELjcls4mZy03yvCNf3t1LrjGTUvAsFVGg+wm+sXjqjqzht0BQJA7fYTsWAdau7wBgHWB8DVrCZRghM00MaciMBKQYr9lmeUWKAGAu83qKNwNELW162BP7A2hBCuYkpheAlzDXQcx0u4IPLFrtRMgvUn72IXAG+PXwpSmSKw3hu1zHwsQ4pfdNv1P5kiM4dZDJQTmdtI0AF50sIkBTDpko4nW8eTte2IlQADITQCTSWhjNxMMST/nRmBTTNNwaYZGAn2ly/HRfD4d3u7j9CawnQ1xiuwFzG7oytoluxEMLaeQX/JZAgB30C+prjcwSaAwuI+wGh44U78A1HNwI1Cadq/qEQJgbyT5bMB/UFwMReC7TbiMMP9p17lOpxokUHsOz6L5IAbMtoIHsWeK5jFi5kFAWqb9H208AIalnX8yBj/1IED3xf+LOK2lL/ddkBt9Sg8C3XxbUZ1ZZskLnaPnMpKJwLscAJDvcrOC068+ZcchsMgB60kX5rjWOM4E7hbA3LyAfkoszU3hUxdCHegeUWu/RaUhzHrS3TafJyKqjGM0bSImCWTDo1ErZpN3dgeAeVThR2A7fHlUf7A0UZigBoAlaVb3/PGdF30RBDuDclNkfJeIqEH8prYE9HN9Jgl8axiQNqoZAwAIFBexwyJ7VBgS9SFAMR9eYo8E24kYDfwkIJpzCQBU6YtA7clTDoDxpd6Y0FdmI4HV+UDlzBTIEHW/1I1RSm0yRgLSdN5915zj7t+e6eTNvQh8UpKYnoH6I8UMXJxCOxdxoTrZcDOgfoLyVBtCHYZ0G4Bz7QK4fqHAKIFdgxnbOFVc6m7TcPfxloz90o9AvRmetzYeo0jDY27xcyLQ9HXGdO5dprj0DZNrSD/U20oWPdCFL55Ts9Jj0VW9M02rL+xxU9UpERuJ2dcNk+Uadd8dpVkMI+e32/8PNaobGCSQGWkt/jiLdX46g6xLrRislbz9X82sBGnWHCOiAog49MeI6XaadBLI+9nWzjwx5t5x3heGAK9k2IdW7hKy9n/emyWttrp4PBtX/UwnEecCcl2jhl4CufRzL4iIqK0Ld8tZAuosY0JUItBPrADaSigTaI8UEgTMbaBvhloDuBXgufZbH250k61CcTyT2aRYKA8ylsKUTP/VdbB8Pnl/LEzRRt8ER/mqrars3R+k5uV7XZwBW1Ex65Oph0pANZorYIElCc9TNwLTBpvPasCewLcUrx3A2saxcvyuOJ06cPFvWc3Q0GND9B41AF6NqFaV0VptBWXY6SHRChp0pwNwgG11mdhmSO53jXNRNZ9zWt87EX1u3r13dXfxPodhbGgj8AQQTerB7jvvHLTA2NkAjGayMoDIdg7hRi2CWooitle0U+gAEJS6VKy0uC9jkZrQaQSpBXDA5WjGKSKyHYSoUcUNNtTP3re1Meqq5QESsB9swg3u3bQKF7UxfghR//S1yF4z+BbheBuwHQyQrU9B5RztkKV0T6jDjYDM67aaIiC+GQptLUb3YdgW5GTnQgu7BN5vgPZzRzdkUHbU7WrYdgnMNE6CcXCunaQ7zQezqLAn7UbA0hK1O9dOLNs66/QQAudGH9NcVG/ZlG3Db7pstGbNHIHSWHm1k14LS11vAn4AAc8zjlhhmFACsLivdZ1L0pieHufqNxfUFlajPXNoloDf4hGyc3Me38r80mpBBfRbA3SKSO48uyPr2f+2hjrX9SvznTQvAHwsc6T7RDMzsE/bB10iDlZCCiDjqrvGCdgOg+BOGFSV4uG8mM9MgyQHVhqTUP+VVYn+DNf+8PQyohpAfFu3y2ZeAmUKfFw3sNhqg3f7euQUKiGN53XHRMwTiAFkuBErA0StqbL6bP84aKoaDwH8UKEz71wtRfYfio7XWosh10wF7XEOoKr8bTIASEqA3iN1V6PhW5jBfuieCjGNfhalmuTnJfDwJBTlMCVgslR65+FzUAKAM9JNes8T2C1W4oyUdOqTz0X9aQAAu4UGAEOlm2lxqAMvv/L9B1jUAOiT3dNXASzy5vSQVIBNLcpWqfVaRSBNR70oVlBYjRjAAsx60YUZUTlN2ZHAcz0BAFj2RxCN4FAE3V0AihFYzET8j7Y+ir+1frObA4FqJVJQlH+pDT5IoJ0U6Pfkam0ol0Hvna+I/5lDWB06G+Uj/MAEuqWJYuKs370n1dV2UCU2t5wgPrAO9Ign73oDXO0iSgDAh1F+5lACIgUoJ4PxuXgiQHUKAKm+vH0kEH5z4pADeDTVUeXwuJPdX+bQfFDthqQr31xxb5SaUEwiMx5WAEDlYfoUkDYqThIPiSqlU5yQBKuDGuYbXPzmnuLxa71fpkqYKQFaYAHghmWUN4teAtMafgYA9VgCSuxNIKYLp8w80NcB/Zz1Rt8VdFi/1sB2+o0DIjuBtUxANdSSixrdtQoqnJphbPcu7N5ltACMXy/5VUKHK0A0puoKQJA7XgaoReESqIWqiSsw054jVwID+GyIUnVaZoCQXnxpAvMoFJddcM7bsksPIyCVfKbzHyWbawKsgBLguKUpiGNLQDdY4CdYAHgZtzS5uRC46UFA29g+wAHg++mLGj9PCeRzAXTLj/kSS4A+Bt0xgp4LIXwuQKlzFIP7Dyzou1U/FwnEw+PsN9GF3k1cl6GL7lkEWlWYSc+5xr/sz0KsNNMXDpA7m1LjL/eGuvhhA0bU3P4sThJFBi4SyKTnmS+btQRqxgG8j1fxpFQ8XQjk0rN2vncexFGxBgCCfOxzDEUkJamdQu9u4HwHeIzlqT+BTH75lDWoduKK2hXoFKDFrYlacyHwh/LLx1X/wiENAGcAA09ZPtKt/h+5qNqs1D5K4EsAeDPGzzy6C5wC0snbnooIuplIl68hXktLtgruE89xE9jnXgTS8evZ1F9q24U2gRxo3kVR4U9uQRw3eu6Q7YCR2a3RRdLYiGsTSGpgkd68A+DHiKgC+2Lvd0AzVHSRk8XfFFgC+BsAS9+5jsngT3+DgVkTdze93vw1QFwiDVZchoA6ytzMEBDHc9y+CQABUYOPD6dOuhQBn7zH0wB5T1WfAA3xFnuABe8MA8WjW8Va3MsBfOMbAD4ADrzleQ/3tAjKaYC+vzZtuBpOBAyxIXpUDW3Zuy+AZitGMXVQcCtuHwgAwhU0xpkZ0UQCiuYbAnB9Cknvs8SaqAB+ovM65INH/x09w+pnpzX/5twj+nQaSjGrBgmYkpCuRRftmJ0+XQIfGiIRPagBWK6rUDCdB1PqQDhLAGt6cLEMCoARsQbAzfzpEsAyfK8Wk8bieKlFJtxdKuFsZzO0S24MU6/S18XnNxyMD6cCHaIJ/W9tAYBHe/73AIDfBQcQZB5xJ0VQTP2HIsgtqbzUK6x1AQRb8ewkAT5+VQi4naL1d30nvC2AfelBYILc7JVaoj3pdfrjF9DejOCI9bgIFP9BUZQOqS3FNu52U88h2xwVF49PdDnwHWK3l8/mlMSuCCVFUc6kFBTTGZ+nY5D02P/+Ch/yjxaNJKCqgVEdiG0phVRNThh2kkBleQMm/fMP2VK6pfTlTgS8TsubsRZq8UmcH4ExSsXFfTEqVeTnRGDczArFP5ZfftuWUqbQdyLgJabM4perddTJvptTNKlLIgDC0zXKCYej6wHbospqBRTAL7WvmTMBnwUvW4JxCABFJ/XSmYDPJvOlRQQp1OJyI3Bu9876p9J6uVYGIJ5QWHAXAh63JGSW8uIYTW8UwLO/ZpSecm94MGSbiCu+m8FUCCwfJNwUHeZGVisrRwls3YI9sSo2YQh0m4IEfum4RVA6hAlHuuoNRwLyWhQ3ByvcUpNQORKw9wa58uCMU8dw0vhUw6WvosNuZh3WumrsKAG7tija/3u78ZQpDx6wSqAzWisgMEtAb7z7twJLdXgIWFrCMCcizzYfpRm6jdeLSaanBxKwm8hmRfR9w6NQBCcHErAgthnIvzh1+PrxCHRCWQGxkzLiQLfXzp+ApsBdRsfjLgAAnmSHEdCg0xJLwKgNR/vzz4Duuwd/AlvvGAAwnp0W+2s/7UFA6sDywwhosPUg4AHuEMZ/untQo9r0B1UcmXqN0SyL7+H0MgGt95CukYBs1Mn9iW8RWD/9quE4ipKqlC+Brc3TfQ6XH0wgt6W3BSqTUipGb5kvgT4Yt4XKMH/CuEDqS8AJewDvbw2escHdk4ChiuUA2jqYOREY3jwJWLudg76Pf+Zjw+MQKA4P4knAGtyqYMvjEPBM3QHHrIQeGExHRwIzFdxBB5uCeErAUMz1PA1TBXEk0InMkIcomdKWgqnwPCVgzaPwS+sgAoY8hIbODyHgiG78a8rDbCx1GK+Al737kfYVc79kJByxL7jSKc+uCEz+63lTd1QERe/sJwHrj5whwPXOfgSMmriAkzrcqXP5fgSsBl85H/+dzhotDiRgRAoXPbTL1Gu//AiUJo8CLnpoKKTsQAI2OOyQuw/U03rsSCAW/wpLkMf2FNrNuKIaSyz8JJBb/Lbz0TlgPqbPjsQ0Sdoimh1ws3Yl45E8PF85SyAFgMfm+02evGX0akGZIDAqqdgtd7Sj++q+0d/hI7R238JHNzTsgThxlkAGAMtXjP4OHdHF6J9A4FcJ/SdWdIlwDAqhehZDsxUGhVZz11gzjcAHodQbs+JZD05vORIQ86zHkYBck+gZVMIJ0qdfBKNjiO9tfWY1DttJOQWhZNnw6kNgexQCiHN5ttNBhwIQH0m5hZ3HXem0mAv3OkDHyh/DWdDm40snYLMjr8MQ6O/QVbHA1Qx89vxZa8I3PQgcrQpIZkjsqgmXcLpM2REn/Y7eX37JMUpI5HoblgOG7z43rrotPGojGCxY80l6GgKuYR1S6w9wde5fw43xps/LEAga10oYwvceCSv6InCWwM2j1oH+HPTQ2Sh9clRF2HSb815w7+CPZZEKZF2qzgQ+eFwCLQL3U4znb9M+BEuvY5SvQAIrOBOIj597l6qzBF4/PoHUXarJldhDmxquEkivIHsgd73uETDtnLgcWO4cNDxmX3QIokO2fbjBrQ6cXs3I1J1AdkW5OxOA1/byK8ABrWDm6t8eVzYwCfmRCTimd0XY+KviZD4IAHcJ7OaDjOF6g5UrgeNMzxxMIL+q7L1agThe7NkQyLACvveLz45ADgBn5VUQcMOaGhzyqebRELkPIXzhaBVf3dK8G4HysI1qx0NwFSMzH7ArMct9sHnGRqloh88SwZVZxY61e88/cUUEXPHMt35e4xrXuMY1rnGNa1zjGsAVLdz4WLu/chUEPBBeyRyBhwTuKLuiny6B6OX8Kgi4w3Xu1RPuEviF42TID455ieGxfBZbPvFzloDzti+EyuLGj/DhML7UOZ0JjF80K0jk2ZQUAKhA0qh+ADwkcOo6/z7egv9pAAFu4YyV4iZ316UcBc43wSTyGmNcrWLca78L777+Pqg2uR+ctCGiYjE8a3AQAVfaYht8UgLm6/cOIeDaCvs8S0wPVhwgdyqulZC5BORAvz1uBfM9wbpL9uZw10FuQSkJvTaXAJH02Z7jNF34STjczxjlb/bPC7t0T93y7ZG87bBiEFI5/MRaPelZWw9c60BqltUCYpNPWCGS3delLcEuOVcCsTnkd5XJ26zG5FC412fW/IPcMWeBxLyXK6B6TdRMmxzX34U7oPQloFvAX8Fw5y5Rpb96bwTAeUNj0ei2Ubz0PawxXhs5c+EIILotWzNc9FJ/Qb+d8AHMq7oP43kCt2GXwHfJTY+r/tatzsV8/sAMAfmkuVpjy1g3+a1dGVjwyqbpsn0Rmq1M6/lqZsdcB7duANyJAUBYM2PYVL0bSn2+YXdH7Zp4SFQhTqELvr40gQLaOrAroqYdCW8qIKx++KshcKlzHgwoDO5hUGU1lM4knwTbXFYA2u4taT2bWClkU9CDwXUEet9m+htLY9BDAWBSB2LpOlxGVI+EPiXgPlQyQHwxMVLFk2tEgxGB80l87U32PlA3dFob9rTGJJcuAfHzZAnY7M792CJ0/zRhDnIdiIyhlF7zs/pQXshHBG7ApmkePD9+d92r54COAKPCNlwoxq8HD3FlZCLj9i2w9ky7cQ2IymMQuEgB7+39IUHcCXUExJAI1PbvqPoPxlfIpfHf5RDlA4EgGK6J1+Ci94y9x1QWpAOBPc5cDzRbHW+XcTwQAG8PbJxD3v+5PB7E0ktYwmLiiBYSAwFRBaz55fWw9lwd41hG6N2XgKjtE6LjEZBVrFG/M2JIiv0yKIE3ANcT8Jwg6wGLnV/hIYAl8IjD5cQJB+ST9w1ZTRwOqoANB45gChENg+1+eGXXxcC+K6zj6OFOEw9FMPdJqfhEbk38SPmrS2DhnND4EcZCmjJwJ9AcYSwkI58QiGZj3Dtq/q16G8b4SXGkwnXGgwzPdpvemrcE3O9BOTIyAIu0TL7NAeDi6fNYF6tnfoNDexpE1wL4MyOSaFvm00b2jPO/xjWucY1r/D/F/wFKM0gewtKyfwAAAABJRU5ErkJggg=='
+ })
+ return texture54
+}
+async function journey(landing=false){
+ landing=landing===true; const dest=landing?1:2
+ cancelAnimationFrame(frame54)
+ const token=++gen54,earth=el(landing?'landing54':'earth54'),ctx=earth.getContext('2d'),{km,angle}=bearing54(point)
+ txt('range54',num(Math.round(km))+' کیلومتر تا کعبه روی کرهٔ زمین')
+ txt('step54','از محل شما تا خانهٔ خدا')
+ const tex=await texture()
+ if(token!==gen54||mode!==dest)return
+ const vec=([p,l])=>[Math.cos(p*rad)*Math.cos(l*rad),Math.cos(p*rad)*Math.sin(l*rad),Math.sin(p*rad)]
+ const A=vec(point),B=vec(target54),omega=km/6371
+ const arc=t=>{if(angle==null)return A;const s=Math.sin(omega);return A.map((x,i)=>(x*Math.sin((1-t)*omega)+B[i]*Math.sin(t*omega))/s)}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const m=document.createElement('canvas');m.width=m.height=270;const mc=m.getContext('2d'),pixels=mc.createImageData(270,270)
+ let begin=performance.now(),last=-100
+ function render(now){
+ if(token!==gen54||mode!==dest||document.hidden)return
+ if(now-last<45){frame54=requestAnimationFrame(render);return}
+ last=now
+ const t=reduced?1:Math.min(1,(now-begin)/(landing?1700:5500)),u=t*t*(3-2*t)
+ const mid=arc(landing?0:u),lat=Math.asin(bound(mid[2],-1,1)),lon=Math.atan2(mid[1],mid[0])+(1-u)*(landing?.95:.3)
+ const sl=Math.sin(lat),cl=Math.cos(lat),so=Math.sin(lon),co=Math.cos(lon)
+ const R=landing?235*Math.exp(4.5*u):250*(1+1.6*u*u),px=pixels.data
+ for(let y=0;y<270;y++)for(let x=0;x<270;x++){
+ const a=(x-135)/(.45*R),b=(135-y)/(.45*R),h=1-a*a-b*b,idx=4*(y*270+x)
+ if(h<=0){px[idx+3]=0;continue}
+ const z=Math.sqrt(h),l=lon+Math.atan2(a,cl*z-sl*b),p=Math.asin(bound(sl*z+cl*b,-1,1))
+ const isLand=tex[4*(1024*Math.min(511,Math.floor(256-512*p/Math.PI))+(Math.floor(512+l*512/Math.PI)&1023))]
+ const light=.63+.42*z-.23*a+.16*b,glow=65*(1-z)**3
+ px[idx]=(isLand?41:4)*light+glow;px[idx+1]=(isLand?135:51)*light+glow;px[idx+2]=(isLand?106:66)*light+glow;px[idx+3]=255
+ }
+ mc.putImageData(pixels,0,0);ctx.clearRect(0,0,600,600);ctx.save();ctx.translate(300,300)
+ ctx.beginPath();ctx.arc(0,0,283,0,7);ctx.clip()
+ for(let i=0;i<140;i++){ctx.fillStyle='#ffdea680';ctx.fillRect(290*Math.sin(i*54),290*Math.cos(i*13),2,2)}
+ ctx.shadowColor='#88ffe6';ctx.shadowBlur=22;ctx.drawImage(m,-300,-300,600,600);ctx.shadowBlur=0
+ function project(v){const f=v[0]*co+v[1]*so;return [R*(v[1]*co-v[0]*so),R*(sl*f-cl*v[2]),cl*f+sl*v[2]]}
+ function route(to,color,width){
+ ctx.beginPath();let pen=false
+ for(let i=0;i<=100;i++){const [x,y,z]=project(arc(to*i/100));if(z<=0){pen=false;continue}if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true}
+ ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+ }
+ if(!landing){route(1,'#ffecab77',2);ctx.shadowColor='#ffda65';ctx.shadowBlur=11;route(u,'#ffe68c',4)}
+ function mark(v,k){const [x,y,z]=project(v);if(z<=0)return;ctx.save();ctx.translate(x,y)
+ if(k){ctx.fillStyle='#161e21';ctx.strokeStyle='#ffd580';ctx.lineWidth=2;ctx.fillRect(-18,-31,36,32);ctx.strokeRect(-18,-31,36,32);ctx.fillStyle='#ffdb82';ctx.fillRect(-18,-24,36,4);ctx.fillRect(4,-13,7,13)}
+ else{ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fillStyle='#fff5b0';ctx.fill()}
+ ctx.restore()}
+ mark(A,false);if(!landing){mark(arc(u),false);mark(B,true)}ctx.restore()
+ ctx.beginPath();ctx.arc(300,300,284,0,7);ctx.strokeStyle='#dfbf7888';ctx.lineWidth=2;ctx.stroke()
+ if(landing)earth.style.opacity=String(Math.min(1,(1-t)*4));if(t<1)frame54=requestAnimationFrame(render);else if(landing)earth.hidden=true;else txt('step54','مکهٔ مکرمه  ❖  کعبه')
+ }
+ render(performance.now())
+}
+el('replay54').onclick=()=>journey()
+el('earth54').onclick=()=>journey()
+el('home54').onclick=()=>switch54(1)
+document.addEventListener('visibilitychange',()=>{hide('landing54',true);if(mode===2&&point&&!document.hidden)journey()})
+
+function leave(){cleanup54();stop();toggle53(false);if(d.close)d.close();else d.removeAttribute('open');button.focus({preventScroll:true})}
 function close(){leave();if(history.state&&history.state.q52)history.back()}
 button.onclick=()=>{
- if(d.showModal)d.showModal();else d.setAttribute('open','')
+ d.scrollTop=0;if(d.showModal)d.showModal();else d.setAttribute('open','')
  try{history.pushState({q52:true},'')}catch(_){}
  start()
 }
@@ -3606,7 +4072,7 @@ retry.onclick=start;el('qClose').onclick=close
 d.oncancel=e=>{e.preventDefault();close()}
 addEventListener('popstate',()=>{if(d.hasAttribute('open'))leave()})
 addEventListener('pagehide',stop)
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.hasAttribute('open'))fail('برای به‌روزرسانی جهت قبله دوباره تلاش کن.')})
+document.addEventListener('visibilitychange',()=>{if(!mode&&document.hidden&&d.hasAttribute('open'))fail('برای به‌روزرسانی جهت قبله دوباره تلاش کن.')})
 })()
 </script>
 </body></html>
