@@ -3232,6 +3232,19 @@ const lessons=[
 #qib52 #qClose{position:absolute;left:8px;top:8px;width:40px;font:24px serif;padding:0;border-radius:50%}
 #qib52 svg{display:block;width:100%;height:auto;max-height:69vh;max-height:69dvh;margin:4px auto 0}
 #qib52 #qMsg{min-height:2em;margin:3px auto 0;max-width:320px}
+#qib52 #diag53{display:block;color:#ffdf91;margin:6px auto 0;font-size:14px;background:transparent;border-color:#e4c78266}
+#qib52.inspect53 svg{max-height:24vh;max-height:24dvh}
+#qib52.inspect53 #qMsg{font-size:13px;line-height:1.55;min-height:0}
+#qib52.inspect53 #diag53{margin:5px auto;min-height:34px}
+#panel53{font:500 14px/1.65 Qaf}
+#panel53 .grid53{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#panel53 .grid53 div{background:#ffffff0e;border-radius:9px;padding:4px;font-size:12px;color:#daeee6}
+#panel53 b{display:block;color:#ffdf97;font:800 16px/1.4 Qaf}
+#panel53 #tip53{display:block;font-size:13px;margin:6px 0}
+#qib52 #capture53{background:#ffdf97;color:#103d34;font-weight:800}
+#qib52 #capture53:disabled{opacity:.55}
+#qib52 #copy53{margin-top:5px}
+#report53{width:100%;box-sizing:border-box;font:500 14px/1.55 Qaf;direction:rtl;border-radius:10px;padding:7px;background:#fffbea;color:#113e35;user-select:text;-webkit-user-select:text}
 #qib52 #qRetry{margin-top:8px}
 #qib52 [hidden]{display:none!important}
 #qNeedle{transform-origin:170px 185px;transition:transform 150ms linear}
@@ -3267,12 +3280,61 @@ const lessons=[
 <circle r="11" fill="none" stroke="#e9d495"/>
 <circle id="qBubble" r="7" visibility="hidden" fill="url(#qGlass)"/>
 </g></svg>
-<div role="status" id="qMsg"></div><button hidden id="qRetry">تلاش دوباره</button></dialog>
+<div role="status" id="qMsg"></div><button hidden id="qRetry">تلاش دوباره</button>
+<button id="diag53" aria-expanded="false" aria-controls="panel53">عیب‌یابی قبله‌نما</button>
+<div id="panel53" hidden>
+<div class="grid53" id="grid53"></div>
+<span id="tip53">گوشی را تراز کن و لبهٔ بالای صفحه را رو به قبلهٔ مرجع بگیر. سپس ثابت نگه دار و ثبت را بزن.</span>
+<button id="capture53" disabled>ثبت اختلاف با مرجع</button>
+<textarea id="report53" readonly hidden rows="7" aria-label="گزارش اختلاف قبله"></textarea>
+<button id="copy53" hidden>کپی گزارش</button>
+</div></dialog>
 <script id="compass52">
 (()=>{
 const el=id=>document.getElementById(id),d=el('qib52'),button=el('qOpen'),needle=el('qNeedle'),bubble=el('qBubble'),msg=el('qMsg'),retry=el('qRetry')
 const rad=Math.PI/180, norm=x=>(x%360+360)%360,delta=x=>norm(x+180)-180
 let run=0,watch=null,timeout,stale,heading,bearing,correction,tilt,rotation,started=false,low=false,waiting=false
+const diag=el('diag53'),panel=el('panel53'),grid=el('grid53'),cap=el('capture53'),report=el('report53'),copy=el('copy53'),tip=el('tip53'),hint=tip.textContent
+let raw,kind,screenAngle,acc,gps,trailing,usable=false,refresh=0,collect=null,deadline=0
+const num=v=>Number(v.toFixed(1)).toLocaleString('fa-IR',{maximumFractionDigits:1}),deg=v=>Number.isFinite(v)?num(v)+'°':'—'
+const side=v=>Math.abs(v)<.05?'هم‌راستا':deg(Math.abs(v))+(Math.abs(v)>=179.95?' در جهت مخالف':v>0?' به راست':' به چپ')
+function clear53(){
+ clearTimeout(deadline);collect=null;report.value='';report.hidden=copy.hidden=true;grid.hidden=false;tip.textContent=hint
+ cap.textContent='ثبت اختلاف با مرجع';copy.textContent='کپی گزارش';cap.disabled=!usable
+}
+function toggle53(open){
+ clear53();panel.hidden=!open;d.classList.toggle('inspect53',open);diag.setAttribute('aria-expanded',String(open))
+ diag.textContent=open?'بستن عیب‌یابی':'عیب‌یابی قبله‌نما';d.scrollTop=0;update53(true)
+}
+function values53(){
+ return [['قبله از شمال حقیقی',deg(bearing)],['جهت حسگر با چرخش صفحه',deg(heading)],['انحراف مغناطیسی',Number.isFinite(correction)?deg(Math.abs(correction))+(correction<0?' غربی':' شرقی'):'—'],['جهت اصلاح‌شدهٔ گوشی',heading!=null&&correction!=null?deg(norm(heading+correction)):'—'],['دقت اعلامی حسگر',acc==null?'نامشخص':acc<0?'نامعتبر':deg(acc)],['دقت مکان',gps==null?'—':num(gps)+' متر'],['شیب گوشی',deg(tilt)],['عقربه نسبت به بالای صفحه',usable?side(delta(bearing-heading-correction)):'—']]
+}
+function update53(force){
+ clearTimeout(trailing);if(panel.hidden||!report.hidden)return
+ if(collect&&!usable){clear53();tip.textContent='ثبت متوقف شد. گوشی را تراز کن و پس از دریافت جهت دوباره ثبت کن.'}
+ cap.disabled=!usable||!!collect
+ if(!force&&performance.now()-refresh<180){trailing=setTimeout(()=>update53(true),180);return}
+ refresh=performance.now()
+ grid.innerHTML=values53().map(([l,v])=>'<div>'+l+'<b>'+v+'</b></div>').join('')
+}
+diag.onclick=()=>toggle53(panel.hidden)
+cap.onclick=()=>{
+ if(!report.hidden){clear53();update53(true);return}
+ if(!usable||collect)return
+ collect=[];cap.disabled=true;cap.textContent='گوشی را ۳ ثانیه ثابت نگه دار'
+ tip.textContent='در حال اندازه‌گیری اختلاف با جهت بالای صفحه…'
+ deadline=setTimeout(()=>{
+ if(!usable||!collect||!collect.length){clear53();tip.textContent='نمونهٔ تازه‌ای دریافت نشد. گوشی را کمی حرکت بده و دوباره ثبت کن.';return}
+ const first=collect[0],angles=collect.map(v=>delta(v-first))
+ const swing=Math.max(...angles)-Math.min(...angles)
+ const avg=delta(first+angles.reduce((a,b)=>a+b,0)/angles.length)
+ const lines=['میقات نور ❖ قبله‌نما ۵۳','با فرض هم‌راستایی بالای صفحه با قبلهٔ مرجع','میانگین اختلاف عقربه '+side(avg),'دامنهٔ نوسان '+(angles.length>1?deg(swing):'نامشخص')+' در '+num(angles.length)+' نمونه','آخرین داده‌ها',...values53().map(([l,v])=>l+'  '+v),kind+'  '+deg(raw)+'   چرخش صفحه  '+deg(screenAngle),'اصلاح WMM2025 با فرض شمال مغناطیسی']
+ if(swing>8||angles.length<2)lines.push('برای اطمینان اندازه‌گیری را تکرار کن.')
+ report.value=lines.join('\n');collect=null;grid.hidden=true;report.hidden=copy.hidden=false
+ cap.disabled=false;cap.textContent='اندازه‌گیری دوباره';tip.textContent='اختلاف ثبت‌شده  '+side(avg)+' ❖ گزارش بدون مختصات است.'
+ },3000)
+}
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(report.value);copy.textContent='کپی شد'}catch(_){report.focus();report.select();copy.textContent='متن را دستی کپی کن'}}
 function magnetic(lat,lon){
 /* geomagnetism by Natural Atlas, bundled with WMM2025 only
                                  Apache License
@@ -3462,13 +3524,16 @@ function stop(){
  if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}
  removeEventListener('deviceorientationabsolute',sense,true);removeEventListener('deviceorientation',sense,true)
  removeEventListener('orientationchange',orient);if(screen.orientation)screen.orientation.removeEventListener('change',orient)
- started=false;needle.setAttribute('visibility','hidden');bubble.setAttribute('visibility','hidden')
+ started=false;usable=false;heading=bearing=correction=tilt=gps=acc=null;update53(true);needle.setAttribute('visibility','hidden');bubble.setAttribute('visibility','hidden')
 }
 function fail(s){stop();say(s);retry.hidden=false}
-function orient(){heading=null;tilt=null;rotation=null;needle.setAttribute('visibility','hidden');bubble.setAttribute('visibility','hidden');say('گوشی را صاف و رو به بالا بگیر.');schedule()}
+function orient(){usable=false;heading=null;acc=null;update53(true);tilt=null;rotation=null;needle.setAttribute('visibility','hidden');bubble.setAttribute('visibility','hidden');say('گوشی را صاف و رو به بالا بگیر.');schedule()}
 function schedule(){clearTimeout(timeout);timeout=setTimeout(()=>{if(started&&heading==null)fail('جهت قطب‌نما دریافت نشد. دسترسی حسگر یا پشتیبانی گوشی را بررسی کن.')},8500)}
-function draw(){
+function draw(sample=false){
  const ok=heading!=null&&bearing!=null&&tilt<=5&&!low
+ const changed=usable!==ok;usable=ok
+ if(sample&&collect&&ok)collect.push(delta(bearing-heading-correction))
+ update53(changed)
  needle.setAttribute('visibility',ok?'visible':'hidden')
  if(tilt!=null&&tilt>5)return say('گوشی را افقی بگیر تا حباب وسط حلقه قرار بگیرد.')
  if(low)return say('دقت قطب‌نما کم است. از فلز و آهن‌ربا فاصله بگیر و گوشی را به شکل ۸ حرکت بده.')
@@ -3492,17 +3557,19 @@ function sense(e){
  const ios=Number.isFinite(e.webkitCompassHeading)&&e.webkitCompassHeading>=0
  if(!ios&&(!(e.absolute===true||e.type==='deviceorientationabsolute')||!Number.isFinite(e.alpha))){if(tilt>5)draw();return}
  low=ios&&Number.isFinite(e.webkitCompassAccuracy)&&(e.webkitCompassAccuracy<0||e.webkitCompassAccuracy>20)
+ kind=ios?'WebKit':'Alpha';raw=ios?e.webkitCompassHeading:e.alpha;screenAngle=a/rad;acc=ios&&Number.isFinite(e.webkitCompassAccuracy)?e.webkitCompassAccuracy:null
  heading=norm((ios?e.webkitCompassHeading:-e.alpha)+a/rad)
  clearTimeout(timeout);clearTimeout(stale);stale=setTimeout(()=>{if(started){heading=null;draw();schedule()}},30000)
- draw()
+ draw(true)
 }
 function location52(p){
  const {latitude:lat,longitude:lon,accuracy}=p.coords
+ gps=accuracy
  const phi=lat*rad,k=21.422487*rad,l=(39.826206-lon)*rad
  const east=Math.sin(l)*Math.cos(k),north=Math.cos(phi)*Math.sin(k)-Math.sin(phi)*Math.cos(k)*Math.cos(l)
  const radius=6371000*Math.hypot(east,north)
  if(!Number.isFinite(radius)||!Number.isFinite(accuracy)||radius<5||accuracy>Math.min(10000,radius*.035)){
- if(waiting)return;waiting=true;bearing=null;draw();clearTimeout(locTimer);locTimer=setTimeout(()=>{if(started&&bearing==null)fail('دقت موقعیت کافی نیست. در فضای باز دوباره امتحان کن.')},16000);return
+ if(waiting)return;waiting=true;bearing=correction=null;draw();clearTimeout(locTimer);locTimer=setTimeout(()=>{if(started&&bearing==null)fail('دقت موقعیت کافی نیست. در فضای باز دوباره امتحان کن.')},16000);return
  }
  waiting=false;bearing=norm(Math.atan2(east,north)/rad)
  try{const field=magnetic(lat,lon);if(field.h<2000||!Number.isFinite(field.decl))throw Error();correction=field.decl}
@@ -3528,7 +3595,7 @@ async function start(){
  locTimer=setTimeout(()=>{if(token===run&&bearing==null)fail('دقت موقعیت برای تعیین قبله کافی نیست. در فضای باز دوباره امتحان کن.')},22000)
  }catch(e){if(token===run)fail('دسترسی به حسگرها ممکن نشد. تنظیمات مرورگر را بررسی کن.')}
 }
-function leave(){stop();if(d.close)d.close();else d.removeAttribute('open');button.focus({preventScroll:true})}
+function leave(){stop();toggle53(false);if(d.close)d.close();else d.removeAttribute('open');button.focus({preventScroll:true})}
 function close(){leave();if(history.state&&history.state.q52)history.back()}
 button.onclick=()=>{
  if(d.showModal)d.showModal();else d.setAttribute('open','')
