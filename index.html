@@ -897,7 +897,7 @@ render=function(){readerFocus30=null;miqatReader.close();if(!pages.length)return
 $('range').replaceChildren(miqatLabels.pair(addr(first[0],first[1]),addr(last[0],last[2])));
 const x0=p.items[0],x1=p.items.at(-1);
 $('pageinfo').replaceChildren('صفحه '+f(state.p+1)+' از '+f(list.length),miqatLabels.pair(addr(x0.s,x0.n),addr(x1.s,x1.n)));
-const nightCount=p.portion.at(-1).j,count=(night45()?p.portion:p.items).at(-1).id+1;$('pagestat').textContent='سهم امشب در این صفحه: '+f(p.completed)+' آیه  ❖  '+f(nightCount)+' از '+f(d[0])+' آیه';$('pagebar').max=d[0];$('pagebar').value=nightCount;$('stat').textContent='پیشرفت کلی: '+f(count)+' از ۶٬۲۳۶ آیه';$('bar').value=count;$('globalPage').textContent='❖ '+f(p.number)+' ❖';$('detail').hidden=true;activeVerse=null;paint28();$('prev').disabled=$('prev2').disabled=night45()?state.i===0&&state.p===0:p.number===1;$('next').disabled=$('next2').disabled=night45()?state.i===days.length-1&&state.p===list.length-1:p.number===604;save();window.galaxy58API?.sync()}
+const nightCount=p.portion.at(-1).j,count=p.items.at(-1).id+1;$('pagestat').textContent='سهم امشب در این صفحه: '+f(p.completed)+' آیه  ❖  '+f(nightCount)+' از '+f(d[0])+' آیه';$('pagebar').max=d[0];$('pagebar').value=nightCount;if(!night45()){$('stat').textContent='پیشرفت کلی: '+f(count)+' از ۶٬۲۳۶ آیه';$('bar').value=count;}$('globalPage').textContent='❖ '+f(p.number)+' ❖';$('detail').hidden=true;activeVerse=null;paint28();$('prev').disabled=$('prev2').disabled=night45()?state.i===0&&state.p===0:p.number===1;$('next').disabled=$('next2').disabled=night45()?state.i===days.length-1&&state.p===list.length-1:p.number===604;save();window.galaxy58API?.sync()}
 ;
 paint28=function(){
  if(!pages.length)return;
@@ -4519,17 +4519,57 @@ if(!sky.showModal){
 halo.firstElementChild.textContent=suras.get('نور').verses[34].replace(/^۞\s*/,'').split(' ').slice(0,4).join(' ')
 const groups=Array.from({length:125},(_,i)=>({id:i,end:Math.min(6236,50*(i+1))-1,size:Math.min(50,6236-50*i)}))
 let temporary=false,current=null,scene=null,raf=0,flight=null,clock=0
+const nightOf=g=>Math.min(g.id+1,days.length)
+const orders=new Map(),orderKey=n=>prefix+'order.'+n
+const nights=()=>new Set(groups.filter(g=>g.status).map(nightOf))
 function load(){
- try{for(const g of groups)g.status=localStorage.getItem(prefix+g.id)||g.status}catch{temporary=true}
+ try{
+ for(const g of groups){
+ const v=localStorage.getItem(prefix+g.id)
+ if(v==='pending'||v==='done')g.status=v
+ }
+ for(const night of nights()){
+ const n=Number(localStorage.getItem(orderKey(night)))
+ if(Number.isInteger(n)&&n>=1&&n<=days.length)orders.set(night,n)
+ }
+ }catch{temporary=true}
 }
 load()
 function store(g,v){
+ if(!g.status){
+ const night=nightOf(g),recorded=nights()
+ if(!recorded.has(night)){
+ const ordinal=recorded.size+1
+ orders.set(night,ordinal)
+ try{localStorage.setItem(orderKey(night),String(ordinal))}catch{temporary=true}
+ }
+ }
  g.status=v
  try{localStorage.setItem(prefix+g.id,v)}catch{temporary=true}
 }
 const total=()=>groups.reduce((n,g)=>n+(g.status?g.size:0),0)
 const count=n=>n.toLocaleString('fa-IR')
-const refresh=()=>open.textContent='✧  کهکشان آیات  ❖  '+count(total())+' ستاره'
+function progress60(){
+ if(!night45())return
+ const n=total(),label=count(nights().size)+' قرار شبانه  ❖  '+count(n)+' از ۶٬۲۳۶ آیه'
+ if($('stat').textContent!==label)$('stat').textContent=label
+ if($('bar').value!==n)$('bar').value=n
+}
+function refresh(){
+ open.textContent='✧  کهکشان آیات  ❖  '+count(total())+' ستاره'
+ progress60()
+}
+function ordinal60(n){
+ const words=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه','ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده']
+ const tens=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود']
+ if(n===1)return 'نخستین'
+ const part=n%100
+ if(!part)return 'صدمین'
+ if(part===30)return 'سی‌امین'
+ const unit=part<20?part:part%10
+ const stem=unit===3?'سومین':unit===2?'دومین':unit?words[unit]+'مین':''
+ return (n>=100?'صد و ':'')+(part<20?stem:tens[Math.floor(part/10)]+(unit?' و '+stem:'مین'))
+}
 refresh()
 addEventListener('storage',e=>{if(e.key?.startsWith(prefix)){load();refresh()}})
 const clamp=x=>Math.min(1,Math.max(0,x))
@@ -4584,7 +4624,7 @@ function buildScene(){
  const s={x:(.018+.964*x)*w,y:(.038+.924*(1-Math.abs(1-Math.abs(y))))*h,r:.38+rand()**7*1.48,color:['#b8e3ff','#fff1c8','#a8c9ff','#fdfbff'][Math.floor(rand()*4)]}
  const g=groups[Math.floor(id/50)]
  if(g===flight)fresh.push(s)
- else if(g.status==='done'){
+ else if(g.status){
  c.globalAlpha=(.46+.47*s.r/1.86)*(Math.abs(y-.48)<.072?.35:y<.16||y>.78?.5:1)
  s.r*=.76;star(c,s)
  }
@@ -4596,10 +4636,10 @@ function display(g){
  replayQueue.delete(g)
  if(current)for(const item of current.items)if(item.g===g)item.shown=true
  flight=g
- const n=groups.reduce((n,x)=>n+(x.status==='done'||x===g?x.size:0),0)
- $('name58').textContent=g?'قرار شبانه  ❖  شب '+f(Math.min(g.id+1,days.length)):'کهکشان آیات'
- $('earned58').textContent=g?g.status==='done'?'درخشش دوبارهٔ '+f(g.size)+' ستاره':f(g.size)+' ستاره روشن شد':n?'آسمان تلاوت من':'آسمان در انتظار اولین ستاره‌هاست'
- $('sum58').textContent=count(n)+' از ۶٬۲۳۶ ستاره'
+ const n=total(),night=g&&nightOf(g),order=orders.get(night)
+ $('name58').textContent=g?(g.status==='done'?'درخشش دوبارهٔ شب '+f(night):f(g.size)+' آیهٔ '+(g.id===124?'پایانیِ ':'')+'شب '+f(night)+' را تلاوت کردید'):'کهکشان آیات'
+ $('earned58').textContent=g&&order?ordinal60(order)+' قرار شبانهٔ شما':n?count(nights().size)+' قرار شبانه در آسمان شما':'آسمان در انتظار اولین ستاره‌هاست'
+ $('sum58').textContent=g&&g.status!=='done'?'با تلاوت شما، کهکشان به '+count(n)+' ستاره رسید':count(n)+' از ۶٬۲۳۶ ستاره روشن است'
  $('skyline58').firstElementChild.style.width=(100*n/6236)+'%'
  $('save58').textContent=temporary?'ذخیره فقط برای همین نوبت ممکن است':!g?'بر پایهٔ قرارهای ثبت‌شده در این دستگاه':''
  sky.showModal();buildScene()
@@ -4620,9 +4660,9 @@ function display(g){
  }
  front.restore()
  halo.style.opacity=!g||reduced?1:clamp((ms-490)/1450)
- sky.querySelector('footer').style.opacity=!g||reduced?1:clamp((ms-3540)/720)
+ sky.querySelector('footer').style.opacity=!g||reduced?1:clamp((ms-1720)/740)
  }
- if(g&&ms>=6300){dismiss();return}
+ if(g&&ms>=7200){dismiss();return}
  if(g)raf=requestAnimationFrame(frame)
  }
  frame(start)
@@ -4656,6 +4696,7 @@ function award(item,source='passive'){
  Promise.resolve().then(present)
 }
 function sync(){
+ progress60()
  const pg=night45()&&!$('reader').hidden?pages[state.i]?.[state.p]:null
  const token=pg?state.i+'-'+state.p:''
  if(current?.token===token)return
