@@ -3287,10 +3287,62 @@ const lessons=[
 #qib52 [hidden]{display:none!important}
 #qNeedle{transform-origin:170px 185px;transition:transform 150ms linear}
 @media(prefers-reduced-motion:reduce){#qNeedle{transition:none}}
+#qib52 #modes54{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#window57{font:500 14px/1.65 Qaf;text-align:center}
+#window57 [hidden],#qib52 #window57[hidden]{display:none!important}
+#sky57{position:relative;isolation:isolate;overflow:hidden;height:clamp(235px,46vh,408px);height:clamp(235px,46dvh,408px);border:1px solid #e8ca85;border-radius:48% 48% 15px 15px / 22% 22% 15px 15px;background:radial-gradient(ellipse,#317560,#082924 73%)}
+#sky57:after{content:'';position:absolute;inset:5px;border:1px solid #ffdc904f;border-radius:inherit;pointer-events:none}
+#live57{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#rays57{position:absolute;inset:0;background:radial-gradient(ellipse,#ffe19688,transparent 65%);display:grid;place-items:center}
+#sky57 svg{height:68%;width:80%;margin:0;filter:drop-shadow(0 0 8px #ffd783)}
+@media(prefers-reduced-motion:no-preference){#rays57{animation:appear57 .65s ease-out}@keyframes appear57{from{opacity:0;transform:scale(.94)}}}
+#guide57,#info57{position:absolute;left:50%;transform:translateX(-50%);background:#032c29e8;border:1px solid #ffdf9280;border-radius:16px;padding:5px 10px;width:max-content;max-width:90%;color:#fff3c7}
+#guide57{top:10%;font-weight:800;font-size:16px}
+#info57{bottom:4%;font-size:12px}
+#aim57{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:32px;height:32px;border:1px solid white;box-shadow:0 0 0 1px #154a40;border-radius:50%;background:radial-gradient(circle,#fff 2px,#ac8134 3px,transparent 4px)}
+#quality57{margin:8px 0;color:#ffe2a0}
+#window57 small{display:block;color:#ede9d4;margin-top:8px}
+.actions57{display:flex;gap:6px;justify-content:center;margin:6px 0}
+#window57 button{font:700 13px Qaf;padding:5px 8px}
+#window57 #go57,#window57 #yes57{background:linear-gradient(115deg,#fff1bc,#dfba72);color:#10372e}
+#window57 button:disabled{opacity:.5}
 </style>
 <dialog id="qib52" aria-label="قبله‌نما" dir="rtl">
 <button id="qClose" aria-label="بستن قبله‌نما">×</button><div id="modes54" role="group" aria-label="روش یافتن قبله">
-<button aria-pressed="true">عقربهٔ نور</button><button aria-pressed="false">رو به خانهٔ خدا</button><button aria-pressed="false">سفر نور</button>
+<button aria-pressed="true">عقربهٔ نور</button><button aria-pressed="false">رو به خانهٔ خدا</button><button aria-pressed="false">سفر نور</button><button aria-pressed="false">پنجرهٔ کعبه</button>
+</div>
+<div id="window57" hidden>
+<div id="sky57">
+<video autoplay muted playsinline id="live57"></video>
+<div id="rays57" hidden>
+<svg viewBox="0 0 220 230" role="img" aria-label="نماد کعبه">
+<defs>
+<linearGradient id="gold57"><stop stop-color="#b98033"/><stop offset=".47" stop-color="#fff3ac"/><stop offset="1" stop-color="#c88e38"/></linearGradient>
+<linearGradient id="silk57" x2="1" y2=".6"><stop stop-color="#29343a"/><stop offset="1" stop-color="#080e11"/></linearGradient>
+<pattern id="weave57" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 0L10 5 5 10 0 5Z" fill="none" stroke="#ffeeba" opacity=".09"/></pattern>
+</defs>
+<g fill="none" stroke="url(#gold57)">
+<path d="M26 202V113Q25 72 69 51Q105 33 110 15Q115 33 151 51Q195 72 194 113V202Z"/>
+<path d="M18 202V113Q17 66 64 44Q94 29 110 5Q126 29 156 44Q203 66 202 113V202Z" opacity=".55"/>
+<path d="M110 32L114 42 124 46 114 50 110 60 106 50 96 46 106 42Z" fill="#fff4b1"/>
+</g>
+<ellipse cx="110" cy="177" rx="72" ry="9" fill="#fff2b0" opacity=".55"/>
+<g stroke="url(#gold57)" stroke-linejoin="round"><path fill="url(#silk57)" d="M49 89L125 69 171 90V166L125 181 49 165Z"/>
+<path fill="#060b0d" d="M125 69L171 90V166L125 181Z"/>
+<path fill="url(#weave57)" d="M49 89L125 69 171 90V166L125 181 49 165Z"/>
+<path fill="url(#gold57)" d="M49 101L125 85 171 101V108L125 94 49 108Z M94 114L115 112V151L94 149Z"/>
+<path fill="none" d="M49 112L125 99 171 112M49 158L125 172 171 159M55 120l6 -1m5 -1 7 -1m5 -1 7 -1m48 -6 9 3m6 2 9 3" stroke-width="2"/>
+<path stroke="#885323" fill="none" d="M97 118L112 116V147L97 146ZM105 117V147M98 132H112"/>
+</g></svg></div>
+<div id="guide57">پنجره‌ای رو به کعبه</div>
+<div id="aim57" hidden></div>
+<div id="info57">تصویر دوربین فقط روی گوشی نمایش داده می‌شود</div>
+</div>
+<div id="quality57">گوشی را عمودی بگیر و دوربین پشت را رو به افق نگه دار.</div>
+<div class="actions57"><button id="go57">روشن کردن دوربین</button><button id="ref57" hidden>تنظیم با قبلهٔ معلوم</button></div>
+<div id="confirm57" hidden>فقط اگر جهت قبله را از منبعی مطمئن می‌دانی، مرکز تصویر را دقیقاً به همان سمت بگیر. تنظیم فقط برای همین نوبت است.
+<div class="actions57"><button id="yes57">ثبت جهت فعلی</button><button id="no57">انصراف</button></div></div>
+<small>نمای نمادین ❖ فلز و میدان مغناطیسی داخل ساختمان می‌توانند جهت را منحرف کنند. برای بررسی از نقشهٔ «رو به خانهٔ خدا» کمک بگیر.</small>
 </div>
 <div id="other54" hidden>
 <div lang="ar" id="aya54">فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ</div>
@@ -3709,14 +3761,135 @@ function placeText(){
  el('hi54').href='https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=19&center='+point.map(x=>x.toFixed(5)).join(',')
  return bad?null:angle
 }
+const video57=el('live57'),go57=el('go57'),ref57=el('ref57')
+let session57=null
+function end57(reason='گوشی را عمودی بگیر و دوربین پشت را رو به افق نگه دار.'){
+ const s=session57;session57=null
+ if(s){
+ clearInterval(s.timer)
+ removeEventListener('deviceorientation',sample57,true);removeEventListener('deviceorientationabsolute',sample57,true)
+ if(s.watch!=null)navigator.geolocation.clearWatch(s.watch)
+ if(s.stream)s.stream.getTracks().forEach(t=>t.stop())
+ }
+ video57.srcObject=null
+ for(const name of ['aim57','rays57','confirm57','ref57'])hide(name,true)
+ txt('guide57','پنجره‌ای رو به کعبه');txt('info57','تصویر دوربین فقط روی گوشی نمایش داده می‌شود')
+ txt('quality57',reason);go57.textContent='روشن کردن دوربین'
+ ref57.textContent='تنظیم با قبلهٔ معلوم'
+}
+function sample57(e){
+ const s=session57
+ if(!s||![e.beta,e.gamma].every(Number.isFinite))return
+ const apple=Number.isFinite(e.webkitCompassHeading)&&e.webkitCompassHeading>=0
+ const absolute=e.absolute===true||e.type==='deviceorientationabsolute'
+ if(!apple&&!Number.isFinite(e.alpha))return
+ const rank=apple?3:absolute?2:1
+ if(rank<s.rank)return
+ if(rank>s.rank){s.rank=rank;s.offset=null;s.samples=[];ref57.textContent='تنظیم با قبلهٔ معلوم'}
+ const b=e.beta*rad,g=e.gamma*rad
+ // W3C device orientation, horizontal projection of the rear optical axis (-Z).
+ const x=-Math.sin(g),y=Math.sin(b)*Math.cos(g)
+ const pitch=Math.asin(bound(-Math.cos(b)*Math.cos(g),-1,1))/rad
+ const h=norm((apple?e.webkitCompassHeading:-e.alpha)+Math.atan2(x,y)/rad)
+ s.acc=apple&&Number.isFinite(e.webkitCompassAccuracy)?e.webkitCompassAccuracy:null
+ s.time=performance.now();s.pitch=pitch
+ if(Math.abs(pitch)>12){s.samples=[];return}
+ s.samples.push([s.time,h])
+ while(s.samples.length>1&&s.time-s.samples[0][0]>470)s.samples.shift()
+}
+function draw57(s){
+ if(s!==session57)return
+ const now=performance.now(),a=s.samples
+ const past=now-s.time>2500
+ const valid=a.length&&!past&&Math.abs(s.pitch)<=12
+ const last=valid?a[a.length-1][1]:0
+ const diffs=a.map(p=>delta(p[1]-last))
+ const stable=valid&&a.length>=3&&s.time-a[0][0]>=240&&diffs.every(v=>Math.abs(v)<2.5)
+ const mean=stable?norm(last+diffs.reduce((x,y)=>x+y,0)/a.length):last
+ const manual=s.offset!=null,bad=s.acc!=null&&(s.acc<0||s.acc>15)
+ if(s.target!=null&&now-s.fixed>60000&&!s.refresh){
+ s.refresh=true
+ navigator.geolocation.getCurrentPosition(s.locate,()=>{if(s===session57)end57('مکان به‌روز نشد. دوباره تلاش کن.')},{enableHighAccuracy:true,maximumAge:5000,timeout:14000})
+ }
+ const usable=s.target!=null&&now-s.fixed<60000
+ const calibrated=manual||(s.rank>=2&&s.decl!=null&&!bad)
+ const err=delta(s.target-mean-(s.offset??s.decl??0))
+ const near=usable&&calibrated&&stable&&Math.abs(err)<=3&&Math.abs(s.pitch)<=6
+ const confirm=!el('confirm57').hidden
+ const show=!!near&&!confirm
+ if(el('rays57').hidden===show)hide('rays57',!show)
+ hide('aim57',show)
+ ref57.hidden=!usable||confirm
+ ref57.disabled=!manual&&!stable
+ el('yes57').disabled=!stable||!usable
+ s.reference=stable&&usable?delta(s.target-mean):null
+ const turn=Math.abs(err)<.5?'مرکز تصویر':(err>0?'به راست ':'به چپ ')+deg(Math.abs(err))
+ const guide=!usable?s.gpsText||'در انتظار مکان دقیق':!s.rank||past?'در انتظار حسگر جهت':!valid?'دوربین را رو به افق بگیر':confirm?'رو به قبلهٔ معلوم بگیر':!calibrated?'مرجع لازم است':Math.abs(s.pitch)>6?(s.pitch>0?'کمی پایین‌تر':'کمی بالاتر'):show?'در امتداد قبله':Math.abs(err)<=3?'گوشی را ثابت نگه دار':turn
+ const quality=!s.rank||past?'اگر حسگر پاسخ نمی‌دهد، دسترسی حرکت را بررسی کن.':bad?'دقت حسگر پایین است. از فلز و آهن‌ربا فاصله بگیر.':manual?'تنظیم دستی با مرجع شما ❖ فقط همین نوبت':!calibrated?'شمال قابل تشخیص نیست. با قبلهٔ معلوم تنظیم کن.':(s.acc==null?'دقت حسگر نامشخص': 'دقت اعلامی حسگر ±'+deg(s.acc))+' ❖ '+(stable?'جهت پایدار':'گوشی را ثابت نگه دار')
+ const info=usable?'قبله '+deg(s.target)+' ❖ '+num(Math.round(s.km))+' کیلومتر'+(show?' ❖ اختلاف '+deg(Math.abs(err)):''):'برای تعیین جهت به موقعیت دقیق نیاز است'
+ for(const [id,value] of [['guide57',guide],['quality57',quality],['info57',info]])if(el(id).textContent!==value)txt(id,value)
+}
+ref57.onclick=()=>{
+ const s=session57;if(!s)return
+ if(s.offset!=null){s.offset=null;ref57.textContent='تنظیم با قبلهٔ معلوم'}
+ else hide('confirm57',false)
+ draw57(s)
+}
+el('no57').onclick=()=>hide('confirm57',true)
+el('yes57').onclick=()=>{
+ const s=session57;if(!s)return
+ draw57(s);if(s.reference==null)return
+ s.offset=s.reference;hide('confirm57',true);ref57.textContent='لغو تنظیم دستی';draw57(s)
+}
+go57.onclick=async()=>{
+ if(session57)return end57('دوربین خاموش شد.')
+ const D=window.DeviceOrientationEvent
+ if(!D||!navigator.geolocation||!navigator.mediaDevices?.getUserMedia)return end57('این مرورگر به دوربین، مکان یا حسگر جهت دسترسی ندارد.')
+ const s=session57={samples:[],rank:0,offset:null,time:0}
+ go57.textContent='خاموش کردن دوربین';txt('quality57','دسترسی به حرکت، دوربین پشت و مکان را تأیید کن.')
+ let error='مجوز حسگر حرکت داده نشد.'
+ const fail57=m=>{if(session57===s)end57(m)}
+ try{
+ if(D.requestPermission&&await D.requestPermission(true)!=='granted')return fail57(error)
+ if(session57!==s)return
+ error='دوربین پشت در دسترس نیست. مجوز دوربین را بررسی کن.'
+ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'},width:{ideal:960},frameRate:{ideal:24}},audio:false})
+ if(session57!==s){stream.getTracks().forEach(t=>t.stop());return}
+ s.stream=stream;video57.srcObject=stream
+ stream.getVideoTracks()[0].onended=()=>fail57('ارتباط با دوربین قطع شد.')
+ await video57.play()
+ if(session57!==s)return
+ error='دسترسی به موقعیت را بررسی کن.'
+ addEventListener('deviceorientationabsolute',sample57,true);addEventListener('deviceorientation',sample57,true)
+ s.timer=setInterval(()=>draw57(s),100)
+ s.locate=({coords:c})=>{
+ s.refresh=false
+ if(s!==session57)return
+ const p=[c.latitude,c.longitude],{angle,km}=bearing54(p)
+ s.target=null
+ if(angle==null||!Number.isFinite(angle)||!Number.isFinite(c.accuracy)||c.accuracy>Math.min(500,6371000*Math.abs(Math.sin(km/6371))*.02)){
+ s.gpsText='دقت مکان کافی نیست';return
+ }
+ s.target=angle;s.km=km;s.fixed=performance.now();s.decl=null
+ try{const m=magnetic(...p);if(m.h>=2000&&Number.isFinite(m.decl))s.decl=m.decl}catch(_){}
+ }
+ s.watch=navigator.geolocation.watchPosition(s.locate,()=>fail57('مکان دریافت نشد. مجوز مکان و GPS را بررسی کن.'),{enableHighAccuracy:true,maximumAge:10000,timeout:20000})
+ }catch(_){fail57(error)}
+}
+function suspend57(){if(session57)end57('دوربین برای حفظ حریم خصوصی خاموش شد.')}
+addEventListener('pagehide',suspend57)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend57()})
 function switch54(n){
  hide('landing54',true);tiles.style.transform='';if(mode===n)return
  if(mode===2)clear56()
+ if(mode===3)end57()
+ hide('window57',n!==3)
  gen54++;working=false;cancelAnimationFrame(frame54);drag=null
  if(n){stop();toggle53(false)}
  mode=n;d.scrollTop=0;d.classList.toggle('mapMode54',!!n)
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
- hide('other54',!n);hide('needle54',!!n)
+ hide('other54',!n||n===3);hide('needle54',!!n)
+ if(n===3)return
  if(!n){start();return}
  render54()
  if(!point)gpsMap()
@@ -3730,6 +3903,7 @@ function render54(){
  if(layer)paint54()
 }
 function cleanup54(){
+ end57();hide('window57',true)
  clear56()
  release54()
  gen54++;cancelAnimationFrame(frame54);mode=0;layer='';drag=photo=point=origin=center=null;precision=null;wall=[];working=false
