@@ -4516,7 +4516,7 @@ if(!sky.showModal){
  sky.showModal=()=>{sky.setAttribute('open','');sky.style.zIndex='2147483647'}
  sky.close=()=>sky.removeAttribute('open')
 }
-halo.firstElementChild.textContent=suras.get('نور').verses[34].replace(/^۞\s*/,'').split(' ').slice(0,4).join(' ')
+halo.firstElementChild.textContent=suras.get('نور').verses[34].replace(/^۞\s*/,'').split(' ').slice(0,4).join(' ').replace(/\u06DA$/,'')
 const groups=Array.from({length:125},(_,i)=>({id:i,end:Math.min(6236,50*(i+1))-1,size:Math.min(50,6236-50*i)}))
 let temporary=false,current=null,scene=null,raf=0,flight=null,clock=0
 const nightOf=g=>Math.min(g.id+1,days.length)
