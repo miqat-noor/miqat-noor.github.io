@@ -719,7 +719,7 @@ const miqatReader = (() => {
         a.preload = 'none';a.loop = repeatOn && !prelude;
         a.onloadedmetadata = () => {if (audio === a) {if (resume && resume < a.duration) a.currentTime = resume;resume = 0;draw();}};
         a.ontimeupdate = () => {if (audio === a) draw();};
-        a.onplaying = () => {if (audio === a) {if(!prelude)window.galaxy58API?.reach(n-1);clearTimeout(timer);message();play.textContent = 'Ⅱ مکث';}};
+        a.onplaying = () => {if (audio === a) {if(!prelude&&a.lastStar59!==n){a.lastStar59=n;window.galaxy58API?.reach(n-1,'audio')}clearTimeout(timer);message();play.textContent = 'Ⅱ مکث';}};
         a.onwaiting = () => {if (audio === a && !a.paused) {message();slow();}};
         a.onerror = () => {if (audio === a) interrupted(!navigator.onLine);};
         a.onended = () => {if (audio !== a) return;
@@ -881,7 +881,7 @@ function renderRows45(p){
     seal.dataset.label=label;seal.title=label;labels.push(label+'، آیهٔ '+f(a.n));
     span.append(seal);if(observe45)observe45.observe(seal);else seal.classList.add('seen45');
    }else span.textContent=txt;
-   span.tabIndex=0;span.setAttribute('role','button');span.onclick=()=>{detail(a.s,a.n);if(!$('detail').hidden)window.galaxy58API?.reach(a.id)};
+   span.tabIndex=0;span.setAttribute('role','button');span.onclick=()=>{detail(a.s,a.n);if(!$('detail').hidden)window.galaxy58API?.reach(a.id,'translation')};
    span.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();span.click()}};
    el.append(span);
   }
@@ -4591,11 +4591,14 @@ function buildScene(){
  }
  scene={bg,front,scale,fresh}
 }
+const replayQueue=new Set()
 function display(g){
+ replayQueue.delete(g)
+ if(current)for(const item of current.items)if(item.g===g)item.shown=true
  flight=g
  const n=groups.reduce((n,x)=>n+(x.status==='done'||x===g?x.size:0),0)
  $('name58').textContent=g?'قرار شبانه  ❖  شب '+f(Math.min(g.id+1,days.length)):'کهکشان آیات'
- $('earned58').textContent=g?f(g.size)+' ستاره روشن شد':n?'آسمان تلاوت من':'آسمان در انتظار اولین ستاره‌هاست'
+ $('earned58').textContent=g?g.status==='done'?'درخشش دوبارهٔ '+f(g.size)+' ستاره':f(g.size)+' ستاره روشن شد':n?'آسمان تلاوت من':'آسمان در انتظار اولین ستاره‌هاست'
  $('sum58').textContent=count(n)+' از ۶٬۲۳۶ ستاره'
  $('skyline58').firstElementChild.style.width=(100*n/6236)+'%'
  $('save58').textContent=temporary?'ذخیره فقط برای همین نوبت ممکن است':!g?'بر پایهٔ قرارهای ثبت‌شده در این دستگاه':''
@@ -4626,7 +4629,7 @@ function display(g){
 }
 function dismiss(){
  if(!sky.open)return
- if(flight)store(flight,'done')
+ if(flight&&flight.status==='pending')store(flight,'done')
  release();sky.close();setTimeout(present,90)
 }
 function release(){
@@ -4638,19 +4641,25 @@ open.onclick=()=>{$('markDialog34').close();display(null)}
 addEventListener('resize',()=>{if(sky.open&&scene){buildScene();if(!flight)scene.front.drawImage(scene.bg,0,0)}})
 function present(){
  if(sky.open||document.hidden||document.querySelector('dialog[open]'))return
- const g=groups.find(g=>g.status==='pending')
+ const g=groups.find(g=>g.status==='pending')||replayQueue.values().next().value
  if(g)display(g)
 }
 document.addEventListener('close',()=>setTimeout(present,100),true)
-function award(g){
- if(!g||g.status)return
- store(g,'pending');refresh();Promise.resolve().then(present)
+// Persist credit once. Presentation belongs to a visit, not to the storage record.
+function award(item,source='passive'){
+ if(!item||item.g===flight)return
+ if(item.shown&&(source==='passive'))return
+ item.shown=true;item.last=source
+ const g=item.g
+ if(!g.status){store(g,'pending');refresh()}
+ else if(g.status==='done')replayQueue.add(g)
+ Promise.resolve().then(present)
 }
 function sync(){
  const pg=night45()&&!$('reader').hidden?pages[state.i]?.[state.p]:null
  const token=pg?state.i+'-'+state.p:''
  if(current?.token===token)return
- if(current)for(const item of current.items)award(item.g)
+ if(current)for(const item of current.items)award(item)
  current=null;clearInterval(clock)
  if(!pg)return
  const items=[]
@@ -4658,7 +4667,7 @@ function sync(){
  for(const a of pg.portion){
  words+=verses[a.id].trim().split(/\s+/).length
  const g=groups[Math.floor(a.id/50)]
- if(g.end===a.id&&!g.status)items.push({g,a,ms:Math.max(4000,words*600)})
+ if(g.end===a.id)items.push({g,a,shown:flight===g||g.status==='pending',ms:Math.max(4000,words*400)})
  }
  if(!items.length)return
  current={token,items}
@@ -4667,21 +4676,25 @@ function sync(){
  const now=performance.now(),dt=Math.min(500,now-prev);prev=now
  if(document.hidden||!current||!$('veil').hidden||!$('detail').hidden||document.querySelector('dialog[open]'))return
  for(const item of items){
- if(item.g.status)continue
+ if(item.shown)continue
  item.ms-=dt
- if(item.ms<=0)award(item.g)
+ if(item.ms<=0)award(item)
  }
- if(items.every(x=>x.g.status))clearInterval(clock)
+ if(items.every(x=>x.shown))clearInterval(clock)
  },250)
 }
-function reach(id){
+function reach(id,source){
  sync()
  const item=current?.items.find(x=>x.a.id===id)
- if(item)award(item.g)
+ if(item)award(item,source)
+ else if(night45()&&!$('reader').hidden&&pages[state.i][state.p].items.some(a=>a.id===id)){
+ const g=groups[Math.floor(id/50)]
+ if(g?.end===id)award({g},source)
+ }
 }
 function leave(){
- if(current)for(const item of current.items)award(item.g)
- if(sky.open){release();sky.close()}
+ if(current)for(const item of current.items)award(item)
+ if(sky.open){if(flight?.status==='done')replayQueue.add(flight);release();sky.close()}
 }
 addEventListener('pagehide',leave)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else{sync();present()}})

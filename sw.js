@@ -1,5 +1,5 @@
 const settle = (jobs) => Promise.all(jobs.map((job) => job.catch(() => null)));
-const CACHE = 'miqat-noor-v58';
+const CACHE = 'miqat-noor-v59';
 const root = new URL('./', self.location.href);
 const index = new URL('index.html', root).href;
 const reader = (url) => url.origin === root.origin && [root.pathname, new URL(index).pathname].includes(url.pathname);
@@ -8,7 +8,7 @@ const clientsForReader = async () => (await self.clients.matchAll({ type: 'windo
 async function validated(response) {var _response$headers$get;
   if (response.status !== 200 || response.redirected || !((_response$headers$get = response.headers.get('content-type')) !== null && _response$headers$get !== void 0 && _response$headers$get.includes('text/html'))) throw Error('Unavailable');
   const html = await response.clone().text();
-  if (!html.includes('id="stars58"') || !html.includes('function sample57(e)') || !html.includes('function flight56()') || !html.includes('id="modes54"') || !html.includes('id="diag53"') || !html.includes('id="compass52"') || !html.includes('id="source51"') || !html.includes('id="verse-search-v49"') || !html.includes('/* miqat-auto-update */') || !html.includes('id="verse-search-') || !html.trimEnd().endsWith('</body></html>')) throw Error('Incomplete reader');
+  if (!html.includes('lastStar59') || !html.includes('id="stars58"') || !html.includes('function sample57(e)') || !html.includes('function flight56()') || !html.includes('id="modes54"') || !html.includes('id="diag53"') || !html.includes('id="compass52"') || !html.includes('id="source51"') || !html.includes('id="verse-search-v49"') || !html.includes('/* miqat-auto-update */') || !html.includes('id="verse-search-') || !html.trimEnd().endsWith('</body></html>')) throw Error('Incomplete reader');
   return html;
 }
 
@@ -37,7 +37,7 @@ self.addEventListener('install', (event) => event.waitUntil((async () => {
   }));
   await settle(['atlas56.webp','places56.json'].map(async name=>{
     const url=new URL(name,root).href;
-    const saved=await caches.match(url,{cacheName:'miqat-noor-v57'});
+    const saved=await caches.match(url,{cacheName:'miqat-noor-v58'});
     if(saved)await cache.put(url,saved);
   }));
   await self.skipWaiting();
