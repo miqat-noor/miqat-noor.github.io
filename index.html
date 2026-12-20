@@ -532,8 +532,9 @@ const miqatReader = (() => {
     if (activeVerse === s + ':' + n && !$('detail').hidden) return;
     following = true;
     try {
-      if (pages[state.i][state.p].number !== pages[loc.i][loc.p].number) {
-        document.dispatchEvent(new Event("miqatAudioPage"));state.i = loc.i;state.p = loc.p;render();
+      if (pages[state.i][state.p].number !== pages[loc.i][loc.p].number || (night45() && loc.i!==state.i)) {
+        if(!night45())document.dispatchEvent(new Event("miqatAudioPage"));
+        state.i = loc.i;state.p = loc.p;render();
       }
       activeVerse = null;detail(s, n);
     } finally {following = false;}
@@ -718,7 +719,7 @@ const miqatReader = (() => {
         a.preload = 'none';a.loop = repeatOn && !prelude;
         a.onloadedmetadata = () => {if (audio === a) {if (resume && resume < a.duration) a.currentTime = resume;resume = 0;draw();}};
         a.ontimeupdate = () => {if (audio === a) draw();};
-        a.onplaying = () => {if (audio === a) {clearTimeout(timer);message();play.textContent = 'Ⅱ مکث';}};
+        a.onplaying = () => {if (audio === a) {if(!prelude)window.galaxy58API?.reach(n-1);clearTimeout(timer);message();play.textContent = 'Ⅱ مکث';}};
         a.onwaiting = () => {if (audio === a && !a.paused) {message();slow();}};
         a.onerror = () => {if (audio === a) interrupted(!navigator.onLine);};
         a.onended = () => {if (audio !== a) return;
@@ -880,7 +881,7 @@ function renderRows45(p){
     seal.dataset.label=label;seal.title=label;labels.push(label+'، آیهٔ '+f(a.n));
     span.append(seal);if(observe45)observe45.observe(seal);else seal.classList.add('seen45');
    }else span.textContent=txt;
-   span.tabIndex=0;span.setAttribute('role','button');span.onclick=()=>detail(a.s,a.n);
+   span.tabIndex=0;span.setAttribute('role','button');span.onclick=()=>{detail(a.s,a.n);if(!$('detail').hidden)window.galaxy58API?.reach(a.id)};
    span.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();span.click()}};
    el.append(span);
   }
@@ -896,7 +897,7 @@ render=function(){readerFocus30=null;miqatReader.close();if(!pages.length)return
 $('range').replaceChildren(miqatLabels.pair(addr(first[0],first[1]),addr(last[0],last[2])));
 const x0=p.items[0],x1=p.items.at(-1);
 $('pageinfo').replaceChildren('صفحه '+f(state.p+1)+' از '+f(list.length),miqatLabels.pair(addr(x0.s,x0.n),addr(x1.s,x1.n)));
-const nightCount=p.portion.at(-1).j,count=(night45()?p.portion:p.items).at(-1).id+1;$('pagestat').textContent='سهم امشب در این صفحه: '+f(p.completed)+' آیه  ❖  '+f(nightCount)+' از '+f(d[0])+' آیه';$('pagebar').max=d[0];$('pagebar').value=nightCount;$('stat').textContent='پیشرفت کلی: '+f(count)+' از ۶٬۲۳۶ آیه';$('bar').value=count;$('globalPage').textContent='❖ '+f(p.number)+' ❖';$('detail').hidden=true;activeVerse=null;paint28();$('prev').disabled=$('prev2').disabled=night45()?state.i===0&&state.p===0:p.number===1;$('next').disabled=$('next2').disabled=night45()?state.i===days.length-1&&state.p===list.length-1:p.number===604;save()}
+const nightCount=p.portion.at(-1).j,count=(night45()?p.portion:p.items).at(-1).id+1;$('pagestat').textContent='سهم امشب در این صفحه: '+f(p.completed)+' آیه  ❖  '+f(nightCount)+' از '+f(d[0])+' آیه';$('pagebar').max=d[0];$('pagebar').value=nightCount;$('stat').textContent='پیشرفت کلی: '+f(count)+' از ۶٬۲۳۶ آیه';$('bar').value=count;$('globalPage').textContent='❖ '+f(p.number)+' ❖';$('detail').hidden=true;activeVerse=null;paint28();$('prev').disabled=$('prev2').disabled=night45()?state.i===0&&state.p===0:p.number===1;$('next').disabled=$('next2').disabled=night45()?state.i===days.length-1&&state.p===list.length-1:p.number===604;save();window.galaxy58API?.sync()}
 ;
 paint28=function(){
  if(!pages.length)return;
@@ -2495,7 +2496,7 @@ if(home.hidden||motion.matches)enter();else run();
 <p id="note34"></p>
 <button type="button" id="return34"></button>
 <button type="button" id="adopt34"></button>
-<button type="button" id="cancel34">بستن</button>
+<button type="button" id="view58">کهکشان آیات</button><button type="button" id="cancel34">بستن</button>
 </dialog>
 <script>
 (() => {
@@ -4480,6 +4481,214 @@ d.oncancel=e=>{e.preventDefault();close()}
 addEventListener('popstate',()=>{if(d.hasAttribute('open'))leave()})
 addEventListener('pagehide',stop)
 document.addEventListener('visibilitychange',()=>{if(!mode&&document.hidden&&d.hasAttribute('open'))fail('برای به‌روزرسانی جهت قبله دوباره تلاش کن.')})
+})()
+</script>
+<style>
+#galaxy58{box-sizing:border-box;position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#020510;color:#fff4d6;text-align:center;font:500 15px Qaf;isolation:isolate}
+#galaxy58:not([open]){display:none}
+#galaxy58::backdrop{background:#010511}
+#galaxy58 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#galaxy58 #close58{position:absolute;top:max(18px,env(safe-area-inset-top));left:5%;border-radius:50%;width:43px;height:43px;padding:0;border:1px solid #e6ca8755;background:#0b152d9c;color:#fff6d5;font:26px serif;box-shadow:none}
+#galaxy58 header,#galaxy58 footer,#galaxy58 #halo58{position:absolute;inset:auto 0;display:block;margin:auto;background:none;border:0;box-shadow:none;padding:0;color:inherit;width:100%}
+#galaxy58 header{top:max(10%,56px);font:800 clamp(16px,4vw,22px) Qaf;color:#f5dc9f}
+#galaxy58 #halo58{top:48%;transform:translateY(-50%);background:radial-gradient(ellipse closest-side,#213348de,#061529b3 64%,transparent);padding:4vh 0}
+#halo58 div{font:normal min(8.7vw,6.6vh,60px)/2.2 Quran;color:#fffcee;text-shadow:0 0 6px #ffe4a3,0 0 24px #fff3acbb,0 0 48px #ffc765a6}
+#halo58 small{font:500 14px Qaf;display:block;color:#ffefc9;text-shadow:0 2px 6px #000}
+#halo58 small:before,#halo58 small:after{content:'';display:inline-block;width:10vw;max-width:95px;height:1px;background:linear-gradient(90deg,transparent,#f8cc77,transparent);vertical-align:middle;margin:0 12px}
+#galaxy58 footer{bottom:max(7%,env(safe-area-inset-bottom));text-shadow:0 1px 5px #000;font:500 14px/1.9 Qaf}
+#galaxy58 footer strong{display:block;color:#fff5cb;font:800 clamp(18px,5vw,25px)/1.8 Qaf}
+#galaxy58 footer small{display:block;color:#c1d5e9;font:500 12px Qaf}
+#galaxy58 #skyline58{margin:9px auto;width:min(58%,310px);background:#d7e9ff30;border-radius:4px;height:3px;direction:rtl}
+#skyline58 i{display:block;background:linear-gradient(90deg,#ffedb9,#69e7cd);height:100%;box-shadow:0 0 9px #81ffe0}
+@media(max-height:460px){#galaxy58 header{top:4%}#galaxy58 footer{bottom:3%}#galaxy58 #halo58{top:43%}}
+</style>
+<dialog id="galaxy58" aria-labelledby="name58" dir="rtl">
+<canvas id="cosmos58" aria-hidden="true"></canvas>
+<header id="name58">کهکشان آیات</header>
+<div id="halo58"><div lang="ar"></div><small>سورهٔ نور ❖ آیهٔ ۳۵</small></div>
+<footer><strong id="earned58"></strong><span id="sum58"></span><div id="skyline58"><i></i></div><small id="save58"></small></footer>
+<button id="close58" aria-label="بستن کهکشان">×</button>
+</dialog>
+<script id="stars58">
+(()=>{
+const sky=$('galaxy58'),canvas=$('cosmos58'),halo=$('halo58'),open=$('view58'),prefix='miqat.stars.v1.'
+if(!sky.showModal){
+ sky.showModal=()=>{sky.setAttribute('open','');sky.style.zIndex='2147483647'}
+ sky.close=()=>sky.removeAttribute('open')
+}
+halo.firstElementChild.textContent=suras.get('نور').verses[34].replace(/^۞\s*/,'').split(' ').slice(0,4).join(' ')
+const groups=Array.from({length:125},(_,i)=>({id:i,end:Math.min(6236,50*(i+1))-1,size:Math.min(50,6236-50*i)}))
+let temporary=false,current=null,scene=null,raf=0,flight=null,clock=0
+function load(){
+ try{for(const g of groups)g.status=localStorage.getItem(prefix+g.id)||g.status}catch{temporary=true}
+}
+load()
+function store(g,v){
+ g.status=v
+ try{localStorage.setItem(prefix+g.id,v)}catch{temporary=true}
+}
+const total=()=>groups.reduce((n,g)=>n+(g.status?g.size:0),0)
+const count=n=>n.toLocaleString('fa-IR')
+const refresh=()=>open.textContent='✧  کهکشان آیات  ❖  '+count(total())+' ستاره'
+refresh()
+addEventListener('storage',e=>{if(e.key?.startsWith(prefix)){load();refresh()}})
+const clamp=x=>Math.min(1,Math.max(0,x))
+function random(seed){
+ return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+}
+// Seeded, multi-scale dust lanes. Only earned verse IDs produce point sources.
+function nebula(c,w,h){
+ const r=random(3819),a=Float32Array.from({length:65536},r)
+ function noise(x,y){
+ const i=Math.floor(x),j=Math.floor(y),k=(i+256*j)&65535
+ let u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v)
+ return (a[k]*(1-u)+a[(k+1)&65535]*u)*(1-v)+(a[(k+256)&65535]*(1-u)+a[(k+257)&65535]*u)*v
+ }
+ const buf=document.createElement('canvas'),W=buf.width=Math.round(430*w/Math.max(w,h)),H=buf.height=Math.round(430*h/Math.max(w,h))
+ const ctx=buf.getContext('2d'),im=ctx.createImageData(W,H),v=im.data
+ for(let j=0,k=0;j<H;j++)for(let i=0;i<W;i++){
+ const x=i/W,y=j/H,z=x*.68+y-.89,u=x*5+4,t=y*7+6
+ let q=0
+ for(let m=1;m<=32;m*=2)q+=(noise(u*m,t*m)-.5)/Math.pow(m,.72)
+ const d=z+.12*q+.018*Math.sin(10*x),b=Math.exp(-d*d*32),lane=1-.86*Math.exp(-d*d*850)
+ const light=b*lane*Math.pow(Math.max(.04,.77+q),2.3)*(.68+.5*noise(t,u))
+ const hot=Math.exp(-((x-.72)**2*8+(y-.34)**2*18)),edge=Math.sin(y*Math.PI)**.65
+ const grain=r()*4
+ v[k++]=2+edge*(5+grain+light*(48+80*hot))
+ v[k++]=5+edge*(11+grain+light*(77+44*hot))
+ v[k++]=15+edge*(25+grain+light*(122-15*hot))
+ v[k++]=255
+ }
+ ctx.putImageData(im,0,0);c.drawImage(buf,0,0,w,h)
+}
+function star(c,s,flare=0){
+ const {x,y,r,color}=s,R=r*(1+flare*1.35)
+ if(r>1.12||flare){
+ const l=R*6,g=c.createRadialGradient(x,y,0,x,y,l)
+ g.addColorStop(0,color);g.addColorStop(.21,color+'64');g.addColorStop(1,color+'00')
+ c.fillStyle=g;c.fillRect(x-l,y-l,2*l,2*l)
+ if(r>1.34||flare>.52){
+ c.fillStyle=color+'99';c.fillRect(x-l*.8,y-.32,l*1.6,.64);c.fillRect(x-.32,y-l,.64,2*l)
+ }
+ }
+ c.fillStyle=r>1?'#fffdf5':color;c.beginPath();c.arc(x,y,R,0,Math.PI*2);c.fill()
+}
+function buildScene(){
+ const w=sky.clientWidth,h=sky.clientHeight,scale=Math.min(devicePixelRatio||1,2,1800/Math.max(w,h))
+ const bg=document.createElement('canvas'),c=bg.getContext('2d'),front=canvas.getContext('2d')
+ canvas.width=bg.width=Math.round(w*scale);canvas.height=bg.height=Math.round(h*scale)
+ c.scale(scale,scale);nebula(c,w,h)
+ const fresh=[],rand=random(6236)
+ for(let id=0;id<6236;id++){
+ const x=rand(),y=rand()<.52?rand():.89-.68*x+(rand()+rand()+rand()-1.5)*.24
+ const s={x:(.018+.964*x)*w,y:(.038+.924*(1-Math.abs(1-Math.abs(y))))*h,r:.38+rand()**7*1.48,color:['#b8e3ff','#fff1c8','#a8c9ff','#fdfbff'][Math.floor(rand()*4)]}
+ const g=groups[Math.floor(id/50)]
+ if(g===flight)fresh.push(s)
+ else if(g.status==='done'){
+ c.globalAlpha=(.46+.47*s.r/1.86)*(Math.abs(y-.48)<.072?.35:y<.16||y>.78?.5:1)
+ s.r*=.76;star(c,s)
+ }
+ }
+ scene={bg,front,scale,fresh}
+}
+function display(g){
+ flight=g
+ const n=groups.reduce((n,x)=>n+(x.status==='done'||x===g?x.size:0),0)
+ $('name58').textContent=g?'قرار شبانه  ❖  شب '+f(Math.min(g.id+1,days.length)):'کهکشان آیات'
+ $('earned58').textContent=g?f(g.size)+' ستاره روشن شد':n?'آسمان تلاوت من':'آسمان در انتظار اولین ستاره‌هاست'
+ $('sum58').textContent=count(n)+' از ۶٬۲۳۶ ستاره'
+ $('skyline58').firstElementChild.style.width=(100*n/6236)+'%'
+ $('save58').textContent=temporary?'ذخیره فقط برای همین نوبت ممکن است':!g?'بر پایهٔ قرارهای ثبت‌شده در این دستگاه':''
+ sky.showModal();buildScene()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,start=performance.now()
+ let last=-100
+ function frame(t){
+ if(!sky.open||document.hidden)return
+ const ms=t-start
+ if(ms-last>=33){
+ last=ms
+ const {bg,front,scale,fresh}=scene
+ front.drawImage(bg,0,0);front.save();front.scale(scale,scale)
+ for(const [j,s] of fresh.entries()){
+ const age=reduced?2000:ms-160-3500*j/fresh.length
+ if(age<=0)continue
+ front.globalAlpha=clamp(age/240)
+ star(front,s,.36+1.25*Math.exp(-((age-330)**2)/115000))
+ }
+ front.restore()
+ halo.style.opacity=!g||reduced?1:clamp((ms-490)/1450)
+ sky.querySelector('footer').style.opacity=!g||reduced?1:clamp((ms-3540)/720)
+ }
+ if(g&&ms>=6300){dismiss();return}
+ if(g)raf=requestAnimationFrame(frame)
+ }
+ frame(start)
+}
+function dismiss(){
+ if(!sky.open)return
+ if(flight)store(flight,'done')
+ release();sky.close();setTimeout(present,90)
+}
+function release(){
+ cancelAnimationFrame(raf);scene=flight=null;canvas.width=canvas.height=1
+}
+sky.oncancel=e=>{e.preventDefault();dismiss()}
+$('close58').onclick=dismiss
+open.onclick=()=>{$('markDialog34').close();display(null)}
+addEventListener('resize',()=>{if(sky.open&&scene){buildScene();if(!flight)scene.front.drawImage(scene.bg,0,0)}})
+function present(){
+ if(sky.open||document.hidden||document.querySelector('dialog[open]'))return
+ const g=groups.find(g=>g.status==='pending')
+ if(g)display(g)
+}
+document.addEventListener('close',()=>setTimeout(present,100),true)
+function award(g){
+ if(!g||g.status)return
+ store(g,'pending');refresh();Promise.resolve().then(present)
+}
+function sync(){
+ const pg=night45()&&!$('reader').hidden?pages[state.i]?.[state.p]:null
+ const token=pg?state.i+'-'+state.p:''
+ if(current?.token===token)return
+ if(current)for(const item of current.items)award(item.g)
+ current=null;clearInterval(clock)
+ if(!pg)return
+ const items=[]
+ let words=0
+ for(const a of pg.portion){
+ words+=verses[a.id].trim().split(/\s+/).length
+ const g=groups[Math.floor(a.id/50)]
+ if(g.end===a.id&&!g.status)items.push({g,a,ms:Math.max(4000,words*600)})
+ }
+ if(!items.length)return
+ current={token,items}
+ let prev=performance.now()
+ clock=setInterval(()=>{
+ const now=performance.now(),dt=Math.min(500,now-prev);prev=now
+ if(document.hidden||!current||!$('veil').hidden||!$('detail').hidden||document.querySelector('dialog[open]'))return
+ for(const item of items){
+ if(item.g.status)continue
+ item.ms-=dt
+ if(item.ms<=0)award(item.g)
+ }
+ if(items.every(x=>x.g.status))clearInterval(clock)
+ },250)
+}
+function reach(id){
+ sync()
+ const item=current?.items.find(x=>x.a.id===id)
+ if(item)award(item.g)
+}
+function leave(){
+ if(current)for(const item of current.items)award(item.g)
+ if(sky.open){release();sky.close()}
+}
+addEventListener('pagehide',leave)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else{sync();present()}})
+addEventListener('pageshow',()=>{sync();present()})
+new MutationObserver(sync).observe($('reader'),{attributes:true,attributeFilter:['hidden','data-reading']})
+window.galaxy58API={sync,reach}
+sync();setTimeout(present,900)
 })()
 </script>
 </body></html>
