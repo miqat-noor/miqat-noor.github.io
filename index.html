@@ -4618,18 +4618,23 @@ function buildScene(){
  const bg=document.createElement('canvas'),c=bg.getContext('2d'),front=canvas.getContext('2d')
  canvas.width=bg.width=Math.round(w*scale);canvas.height=bg.height=Math.round(h*scale)
  c.scale(scale,scale);nebula(c,w,h)
- const fresh=[],rand=random(6236)
+ const fresh=[],near=[],rand=random(6236),space=random(615),stride=Math.max(1,Math.ceil(total()/144))
  for(let id=0;id<6236;id++){
  const x=rand(),y=rand()<.52?rand():.89-.68*x+(rand()+rand()+rand()-1.5)*.24
  const s={x:(.018+.964*x)*w,y:(.038+.924*(1-Math.abs(1-Math.abs(y))))*h,r:.38+rand()**7*1.48,color:['#b8e3ff','#fff1c8','#a8c9ff','#fdfbff'][Math.floor(rand()*4)]}
  const g=groups[Math.floor(id/50)]
+ // Save each verse at a fixed depth along its original line of sight.
+ const z=1+space()*2.8
+ s.z=z;s.X=(s.x-w/2)*z;s.Y=(s.y-h/2)*z;s.phase=space()*Math.PI*2
  if(g===flight)fresh.push(s)
  else if(g.status){
  c.globalAlpha=(.46+.47*s.r/1.86)*(Math.abs(y-.48)<.072?.35:y<.16||y>.78?.5:1)
- s.r*=.76;star(c,s)
+ s.r*=.76
+ if(id%stride===0){s.light=c.globalAlpha;near.push(s)}
+ else star(c,s)
  }
  }
- scene={bg,front,scale,fresh}
+ scene={bg,front,scale,fresh,near,w,h}
 }
 const replayQueue=new Set()
 function display(g){
@@ -4643,28 +4648,49 @@ function display(g){
  $('skyline58').firstElementChild.style.width=(100*n/6236)+'%'
  $('save58').textContent=temporary?'ذخیره فقط برای همین نوبت ممکن است':!g?'بر پایهٔ قرارهای ثبت‌شده در این دستگاه':''
  sky.showModal();buildScene()
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,start=performance.now()
- let last=-100
+ startSky61(g)
+}
+let stopSky61
+function startSky61(g){
+ const media=matchMedia('(prefers-reduced-motion: reduce)'),start=performance.now()
+ let last=-100,finish
  function frame(t){
- if(!sky.open||document.hidden)return
- const ms=t-start
- if(ms-last>=33){
+ if(!sky.open||document.hidden||!scene)return
+ const ms=t-start,still=media.matches
+ if(ms-last>=33||still){
  last=ms
- const {bg,front,scale,fresh}=scene
- front.drawImage(bg,0,0);front.save();front.scale(scale,scale)
+ const {bg,front:c,scale,fresh,near,w,h}=scene
+ const time=still?0:ms*.001,span=Math.min(w,h)
+ const roll=.06*Math.sin(time*.255),dx=span*.074*Math.sin(time*.33),dy=span*.085*Math.sin(time*.22)
+ const push=.126*Math.sin(time*.32)
+ // Distant dust and faint stars share one cached plane, with overscan for camera roll.
+ const margin=Math.max(w/h,h/w)*Math.hypot(.012,Math.sin(roll))
+ const zoom=still?1:1+margin+.024
+ c.save();c.scale(scale,scale);c.translate(w/2,h/2);c.rotate(roll)
+ c.drawImage(bg,-w*zoom/2-dx/8,-h*zoom/2-dy/8,w*zoom,h*zoom)
+ function project(s,flare,alpha){
+ const inv=1/(s.z-push),twinkle=still?0:Math.sin(time*(1.3+s.phase*.24)+s.phase)
+ const dot={x:(s.X-dx)*inv,y:(s.Y-dy)*inv,r:s.r*s.z*inv*(1+.14*twinkle),color:s.color}
+ c.globalAlpha=clamp(alpha*(.84+.16*twinkle))
+ star(c,dot,flare)
+ }
+ for(const s of near)project(s,0,s.light)
  for(const [j,s] of fresh.entries()){
- const age=reduced?2000:ms-160-3500*j/fresh.length
- if(age<=0)continue
- front.globalAlpha=clamp(age/240)
- star(front,s,.36+1.25*Math.exp(-((age-330)**2)/115000))
+ const age=still?2000:ms-160-3500*j/fresh.length
+ if(age>0)project(s,.36+1.25*Math.exp(-((age-330)**2)/115000),clamp(age/240))
  }
- front.restore()
- halo.style.opacity=!g||reduced?1:clamp((ms-490)/1450)
- sky.querySelector('footer').style.opacity=!g||reduced?1:clamp((ms-1720)/740)
+ c.restore()
+ halo.style.opacity=!g||still?1:clamp((ms-490)/1450)
+ sky.querySelector('footer').style.opacity=!g||still?1:clamp((ms-1720)/740)
  }
- if(g&&ms>=7200){dismiss();return}
- if(g)raf=requestAnimationFrame(frame)
+ if(!still)raf=requestAnimationFrame(frame)
  }
+ function redraw(){cancelAnimationFrame(raf);last=-100;frame(performance.now())}
+ function resize(){if(sky.open&&scene){buildScene();redraw()}}
+ addEventListener('resize',resize)
+ media.addListener(redraw)
+ if(g)finish=setTimeout(dismiss,7200)
+ stopSky61=()=>{clearTimeout(finish);removeEventListener('resize',resize);media.removeListener(redraw)}
  frame(start)
 }
 function dismiss(){
@@ -4673,12 +4699,12 @@ function dismiss(){
  release();sky.close();setTimeout(present,90)
 }
 function release(){
- cancelAnimationFrame(raf);scene=flight=null;canvas.width=canvas.height=1
+ stopSky61?.();stopSky61=null;cancelAnimationFrame(raf);scene=flight=null;canvas.width=canvas.height=1
 }
 sky.oncancel=e=>{e.preventDefault();dismiss()}
 $('close58').onclick=dismiss
 open.onclick=()=>{$('markDialog34').close();display(null)}
-addEventListener('resize',()=>{if(sky.open&&scene){buildScene();if(!flight)scene.front.drawImage(scene.bg,0,0)}})
+
 function present(){
  if(sky.open||document.hidden||document.querySelector('dialog[open]'))return
  const g=groups.find(g=>g.status==='pending')||replayQueue.values().next().value
